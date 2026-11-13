@@ -1,0 +1,19 @@
+package com.transportemanints.model;
+
+import java.time.OffsetDateTime;
+
+/** Fila de la tabla admin. */
+public class Admin {
+
+    private String cedula;
+    private OffsetDateTime fechaAsignacion;
+
+    public Admin() { }
+
+    public String getCedula() { return cedula; }
+    public void setCedula(String cedula) { this.cedula = cedula; }
+
+    public OffsetDateTime getFechaAsignacion() { return fechaAsignacion; }
+    public void setFechaAsignacion(OffsetDateTime fechaAsignacion) { this.fechaAsignacion = fechaAsignacion; }
+
+}
