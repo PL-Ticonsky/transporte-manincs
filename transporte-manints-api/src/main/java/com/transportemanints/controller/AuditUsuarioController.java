@@ -1,5 +1,0 @@
-package com.transportemanints.controller;
-
-/** Estructura inicial para audit_usuario; sin operaciones todavía. */
-public class AuditUsuarioController {
-}
