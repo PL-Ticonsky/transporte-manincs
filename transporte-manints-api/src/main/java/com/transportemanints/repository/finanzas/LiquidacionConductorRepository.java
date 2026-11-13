@@ -1,5 +1,15 @@
 package com.transportemanints.repository.finanzas;
 
-/** Estructura inicial para liquidacion_conductor; sin operaciones todavía. */
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+/** Acceso JDBC para LiquidacionConductor; consultas pendientes. */
+@Repository
 public class LiquidacionConductorRepository {
+
+    protected final JdbcTemplate jdbc;
+
+    public LiquidacionConductorRepository(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
 }

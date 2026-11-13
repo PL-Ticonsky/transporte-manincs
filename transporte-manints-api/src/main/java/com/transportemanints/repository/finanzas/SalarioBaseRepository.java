@@ -1,5 +1,15 @@
 package com.transportemanints.repository.finanzas;
 
-/** Estructura inicial para salario_base; sin operaciones todavía. */
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+/** Acceso JDBC para SalarioBase; consultas pendientes. */
+@Repository
 public class SalarioBaseRepository {
+
+    protected final JdbcTemplate jdbc;
+
+    public SalarioBaseRepository(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
 }
