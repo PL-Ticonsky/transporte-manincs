@@ -25,3 +25,17 @@ El nombre `transportemanintz` es un valor inicial tomado del encabezado del DDL;
 - Los scripts SQL existentes están fuera de esta carpeta; no se ejecutan automáticamente al iniciar la API.
 
 Puedes compilar con `mvn test` y ejecutar con `mvn spring-boot:run` cuando tengas Maven y la conexión configurada.
+
+## Frontend inicial
+
+El frontend vive en `frontend/` y usa React, TypeScript y Vite. Por ahora contiene solamente la pantalla visual de inicio de sesión con cédula y contraseña; no envía datos ni autentica usuarios.
+
+Para verlo durante el desarrollo:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Vite mostrará la dirección local, normalmente `http://localhost:5173/`. La página HTML vacía del backend en `src/main/resources/static/index.html` no representa todavía este frontend.
