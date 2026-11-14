@@ -1,41 +1,30 @@
 # Transporte Manints API
 
-Proyecto Spring Boot 4.1.1 con Java 17, Spring Web MVC, JDBC y PostgreSQL.
-Mantiene `model`, `repository` y `controller` como capas principales, con subcarpetas por área.
+API Spring Boot 4.1.1 con Java 17, Spring Web MVC, JdbcTemplate y PostgreSQL.
+Las clases se agrupan por área dentro de `model`, `repository` y `controller`.
 
-## Configuración
-
-La conexión usa estas variables de entorno:
+## Conexión
 
 | Variable | Valor local predeterminado |
 |---|---|
-| `TRANSPORTE_DB_URL` | `jdbc:postgresql://localhost:5432/transportemanintz` |
+| `TRANSPORTE_DB_URL` | `jdbc:postgresql://localhost:5432/transportemanints?currentSchema=transporte` |
 | `TRANSPORTE_DB_USER` | `postgres` |
 | `TRANSPORTE_DB_PASSWORD` | vacío |
 | `PORT` | `8080` |
 
-El nombre `transportemanintz` es un valor inicial tomado del encabezado del DDL; ajusta `TRANSPORTE_DB_URL` al nombre real de tu base. No guardes la contraseña en el repositorio.
+Establece la contraseña mediante la variable de entorno. La base local existente usa el esquema `transporte`. Los scripts originales en `sql/` crean tablas en el esquema predeterminado (`public`), por lo que, al probarlos en una base nueva, usa una URL con `?currentSchema=public`. No ejecutes los scripts de creación sobre la base local existente.
 
-## Estado
+## Funcionalidad implementada para los talleres S2 y S3
 
-- Los modelos representan las 53 tablas del DDL.
-- Los repositorios ya reciben `JdbcTemplate`, pero todavía no contienen consultas SQL.
-- Los controladores son estructuras vacías; no hay endpoints.
-- `src/main/resources/static/index.html` aún está vacío.
-- Los scripts SQL existentes están fuera de esta carpeta; no se ejecutan automáticamente al iniciar la API.
+- `GET /solicitudes`, `GET /solicitudes/{id}`, `POST /solicitudes`, `PUT /solicitudes/{id}` y `DELETE /solicitudes/{id}`.
+- `GET /tipos-carga` y `POST /tipos-carga`.
+- `POST /solicitudes/con-cotizacion`: registra solicitud y cotización en una transacción. Las validaciones de entrada responden 400 y las restricciones de base de datos responden 409.
+- `/` sirve una página sencilla que lista solicitudes y envía el formulario de alta conjunta.
 
-Puedes compilar con `mvn test` y ejecutar con `mvn spring-boot:run` cuando tengas Maven y la conexión configurada.
+Los demás modelos, repositorios y controladores siguen siendo la estructura inicial del proyecto; sus operaciones todavía no están implementadas.
 
-## Frontend inicial
+## Ejecutar
 
-El frontend vive en `frontend/` y usa React, TypeScript y Vite. Por ahora contiene solamente la pantalla visual de inicio de sesión con cédula y contraseña; no envía datos ni autentica usuarios.
+Configura las variables anteriores y ejecuta `mvn spring-boot:run` desde esta carpeta. El frontend React en `frontend/` conserva su pantalla de inicio de sesión de muestra; no autentica usuarios y se ejecuta por separado con `npm install` y `npm run dev`.
 
-Para verlo durante el desarrollo:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Vite mostrará la dirección local, normalmente `http://localhost:5173/`. La página HTML vacía del backend en `src/main/resources/static/index.html` no representa todavía este frontend.
+El DDL y la población sintética del proyecto están en `sql/`. La documentación del diseño, los endpoints y las pruebas está en `Documentacion Transporte Manints/API REST/` dentro del vault de Obsidian.
