@@ -1,0 +1,5 @@
+.env*
+.venv*/
+datos/
+neo4j_import/
+__pycache__/
