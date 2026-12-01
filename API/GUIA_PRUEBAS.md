@@ -172,11 +172,13 @@ Cada recurso tiene `GET /auditorias/entidad` y `GET /auditorias/entidad/{id}`; n
 
 La suite `python3 tests/integracion.py --interfaz` crea PostgreSQL temporal, ejecuta los SQL y las pruebas HTTP, verifica el navegador y detiene los servicios al terminar. No se conecta a `transporte`.
 
-La validación de interfaz cubre el acceso en dos pasos, contraseña incorrecta, cambio de cédula, mostrar/ocultar contraseña, aislamiento del propietario, edición autorizada, campos protegidos, filtros, endpoints por permisos, mapa, zoom, bandejas de todos los perfiles, usuario multirrol, móvil y cierre de sesión. Se conservan las 107 pruebas HTTP del backend.
+La validación de interfaz cubre el acceso en dos pasos, contraseña incorrecta, cambio de cédula, mostrar/ocultar contraseña, aislamiento del propietario, edición autorizada, campos protegidos, filtros, endpoints por permisos, mapa, zoom, bandejas de todos los perfiles, usuario multirrol, móvil y cierre de sesión. La última ejecución final tiene 136 comprobaciones HTTP/SQL correctas y siete grupos de comprobaciones de navegador, incluyendo los procedimientos, la concurrencia y el rollback del pago.
 
-## Demostración local de esta sesión
+## Demostración local de la versión final
 
-Vista disponible temporalmente en `http://127.0.0.1:18093/`, conectada a `manints_demo` en un clúster independiente, puerto 55449. Las 18 cuentas se verificaron contra esa copia con contraseña `123`. Solo en esa demostración se habilitó la ficha del gestor `1000000018`; la población original y la base `transporte` permanecen sin cambios. Los datos de esta vista son sintéticos.
+Ejecutar `python3 API/tests/demostracion.py` desde la raíz. La vista temporal queda en `http://127.0.0.1:18094/`, con base `backend_prueba` en un clúster independiente, puerto 55450. Las cuentas sintéticas usan `123`; en esta copia se habilita el gestor y el gerente 1000000004 reúne temporalmente el rol analista para comprobar el alta conjunta. Los maestros de población y la base `transporte` no se modifican.
+
+La herramienta imprime los ID de dos cotizaciones aceptadas: una permite confirmar con éxito y la otra tiene un CHECK exclusivo del entorno temporal para demostrar un fallo después de guardar el pago. Detener con Ctrl+C. No instalar ese CHECK en una base de trabajo.
 
 ## Operaciones finales integradas
 

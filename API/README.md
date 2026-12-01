@@ -1,6 +1,6 @@
 # Transporte Manints — backend JDBC e interfaz inicial
 
-Implementación del 30 de noviembre de 2026. Java 17, Spring Boot 4.1.1, Spring MVC, JdbcTemplate y PostgreSQL. La interfaz inicial está en `src/main/resources/static/` y se sirve con la API. El prototipo React de `frontend/` se conserva por separado; no hace falta iniciarlo para utilizar esta interfaz.
+Implementación actualizada el 1 de diciembre de 2026. Java 17, Spring Boot 4.1.1, Spring MVC, JdbcTemplate y PostgreSQL. La interfaz inicial está en `src/main/resources/static/` y se sirve con la API. El prototipo React de `frontend/` se conserva por separado; no hace falta iniciarlo para utilizar esta interfaz.
 
 ## Arquitectura
 
@@ -210,3 +210,5 @@ La [guía de pruebas](GUIA_PRUEBAS.md) contiene las 18 cuentas sintéticas, sus 
 El POST de pago recibe `{"idCotizacion": 21}` y opcionalmente `nitProveedor`. Requiere gerente de esa bodega o admin. Cambia pago y cotización conjuntamente. El CRUD técnico que confirma pagos también usa ese procedimiento; un pago confirmado no se elimina ni se modifica mediante CRUD. Las capacidades procedimentales no conceden escritura genérica a las cuentas operativas.
 
 Los tres formularios y los reportes están en la pestaña Operaciones según permisos. El alta conjunta solicitud/cotización también tiene formulario cuando la cuenta reúne ambas capacidades. Hay 202 combinaciones de método/ruta contando los seis endpoints nuevos. Evidencias y documento final en `../docs/`.
+
+Validación final: 136 comprobaciones HTTP/SQL y siete grupos de navegador correctos; archivos de evidencia en `../docs/evidencias/`.
