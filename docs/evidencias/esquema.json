@@ -1,0 +1,3730 @@
+[
+  {
+    "table_name": "admin",
+    "columnas": [
+      {
+        "nombre": "cedula",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "fecha_asignacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "admin_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "pk_admin",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (cedula)"
+      },
+      {
+        "nombre": "fk_admin_cedula",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula) REFERENCES usuario(cedula)"
+      }
+    ]
+  },
+  {
+    "table_name": "analista",
+    "columnas": [
+      {
+        "nombre": "cedula",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "fecha_asignacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "analista_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "pk_analista",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (cedula)"
+      },
+      {
+        "nombre": "fk_analista_cedula",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula) REFERENCES usuario(cedula)"
+      }
+    ]
+  },
+  {
+    "table_name": "api_idempotencia",
+    "columnas": [
+      {
+        "nombre": "cedula",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "clave",
+        "tipo": "uuid",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "huella",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "respuesta",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_creacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "NO"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "api_idempotencia_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "api_idempotencia_clave_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL clave"
+      },
+      {
+        "nombre": "api_idempotencia_huella_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL huella"
+      },
+      {
+        "nombre": "api_idempotencia_fecha_creacion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL fecha_creacion"
+      },
+      {
+        "nombre": "api_idempotencia_pkey",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (cedula, clave)"
+      }
+    ]
+  },
+  {
+    "table_name": "arriendo_semirremolque",
+    "columnas": [
+      {
+        "nombre": "id_arriendo_semirremolque",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "placa_semirremolque",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "valor_arriendo",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "periodicidad",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_inicio",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_fin",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_pago",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_pago",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "arriendo_semirremolque_id_arriendo_semirremolque_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_arriendo_semirremolque"
+      },
+      {
+        "nombre": "arriendo_semirremolque_placa_semirremolque_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL placa_semirremolque"
+      },
+      {
+        "nombre": "pk_arriendo_semirremolque",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_arriendo_semirremolque)"
+      },
+      {
+        "nombre": "fk_arriendo_semirremolque_placa_semirremolque",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (placa_semirremolque) REFERENCES semirremolque(placa)"
+      },
+      {
+        "nombre": "ck_arriendo_semirremolque_valor_arriendo",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_arriendo IS NULL) OR ((valor_arriendo > (0)::numeric) AND (valor_arriendo < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_arriendo_semirremolque_fecha_inicio_fecha_fin",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_inicio IS NULL) OR (fecha_fin IS NULL) OR (fecha_fin >= fecha_inicio)))"
+      },
+      {
+        "nombre": "ck_arriendo_semirremolque_estado_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_pago IS NULL) OR (lower(btrim(estado_pago)) = ANY (ARRAY['pendiente'::text, 'pagado'::text, 'cancelado'::text]))))"
+      },
+      {
+        "nombre": "ck_arriendo_semirremolque_pago_con_fecha",
+        "tipo": "c",
+        "definicion": "CHECK (((lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado'::text) OR (fecha_pago IS NOT NULL)))"
+      }
+    ]
+  },
+  {
+    "table_name": "arriendo_tractocamion",
+    "columnas": [
+      {
+        "nombre": "id_arriendo_tractocamion",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "placa_tractocamion",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "valor_arriendo",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "periodicidad",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_inicio",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_fin",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_pago",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_pago",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "arriendo_tractocamion_id_arriendo_tractocamion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_arriendo_tractocamion"
+      },
+      {
+        "nombre": "arriendo_tractocamion_placa_tractocamion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL placa_tractocamion"
+      },
+      {
+        "nombre": "pk_arriendo_tractocamion",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_arriendo_tractocamion)"
+      },
+      {
+        "nombre": "fk_arriendo_tractocamion_placa_tractocamion",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (placa_tractocamion) REFERENCES tractocamion(placa)"
+      },
+      {
+        "nombre": "ck_arriendo_tractocamion_valor_arriendo",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_arriendo IS NULL) OR ((valor_arriendo > (0)::numeric) AND (valor_arriendo < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_arriendo_tractocamion_fecha_inicio_fecha_fin",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_inicio IS NULL) OR (fecha_fin IS NULL) OR (fecha_fin >= fecha_inicio)))"
+      },
+      {
+        "nombre": "ck_arriendo_tractocamion_estado_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_pago IS NULL) OR (lower(btrim(estado_pago)) = ANY (ARRAY['pendiente'::text, 'pagado'::text, 'cancelado'::text]))))"
+      },
+      {
+        "nombre": "ck_arriendo_tractocamion_pago_con_fecha",
+        "tipo": "c",
+        "definicion": "CHECK (((lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado'::text) OR (fecha_pago IS NOT NULL)))"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_admin",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_admin_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_admin",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_analista",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_analista_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_analista",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_arriendo_semirremolque",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_arriendo_semirremolque_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_arriendo_semirremolque",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_arriendo_tractocamion",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_arriendo_tractocamion_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_arriendo_tractocamion",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_bodega",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_bodega_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_bodega",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_conductor",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_conductor_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_conductor",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_cotizacion_solicitud",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_cotizacion_solicitud_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_cotizacion_solicitud",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_gerente",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_gerente_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_gerente",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_gestor_rutas",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_gestor_rutas_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_gestor_rutas",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_liquidacion_conductor",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_liquidacion_conductor_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_liquidacion_conductor",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_liquidacion_semirremolque",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_liquidacion_semirremolque_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_liquidacion_semirremolque",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_liquidacion_tractocamion",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_liquidacion_tractocamion_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_liquidacion_tractocamion",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_manifiesto",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_manifiesto_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_manifiesto",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_multa",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_multa",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_multa_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "audit_multa_id_multa_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_multa"
+      },
+      {
+        "nombre": "pk_audit_multa",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      },
+      {
+        "nombre": "fk_audit_multa_id_multa",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_multa) REFERENCES multa(id_multa)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_propietario",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_propietario_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_propietario",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_proveedor",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_proveedor_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_proveedor",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_ruta",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_ruta_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_ruta",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_salario_base",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_salario_base_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_salario_base",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_semirremolque",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_semirremolque_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_semirremolque",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_sudo",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_sudo_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_sudo",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_telefono",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_telefono_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_telefono",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_tipo_carga",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_tipo_carga_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_tipo_carga",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_tractocamion",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_tractocamion_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_tractocamion",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "audit_usuario",
+    "columnas": [
+      {
+        "nombre": "id_auditoria",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_registro",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "operacion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_operacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula_responsable",
+        "tipo": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_anteriores",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "datos_nuevos",
+        "tipo": "jsonb",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "audit_usuario_id_auditoria_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_auditoria"
+      },
+      {
+        "nombre": "pk_audit_usuario",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_auditoria)"
+      }
+    ]
+  },
+  {
+    "table_name": "bodega",
+    "columnas": [
+      {
+        "nombre": "id_bodega",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "nit_proveedor",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "cedula_gerente",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "direccion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "id_municipio",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "nombre_bodega",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_registro",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "activa",
+        "tipo": "boolean",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "bodega_id_bodega_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_bodega"
+      },
+      {
+        "nombre": "bodega_nit_proveedor_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL nit_proveedor"
+      },
+      {
+        "nombre": "bodega_cedula_gerente_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula_gerente"
+      },
+      {
+        "nombre": "bodega_id_municipio_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_municipio"
+      },
+      {
+        "nombre": "pk_bodega",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_bodega)"
+      },
+      {
+        "nombre": "bodega_cedula_gerente_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (cedula_gerente)"
+      },
+      {
+        "nombre": "fk_bodega_nit_proveedor",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (nit_proveedor) REFERENCES proveedor(nit)"
+      },
+      {
+        "nombre": "fk_bodega_cedula_gerente",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula_gerente) REFERENCES gerente(cedula)"
+      },
+      {
+        "nombre": "fk_bodega_id_municipio",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_municipio) REFERENCES municipio(id_municipio)"
+      }
+    ]
+  },
+  {
+    "table_name": "conductor",
+    "columnas": [
+      {
+        "nombre": "cedula",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "numero_licencia",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "categoria_licencia",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_vencimiento_licencia",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_habilitacion",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "conductor_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "pk_conductor",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (cedula)"
+      },
+      {
+        "nombre": "conductor_numero_licencia_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (numero_licencia)"
+      },
+      {
+        "nombre": "fk_conductor_cedula",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula) REFERENCES usuario(cedula)"
+      }
+    ]
+  },
+  {
+    "table_name": "cotizacion_solicitud",
+    "columnas": [
+      {
+        "nombre": "id_cotizacion",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_solicitud",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "cedula_analista",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "tarifa_kg_km",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "peso_cotizado_kg",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "distancia_estimada_km",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "duracion_estimada_horas",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "valor_total",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_cotizacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_vencimiento",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_cotizacion",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "cotizacion_solicitud_id_cotizacion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_cotizacion"
+      },
+      {
+        "nombre": "cotizacion_solicitud_id_solicitud_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_solicitud"
+      },
+      {
+        "nombre": "cotizacion_solicitud_cedula_analista_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula_analista"
+      },
+      {
+        "nombre": "pk_cotizacion_solicitud",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_cotizacion)"
+      },
+      {
+        "nombre": "fk_cotizacion_solicitud_id_solicitud",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_solicitud) REFERENCES solicitud(id_solicitud)"
+      },
+      {
+        "nombre": "fk_cotizacion_solicitud_cedula_analista",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula_analista) REFERENCES analista(cedula)"
+      },
+      {
+        "nombre": "ck_cotizacion_solicitud_tarifa_kg_km",
+        "tipo": "c",
+        "definicion": "CHECK (((tarifa_kg_km IS NOT NULL) AND (tarifa_kg_km > (0)::numeric) AND (tarifa_kg_km < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_cotizacion_solicitud_peso_cotizado_kg",
+        "tipo": "c",
+        "definicion": "CHECK (((peso_cotizado_kg IS NOT NULL) AND (peso_cotizado_kg > (0)::numeric) AND (peso_cotizado_kg < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_cotizacion_solicitud_distancia_estimada_km",
+        "tipo": "c",
+        "definicion": "CHECK (((distancia_estimada_km IS NOT NULL) AND (distancia_estimada_km > (0)::numeric) AND (distancia_estimada_km < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_cotizacion_solicitud_duracion_estimada_horas",
+        "tipo": "c",
+        "definicion": "CHECK (((duracion_estimada_horas IS NULL) OR ((duracion_estimada_horas > (0)::numeric) AND (duracion_estimada_horas < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_cotizacion_solicitud_valor_total",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_total IS NOT NULL) AND (valor_total >= (0)::numeric) AND (valor_total < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_cotizacion_solicitud_valor_total_calculado",
+        "tipo": "c",
+        "definicion": "CHECK ((valor_total = ((tarifa_kg_km * peso_cotizado_kg) * distancia_estimada_km)))"
+      },
+      {
+        "nombre": "ck_cotizacion_solicitud_fecha_cotizacion_fecha_vencimiento",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_cotizacion IS NULL) OR (fecha_vencimiento IS NULL) OR (fecha_vencimiento > fecha_cotizacion)))"
+      },
+      {
+        "nombre": "ck_cotizacion_solicitud_estado_cotizacion",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_cotizacion IS NULL) OR (lower(btrim(estado_cotizacion)) = ANY (ARRAY['pendiente'::text, 'emitida'::text, 'aceptada'::text, 'rechazada'::text, 'vencida'::text, 'cancelada'::text, 'pagada'::text]))))"
+      }
+    ]
+  },
+  {
+    "table_name": "departamento",
+    "columnas": [
+      {
+        "nombre": "id_departamento",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "nombre",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "departamento_id_departamento_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_departamento"
+      },
+      {
+        "nombre": "pk_departamento",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_departamento)"
+      }
+    ]
+  },
+  {
+    "table_name": "gerente",
+    "columnas": [
+      {
+        "nombre": "cedula",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "fecha_vinculacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_vinculacion",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "gerente_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "pk_gerente",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (cedula)"
+      },
+      {
+        "nombre": "fk_gerente_cedula",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula) REFERENCES usuario(cedula)"
+      }
+    ]
+  },
+  {
+    "table_name": "gestor_rutas",
+    "columnas": [
+      {
+        "nombre": "cedula",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "fecha_asignacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "gestor_rutas_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "pk_gestor_rutas",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (cedula)"
+      },
+      {
+        "nombre": "fk_gestor_rutas_cedula",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula) REFERENCES usuario(cedula)"
+      }
+    ]
+  },
+  {
+    "table_name": "liquidacion_conductor",
+    "columnas": [
+      {
+        "nombre": "id_liquidacion_conductor",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_manifiesto",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "valor_base_carga",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "porcentaje_conductor",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "valor_comision",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "descuentos",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "valor_final",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_liquidacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_pago",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_pago",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "liquidacion_conductor_id_liquidacion_conductor_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_liquidacion_conductor"
+      },
+      {
+        "nombre": "liquidacion_conductor_id_manifiesto_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_manifiesto"
+      },
+      {
+        "nombre": "pk_liquidacion_conductor",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_liquidacion_conductor)"
+      },
+      {
+        "nombre": "liquidacion_conductor_id_manifiesto_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (id_manifiesto)"
+      },
+      {
+        "nombre": "fk_liquidacion_conductor_id_manifiesto",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_manifiesto) REFERENCES manifiesto(id_manifiesto)"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_pago_con_fecha",
+        "tipo": "c",
+        "definicion": "CHECK (((lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado'::text) OR (fecha_pago IS NOT NULL)))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_valor_base_carga",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_base_carga IS NOT NULL) AND (valor_base_carga >= (0)::numeric) AND (valor_base_carga < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_valor_comision",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_comision IS NOT NULL) AND (valor_comision >= (0)::numeric) AND (valor_comision < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_descuentos",
+        "tipo": "c",
+        "definicion": "CHECK (((descuentos IS NOT NULL) AND (descuentos >= (0)::numeric) AND (descuentos < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_valor_final",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_final IS NOT NULL) AND (valor_final >= (0)::numeric) AND (valor_final < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_porcentaje",
+        "tipo": "c",
+        "definicion": "CHECK (((porcentaje_conductor IS NOT NULL) AND ((porcentaje_conductor >= (0)::numeric) AND (porcentaje_conductor <= (100)::numeric))))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_comision_calculada",
+        "tipo": "c",
+        "definicion": "CHECK ((valor_comision = ((valor_base_carga * porcentaje_conductor) / (100)::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_descuentos_limite",
+        "tipo": "c",
+        "definicion": "CHECK ((descuentos <= valor_comision))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_valor_final_calculado",
+        "tipo": "c",
+        "definicion": "CHECK ((valor_final = (valor_comision - descuentos)))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_fecha_liquidacion_fecha_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_liquidacion IS NULL) OR (fecha_pago IS NULL) OR (fecha_pago >= fecha_liquidacion)))"
+      },
+      {
+        "nombre": "ck_liquidacion_conductor_estado_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_pago IS NULL) OR (lower(btrim(estado_pago)) = ANY (ARRAY['pendiente'::text, 'pagado'::text, 'cancelado'::text]))))"
+      }
+    ]
+  },
+  {
+    "table_name": "liquidacion_semirremolque",
+    "columnas": [
+      {
+        "nombre": "id_liquidacion_semirremolque",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_manifiesto",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "valor_base",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "porcentaje_propietario",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "valor_comision",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "descuentos",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "valor_final",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_liquidacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_pago",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_pago",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "liquidacion_semirremolque_id_liquidacion_semirremolque_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_liquidacion_semirremolque"
+      },
+      {
+        "nombre": "liquidacion_semirremolque_id_manifiesto_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_manifiesto"
+      },
+      {
+        "nombre": "pk_liquidacion_semirremolque",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_liquidacion_semirremolque)"
+      },
+      {
+        "nombre": "liquidacion_semirremolque_id_manifiesto_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (id_manifiesto)"
+      },
+      {
+        "nombre": "fk_liquidacion_semirremolque_id_manifiesto",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_manifiesto) REFERENCES manifiesto(id_manifiesto)"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_comision_calculada",
+        "tipo": "c",
+        "definicion": "CHECK ((valor_comision = ((valor_base * porcentaje_propietario) / (100)::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_valor_base",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_base IS NOT NULL) AND (valor_base >= (0)::numeric) AND (valor_base < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_valor_comision",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_comision IS NOT NULL) AND (valor_comision >= (0)::numeric) AND (valor_comision < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_descuentos",
+        "tipo": "c",
+        "definicion": "CHECK (((descuentos IS NOT NULL) AND (descuentos >= (0)::numeric) AND (descuentos < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_valor_final",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_final IS NOT NULL) AND (valor_final >= (0)::numeric) AND (valor_final < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_porcentaje",
+        "tipo": "c",
+        "definicion": "CHECK (((porcentaje_propietario IS NOT NULL) AND ((porcentaje_propietario >= (0)::numeric) AND (porcentaje_propietario <= (100)::numeric))))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_descuentos_limite",
+        "tipo": "c",
+        "definicion": "CHECK ((descuentos <= valor_comision))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_valor_final_calculado",
+        "tipo": "c",
+        "definicion": "CHECK ((valor_final = (valor_comision - descuentos)))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_fecha_liquidacion_fecha_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_liquidacion IS NULL) OR (fecha_pago IS NULL) OR (fecha_pago >= fecha_liquidacion)))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_estado_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_pago IS NULL) OR (lower(btrim(estado_pago)) = ANY (ARRAY['pendiente'::text, 'pagado'::text, 'cancelado'::text]))))"
+      },
+      {
+        "nombre": "ck_liquidacion_semirremolque_pago_con_fecha",
+        "tipo": "c",
+        "definicion": "CHECK (((lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado'::text) OR (fecha_pago IS NOT NULL)))"
+      }
+    ]
+  },
+  {
+    "table_name": "liquidacion_tractocamion",
+    "columnas": [
+      {
+        "nombre": "id_liquidacion_tractocamion",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_manifiesto",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "valor_base",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "porcentaje_propietario",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "valor_comision",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "descuentos",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "valor_final",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_liquidacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_pago",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_pago",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "liquidacion_tractocamion_id_liquidacion_tractocamion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_liquidacion_tractocamion"
+      },
+      {
+        "nombre": "liquidacion_tractocamion_id_manifiesto_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_manifiesto"
+      },
+      {
+        "nombre": "pk_liquidacion_tractocamion",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_liquidacion_tractocamion)"
+      },
+      {
+        "nombre": "liquidacion_tractocamion_id_manifiesto_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (id_manifiesto)"
+      },
+      {
+        "nombre": "fk_liquidacion_tractocamion_id_manifiesto",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_manifiesto) REFERENCES manifiesto(id_manifiesto)"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_valor_base",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_base IS NOT NULL) AND (valor_base >= (0)::numeric) AND (valor_base < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_valor_comision",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_comision IS NOT NULL) AND (valor_comision >= (0)::numeric) AND (valor_comision < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_descuentos",
+        "tipo": "c",
+        "definicion": "CHECK (((descuentos IS NOT NULL) AND (descuentos >= (0)::numeric) AND (descuentos < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_valor_final",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_final IS NOT NULL) AND (valor_final >= (0)::numeric) AND (valor_final < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_porcentaje",
+        "tipo": "c",
+        "definicion": "CHECK (((porcentaje_propietario IS NOT NULL) AND ((porcentaje_propietario >= (0)::numeric) AND (porcentaje_propietario <= (100)::numeric))))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_comision_calculada",
+        "tipo": "c",
+        "definicion": "CHECK ((valor_comision = ((valor_base * porcentaje_propietario) / (100)::numeric)))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_descuentos_limite",
+        "tipo": "c",
+        "definicion": "CHECK ((descuentos <= valor_comision))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_valor_final_calculado",
+        "tipo": "c",
+        "definicion": "CHECK ((valor_final = (valor_comision - descuentos)))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_fecha_liquidacion_fecha_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_liquidacion IS NULL) OR (fecha_pago IS NULL) OR (fecha_pago >= fecha_liquidacion)))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_estado_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_pago IS NULL) OR (lower(btrim(estado_pago)) = ANY (ARRAY['pendiente'::text, 'pagado'::text, 'cancelado'::text]))))"
+      },
+      {
+        "nombre": "ck_liquidacion_tractocamion_pago_con_fecha",
+        "tipo": "c",
+        "definicion": "CHECK (((lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado'::text) OR (fecha_pago IS NOT NULL)))"
+      }
+    ]
+  },
+  {
+    "table_name": "manifiesto",
+    "columnas": [
+      {
+        "nombre": "id_manifiesto",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_pago_proveedor",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "cedula_admin",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_ruta",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "placa_tractocamion",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "placa_semirremolque",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "cedula_conductor",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "numero_manifiesto_rndc",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_creacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_inicio",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_finalizacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_manifiesto",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "manifiesto_id_manifiesto_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_manifiesto"
+      },
+      {
+        "nombre": "manifiesto_id_pago_proveedor_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_pago_proveedor"
+      },
+      {
+        "nombre": "manifiesto_cedula_admin_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula_admin"
+      },
+      {
+        "nombre": "manifiesto_id_ruta_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_ruta"
+      },
+      {
+        "nombre": "manifiesto_placa_tractocamion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL placa_tractocamion"
+      },
+      {
+        "nombre": "manifiesto_placa_semirremolque_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL placa_semirremolque"
+      },
+      {
+        "nombre": "manifiesto_cedula_conductor_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula_conductor"
+      },
+      {
+        "nombre": "pk_manifiesto",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_manifiesto)"
+      },
+      {
+        "nombre": "manifiesto_id_pago_proveedor_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (id_pago_proveedor)"
+      },
+      {
+        "nombre": "manifiesto_numero_manifiesto_rndc_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (numero_manifiesto_rndc)"
+      },
+      {
+        "nombre": "fk_manifiesto_id_pago_proveedor",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_pago_proveedor) REFERENCES pago_proveedor(id_pago_proveedor)"
+      },
+      {
+        "nombre": "fk_manifiesto_cedula_admin",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula_admin) REFERENCES admin(cedula)"
+      },
+      {
+        "nombre": "fk_manifiesto_id_ruta",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_ruta) REFERENCES ruta(id_ruta)"
+      },
+      {
+        "nombre": "fk_manifiesto_placa_tractocamion",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (placa_tractocamion) REFERENCES tractocamion(placa)"
+      },
+      {
+        "nombre": "fk_manifiesto_placa_semirremolque",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (placa_semirremolque) REFERENCES semirremolque(placa)"
+      },
+      {
+        "nombre": "fk_manifiesto_cedula_conductor",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula_conductor) REFERENCES conductor(cedula)"
+      },
+      {
+        "nombre": "ck_manifiesto_fecha_creacion_fecha_inicio",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_creacion IS NULL) OR (fecha_inicio IS NULL) OR (fecha_inicio >= fecha_creacion)))"
+      },
+      {
+        "nombre": "ck_manifiesto_fecha_creacion_fecha_finalizacion",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_creacion IS NULL) OR (fecha_finalizacion IS NULL) OR (fecha_finalizacion >= fecha_creacion)))"
+      },
+      {
+        "nombre": "ck_manifiesto_fecha_inicio_fecha_finalizacion",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_inicio IS NULL) OR (fecha_finalizacion IS NULL) OR (fecha_finalizacion >= fecha_inicio)))"
+      },
+      {
+        "nombre": "ck_manifiesto_estado_manifiesto",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_manifiesto IS NULL) OR (lower(btrim(estado_manifiesto)) = ANY (ARRAY['pendiente'::text, 'programado'::text, 'asignado'::text, 'en_curso'::text, 'en_transito'::text, 'finalizado'::text, 'cancelado'::text]))))"
+      },
+      {
+        "nombre": "ck_manifiesto_finalizado_con_fechas",
+        "tipo": "c",
+        "definicion": "CHECK (((lower(btrim(estado_manifiesto)) IS DISTINCT FROM 'finalizado'::text) OR ((fecha_inicio IS NOT NULL) AND (fecha_finalizacion IS NOT NULL))))"
+      }
+    ]
+  },
+  {
+    "table_name": "multa",
+    "columnas": [
+      {
+        "nombre": "id_multa",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "cedula_usuario",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "numero_referencia",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "descripcion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "valor_multa",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_imposicion",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_vencimiento",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_pago",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_multa",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_registro",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "multa_id_multa_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_multa"
+      },
+      {
+        "nombre": "multa_cedula_usuario_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula_usuario"
+      },
+      {
+        "nombre": "pk_multa",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_multa)"
+      },
+      {
+        "nombre": "multa_numero_referencia_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (numero_referencia)"
+      },
+      {
+        "nombre": "fk_multa_cedula_usuario",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula_usuario) REFERENCES usuario(cedula)"
+      },
+      {
+        "nombre": "ck_multa_valor_multa",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_multa IS NULL) OR ((valor_multa > (0)::numeric) AND (valor_multa < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_multa_fecha_imposicion_fecha_vencimiento",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_imposicion IS NULL) OR (fecha_vencimiento IS NULL) OR (fecha_vencimiento >= fecha_imposicion)))"
+      },
+      {
+        "nombre": "ck_multa_fecha_imposicion_fecha_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_imposicion IS NULL) OR (fecha_pago IS NULL) OR (fecha_pago >= fecha_imposicion)))"
+      },
+      {
+        "nombre": "ck_multa_estado_multa",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_multa IS NULL) OR (lower(btrim(estado_multa)) = ANY (ARRAY['pendiente'::text, 'pagada'::text, 'anulada'::text]))))"
+      }
+    ]
+  },
+  {
+    "table_name": "municipio",
+    "columnas": [
+      {
+        "nombre": "id_municipio",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "nombre",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "id_departamento",
+        "tipo": "integer",
+        "nullable": "NO"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "municipio_id_municipio_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_municipio"
+      },
+      {
+        "nombre": "municipio_id_departamento_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_departamento"
+      },
+      {
+        "nombre": "pk_municipio",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_municipio)"
+      },
+      {
+        "nombre": "fk_municipio_id_departamento",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_departamento) REFERENCES departamento(id_departamento)"
+      }
+    ]
+  },
+  {
+    "table_name": "pago_proveedor",
+    "columnas": [
+      {
+        "nombre": "id_pago_proveedor",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_cotizacion",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "nit_proveedor",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "estado_pago",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_pago",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "pago_proveedor_id_pago_proveedor_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_pago_proveedor"
+      },
+      {
+        "nombre": "pago_proveedor_id_cotizacion_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_cotizacion"
+      },
+      {
+        "nombre": "pago_proveedor_nit_proveedor_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL nit_proveedor"
+      },
+      {
+        "nombre": "pk_pago_proveedor",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_pago_proveedor)"
+      },
+      {
+        "nombre": "pago_proveedor_id_cotizacion_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (id_cotizacion)"
+      },
+      {
+        "nombre": "fk_pago_proveedor_id_cotizacion",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_cotizacion) REFERENCES cotizacion_solicitud(id_cotizacion)"
+      },
+      {
+        "nombre": "fk_pago_proveedor_nit_proveedor",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (nit_proveedor) REFERENCES proveedor(nit)"
+      },
+      {
+        "nombre": "ck_pago_proveedor_estado_pago",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_pago IS NULL) OR (lower(btrim(estado_pago)) = ANY (ARRAY['pendiente'::text, 'realizado'::text, 'cancelado'::text, 'revertido'::text]))))"
+      },
+      {
+        "nombre": "ck_pago_proveedor_pago_con_fecha",
+        "tipo": "c",
+        "definicion": "CHECK (((lower(btrim(estado_pago)) IS DISTINCT FROM 'realizado'::text) OR (fecha_pago IS NOT NULL)))"
+      }
+    ]
+  },
+  {
+    "table_name": "propietario",
+    "columnas": [
+      {
+        "nombre": "cedula",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "fecha_registro",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "propietario_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "pk_propietario",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (cedula)"
+      },
+      {
+        "nombre": "fk_propietario_cedula",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula) REFERENCES usuario(cedula)"
+      }
+    ]
+  },
+  {
+    "table_name": "proveedor",
+    "columnas": [
+      {
+        "nombre": "nit",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "nombre_empresa",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "direccion_sede_principal",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "id_municipio",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "telefono",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "correo_contacto",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_registro",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "activo",
+        "tipo": "boolean",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "proveedor_nit_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL nit"
+      },
+      {
+        "nombre": "proveedor_id_municipio_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_municipio"
+      },
+      {
+        "nombre": "pk_proveedor",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (nit)"
+      },
+      {
+        "nombre": "fk_proveedor_id_municipio",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_municipio) REFERENCES municipio(id_municipio)"
+      }
+    ]
+  },
+  {
+    "table_name": "ruta",
+    "columnas": [
+      {
+        "nombre": "id_ruta",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_municipio_origen",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_municipio_destino",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "distancia_total_km",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "tiempo_estimado_min",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "costo_estimado",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_calculo",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "algoritmo_utilizado",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "version_grafo",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_ruta",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "geometria_json",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "ruta_id_ruta_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_ruta"
+      },
+      {
+        "nombre": "ruta_id_municipio_origen_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_municipio_origen"
+      },
+      {
+        "nombre": "ruta_id_municipio_destino_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_municipio_destino"
+      },
+      {
+        "nombre": "pk_ruta",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_ruta)"
+      },
+      {
+        "nombre": "fk_ruta_id_municipio_origen",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_municipio_origen) REFERENCES municipio(id_municipio)"
+      },
+      {
+        "nombre": "fk_ruta_id_municipio_destino",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_municipio_destino) REFERENCES municipio(id_municipio)"
+      },
+      {
+        "nombre": "ck_ruta_distancia_total_km",
+        "tipo": "c",
+        "definicion": "CHECK (((distancia_total_km IS NULL) OR ((distancia_total_km > (0)::numeric) AND (distancia_total_km < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_ruta_tiempo_estimado_min",
+        "tipo": "c",
+        "definicion": "CHECK (((tiempo_estimado_min IS NULL) OR ((tiempo_estimado_min > (0)::numeric) AND (tiempo_estimado_min < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_ruta_costo_estimado",
+        "tipo": "c",
+        "definicion": "CHECK (((costo_estimado IS NULL) OR ((costo_estimado >= (0)::numeric) AND (costo_estimado < 'Infinity'::numeric))))"
+      }
+    ]
+  },
+  {
+    "table_name": "ruta_segmento",
+    "columnas": [
+      {
+        "nombre": "id_ruta",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "orden_segmento",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_carretera_neo4j",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "distancia_segmento_km",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "tiempo_estimado_min",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "costo_estimado_segmento",
+        "tipo": "numeric",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "ruta_segmento_id_ruta_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_ruta"
+      },
+      {
+        "nombre": "ruta_segmento_orden_segmento_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL orden_segmento"
+      },
+      {
+        "nombre": "pk_ruta_segmento",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_ruta, orden_segmento)"
+      },
+      {
+        "nombre": "fk_ruta_segmento_id_ruta",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_ruta) REFERENCES ruta(id_ruta)"
+      },
+      {
+        "nombre": "ck_ruta_segmento_distancia_segmento_km",
+        "tipo": "c",
+        "definicion": "CHECK (((distancia_segmento_km IS NULL) OR ((distancia_segmento_km > (0)::numeric) AND (distancia_segmento_km < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_ruta_segmento_tiempo_estimado_min",
+        "tipo": "c",
+        "definicion": "CHECK (((tiempo_estimado_min IS NULL) OR ((tiempo_estimado_min > (0)::numeric) AND (tiempo_estimado_min < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_ruta_segmento_costo_estimado_segmento",
+        "tipo": "c",
+        "definicion": "CHECK (((costo_estimado_segmento IS NULL) OR ((costo_estimado_segmento >= (0)::numeric) AND (costo_estimado_segmento < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_ruta_segmento_orden_positivo",
+        "tipo": "c",
+        "definicion": "CHECK ((orden_segmento > 0))"
+      }
+    ]
+  },
+  {
+    "table_name": "salario_base",
+    "columnas": [
+      {
+        "nombre": "id_salario",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "cedula_conductor",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "valor_salario",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_inicio_vigencia",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_fin_vigencia",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_registro",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "salario_base_id_salario_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_salario"
+      },
+      {
+        "nombre": "salario_base_cedula_conductor_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula_conductor"
+      },
+      {
+        "nombre": "pk_salario_base",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_salario)"
+      },
+      {
+        "nombre": "fk_salario_base_cedula_conductor",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula_conductor) REFERENCES conductor(cedula)"
+      },
+      {
+        "nombre": "ck_salario_base_valor_salario",
+        "tipo": "c",
+        "definicion": "CHECK (((valor_salario IS NULL) OR ((valor_salario > (0)::numeric) AND (valor_salario < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_salario_base_fecha_inicio_vigencia_fecha_fin_vigencia",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_inicio_vigencia IS NULL) OR (fecha_fin_vigencia IS NULL) OR (fecha_fin_vigencia >= fecha_inicio_vigencia)))"
+      }
+    ]
+  },
+  {
+    "table_name": "semirremolque",
+    "columnas": [
+      {
+        "nombre": "placa",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "cedula_propietario",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "numero_licencia_transito",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "marca",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "modelo",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "anio_fabricacion",
+        "tipo": "integer",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "numero_ejes",
+        "tipo": "integer",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "peso_vacio_kg",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "capacidad_carga_kg",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "tipo_semirremolque",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "refrigerado",
+        "tipo": "boolean",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "diametro_perno_rey_pulg",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "altura_acoplamiento_mm",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_operativo",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_registro",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "semirremolque_placa_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL placa"
+      },
+      {
+        "nombre": "semirremolque_cedula_propietario_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula_propietario"
+      },
+      {
+        "nombre": "pk_semirremolque",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (placa)"
+      },
+      {
+        "nombre": "semirremolque_numero_licencia_transito_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (numero_licencia_transito)"
+      },
+      {
+        "nombre": "fk_semirremolque_cedula_propietario",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula_propietario) REFERENCES propietario(cedula)"
+      },
+      {
+        "nombre": "ck_semirremolque_numero_ejes",
+        "tipo": "c",
+        "definicion": "CHECK (((numero_ejes IS NULL) OR ((numero_ejes > 0) AND ((numero_ejes)::numeric < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_semirremolque_peso_vacio_kg",
+        "tipo": "c",
+        "definicion": "CHECK (((peso_vacio_kg IS NULL) OR ((peso_vacio_kg > (0)::numeric) AND (peso_vacio_kg < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_semirremolque_capacidad_carga_kg",
+        "tipo": "c",
+        "definicion": "CHECK (((capacidad_carga_kg IS NULL) OR ((capacidad_carga_kg > (0)::numeric) AND (capacidad_carga_kg < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_semirremolque_diametro_perno_rey_pulg",
+        "tipo": "c",
+        "definicion": "CHECK (((diametro_perno_rey_pulg IS NULL) OR ((diametro_perno_rey_pulg > (0)::numeric) AND (diametro_perno_rey_pulg < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_semirremolque_altura_acoplamiento_mm",
+        "tipo": "c",
+        "definicion": "CHECK (((altura_acoplamiento_mm IS NULL) OR ((altura_acoplamiento_mm > (0)::numeric) AND (altura_acoplamiento_mm < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_semirremolque_anio_fabricacion",
+        "tipo": "c",
+        "definicion": "CHECK (((anio_fabricacion IS NULL) OR ((anio_fabricacion > 0) AND ((anio_fabricacion)::numeric < 'Infinity'::numeric))))"
+      }
+    ]
+  },
+  {
+    "table_name": "solicitud",
+    "columnas": [
+      {
+        "nombre": "id_solicitud",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_bodega_origen",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_municipio_destino",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "id_tipo_carga",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "direccion_destino",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "peso_carga_kg",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "descripcion_mercancia",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_creacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_recoleccion_solicitada",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_entrega_estimada",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_solicitud",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "observaciones",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "solicitud_id_solicitud_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_solicitud"
+      },
+      {
+        "nombre": "solicitud_id_bodega_origen_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_bodega_origen"
+      },
+      {
+        "nombre": "solicitud_id_municipio_destino_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_municipio_destino"
+      },
+      {
+        "nombre": "solicitud_id_tipo_carga_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_tipo_carga"
+      },
+      {
+        "nombre": "pk_solicitud",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_solicitud)"
+      },
+      {
+        "nombre": "fk_solicitud_id_bodega_origen",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_bodega_origen) REFERENCES bodega(id_bodega)"
+      },
+      {
+        "nombre": "fk_solicitud_id_municipio_destino",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_municipio_destino) REFERENCES municipio(id_municipio)"
+      },
+      {
+        "nombre": "fk_solicitud_id_tipo_carga",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_tipo_carga) REFERENCES tipo_carga(id_tipo_carga)"
+      },
+      {
+        "nombre": "ck_solicitud_peso_carga_kg",
+        "tipo": "c",
+        "definicion": "CHECK (((peso_carga_kg IS NOT NULL) AND (peso_carga_kg > (0)::numeric) AND (peso_carga_kg < 'Infinity'::numeric)))"
+      },
+      {
+        "nombre": "ck_solicitud_fecha_creacion_fecha_recoleccion_solicitada",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_creacion IS NULL) OR (fecha_recoleccion_solicitada IS NULL) OR (fecha_recoleccion_solicitada >= fecha_creacion)))"
+      },
+      {
+        "nombre": "ck_solicitud_fecha_creacion_fecha_entrega_estimada",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_creacion IS NULL) OR (fecha_entrega_estimada IS NULL) OR (fecha_entrega_estimada >= fecha_creacion)))"
+      },
+      {
+        "nombre": "ck_solicitud_fechas_recoleccion_entrega",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_recoleccion_solicitada IS NULL) OR (fecha_entrega_estimada IS NULL) OR (fecha_entrega_estimada > fecha_recoleccion_solicitada)))"
+      },
+      {
+        "nombre": "ck_solicitud_estado_solicitud",
+        "tipo": "c",
+        "definicion": "CHECK (((estado_solicitud IS NULL) OR (lower(btrim(estado_solicitud)) = ANY (ARRAY['pendiente'::text, 'cotizada'::text, 'aceptada'::text, 'aprobada'::text, 'programada'::text, 'en_proceso'::text, 'en_transito'::text, 'finalizada'::text, 'rechazada'::text, 'cancelada'::text]))))"
+      }
+    ]
+  },
+  {
+    "table_name": "sudo",
+    "columnas": [
+      {
+        "nombre": "cedula",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "fecha_asignacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "sudo_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "pk_sudo",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (cedula)"
+      },
+      {
+        "nombre": "fk_sudo_cedula",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula) REFERENCES usuario(cedula)"
+      }
+    ]
+  },
+  {
+    "table_name": "telefono",
+    "columnas": [
+      {
+        "nombre": "telefono",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "codigo",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cedula",
+        "tipo": "character varying",
+        "nullable": "NO"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "telefono_telefono_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL telefono"
+      },
+      {
+        "nombre": "telefono_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "pk_telefono",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (telefono)"
+      },
+      {
+        "nombre": "fk_telefono_cedula",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula) REFERENCES usuario(cedula)"
+      }
+    ]
+  },
+  {
+    "table_name": "tipo_carga",
+    "columnas": [
+      {
+        "nombre": "id_tipo_carga",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "codigo_carga",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "descripcion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "requiere_refrigeracion",
+        "tipo": "boolean",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "precio_kg_km",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "activo",
+        "tipo": "boolean",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "tipo_carga_id_tipo_carga_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_tipo_carga"
+      },
+      {
+        "nombre": "pk_tipo_carga",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (id_tipo_carga)"
+      },
+      {
+        "nombre": "tipo_carga_codigo_carga_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (codigo_carga)"
+      },
+      {
+        "nombre": "ck_tipo_carga_precio_kg_km",
+        "tipo": "c",
+        "definicion": "CHECK (((precio_kg_km IS NULL) OR ((precio_kg_km > (0)::numeric) AND (precio_kg_km < 'Infinity'::numeric))))"
+      }
+    ]
+  },
+  {
+    "table_name": "tractocamion",
+    "columnas": [
+      {
+        "nombre": "placa",
+        "tipo": "text",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "cedula_propietario",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "numero_licencia_transito",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "marca",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "modelo",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "anio_fabricacion",
+        "tipo": "integer",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "numero_ejes",
+        "tipo": "integer",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "cilindraje_cc",
+        "tipo": "integer",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "capacidad_combustible_gal",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "peso_vacio_kg",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "capacidad_arrastre_kg",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "capacidad_quinta_rueda_kg",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "diametro_quinta_rueda_pulg",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "altura_quinta_rueda_mm",
+        "tipo": "numeric",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "estado_operativo",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_registro",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "tractocamion_placa_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL placa"
+      },
+      {
+        "nombre": "tractocamion_cedula_propietario_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula_propietario"
+      },
+      {
+        "nombre": "pk_tractocamion",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (placa)"
+      },
+      {
+        "nombre": "tractocamion_numero_licencia_transito_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (numero_licencia_transito)"
+      },
+      {
+        "nombre": "fk_tractocamion_cedula_propietario",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (cedula_propietario) REFERENCES propietario(cedula)"
+      },
+      {
+        "nombre": "ck_tractocamion_numero_ejes",
+        "tipo": "c",
+        "definicion": "CHECK (((numero_ejes IS NULL) OR ((numero_ejes > 0) AND ((numero_ejes)::numeric < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_tractocamion_cilindraje_cc",
+        "tipo": "c",
+        "definicion": "CHECK (((cilindraje_cc IS NULL) OR ((cilindraje_cc > 0) AND ((cilindraje_cc)::numeric < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_tractocamion_capacidad_combustible_gal",
+        "tipo": "c",
+        "definicion": "CHECK (((capacidad_combustible_gal IS NULL) OR ((capacidad_combustible_gal > (0)::numeric) AND (capacidad_combustible_gal < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_tractocamion_peso_vacio_kg",
+        "tipo": "c",
+        "definicion": "CHECK (((peso_vacio_kg IS NULL) OR ((peso_vacio_kg > (0)::numeric) AND (peso_vacio_kg < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_tractocamion_capacidad_arrastre_kg",
+        "tipo": "c",
+        "definicion": "CHECK (((capacidad_arrastre_kg IS NULL) OR ((capacidad_arrastre_kg > (0)::numeric) AND (capacidad_arrastre_kg < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_tractocamion_capacidad_quinta_rueda_kg",
+        "tipo": "c",
+        "definicion": "CHECK (((capacidad_quinta_rueda_kg IS NULL) OR ((capacidad_quinta_rueda_kg > (0)::numeric) AND (capacidad_quinta_rueda_kg < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_tractocamion_diametro_quinta_rueda_pulg",
+        "tipo": "c",
+        "definicion": "CHECK (((diametro_quinta_rueda_pulg IS NULL) OR ((diametro_quinta_rueda_pulg > (0)::numeric) AND (diametro_quinta_rueda_pulg < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_tractocamion_altura_quinta_rueda_mm",
+        "tipo": "c",
+        "definicion": "CHECK (((altura_quinta_rueda_mm IS NULL) OR ((altura_quinta_rueda_mm > (0)::numeric) AND (altura_quinta_rueda_mm < 'Infinity'::numeric))))"
+      },
+      {
+        "nombre": "ck_tractocamion_anio_fabricacion",
+        "tipo": "c",
+        "definicion": "CHECK (((anio_fabricacion IS NULL) OR ((anio_fabricacion > 0) AND ((anio_fabricacion)::numeric < 'Infinity'::numeric))))"
+      }
+    ]
+  },
+  {
+    "table_name": "usuario",
+    "columnas": [
+      {
+        "nombre": "cedula",
+        "tipo": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "nombres",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "apellidos",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "direccion",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "id_municipio",
+        "tipo": "integer",
+        "nullable": "NO"
+      },
+      {
+        "nombre": "correo",
+        "tipo": "text",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_nacimiento",
+        "tipo": "date",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "fecha_creacion",
+        "tipo": "timestamp with time zone",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "activo",
+        "tipo": "boolean",
+        "nullable": "YES"
+      },
+      {
+        "nombre": "password_hash",
+        "tipo": "text",
+        "nullable": "YES"
+      }
+    ],
+    "restricciones": [
+      {
+        "nombre": "usuario_cedula_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL cedula"
+      },
+      {
+        "nombre": "usuario_id_municipio_not_null",
+        "tipo": "n",
+        "definicion": "NOT NULL id_municipio"
+      },
+      {
+        "nombre": "pk_usuario",
+        "tipo": "p",
+        "definicion": "PRIMARY KEY (cedula)"
+      },
+      {
+        "nombre": "usuario_correo_key",
+        "tipo": "u",
+        "definicion": "UNIQUE (correo)"
+      },
+      {
+        "nombre": "fk_usuario_id_municipio",
+        "tipo": "f",
+        "definicion": "FOREIGN KEY (id_municipio) REFERENCES municipio(id_municipio)"
+      },
+      {
+        "nombre": "ck_usuario_cedula_formato",
+        "tipo": "c",
+        "definicion": "CHECK (((cedula)::text ~ '^[0-9]{1,10}$'::text))"
+      },
+      {
+        "nombre": "ck_usuario_fecha_nacimiento_fecha_creacion",
+        "tipo": "c",
+        "definicion": "CHECK (((fecha_nacimiento IS NULL) OR (fecha_creacion IS NULL) OR (fecha_creacion >= fecha_nacimiento)))"
+      }
+    ]
+  }
+]

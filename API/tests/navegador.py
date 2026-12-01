@@ -91,6 +91,50 @@ def ejecutar(url,root):
                 page.get_by_role('button',name='Tractocamiones',exact=True).wait_for()
             logout()
         checks.append('Bandejas por los siete roles y union de roles conductor-propietario')
+        fixtures=json.loads((root/'fixtures-ui.json').read_text())
+        login('1000000004')
+        page.get_by_role('button',name='Operaciones',exact=True).click()
+        page.locator('#operation-kind').select_option('pago')
+        page.get_by_label('N.º cotización',exact=True).fill(str(fixtures['exito']))
+        with page.expect_response(lambda response:response.url.endswith('/operaciones/confirmar-pago')) as response:
+            page.get_by_role('button',name='Confirmar pago',exact=True).click()
+        assert response.value.status==200,response.value.text()
+        page.get_by_text('Pago confirmado. La cotización quedó pagada.',exact=True).wait_for()
+        page.screenshot(path=str(root/'pago-exito.png'),full_page=True)
+        page.get_by_label('N.º cotización',exact=True).fill(str(fixtures['rollback']))
+        with page.expect_response(lambda response:response.url.endswith('/operaciones/confirmar-pago')) as response:
+            page.get_by_role('button',name='Confirmar pago',exact=True).click()
+        assert response.value.status==409,response.value.text()
+        page.locator('#operation-error').filter(has_text='incumplen').wait_for()
+        page.screenshot(path=str(root/'pago-rollback.png'),full_page=True)
+        # Los errores de RAISE EXCEPTION llegan sin reemplazar su mensaje.
+        page.get_by_label('N.º cotización',exact=True).fill(str(fixtures['exito']))
+        with page.expect_response(lambda response:response.url.endswith('/operaciones/confirmar-pago')) as response:
+            page.get_by_role('button',name='Confirmar pago',exact=True).click()
+        assert response.value.status==400
+        page.get_by_text('La cotizacion no esta aceptada o ya fue pagada',exact=True).wait_for()
+        page.locator('#operation-kind').select_option('solicitud')
+        for field,value in [('idBodegaOrigen','1'),('idMunicipioDestino','5'),('idTipoCarga','1'),('pesoCargaKg','20'),('descripcionMercancia','solicitud interfaz procedimiento')]:
+            page.locator('#op-'+field).fill(value)
+        with page.expect_response(lambda response:response.url.endswith('/operaciones/solicitudes')) as response:
+            page.get_by_role('button',name='Registrar solicitud',exact=True).click()
+        assert response.value.status==201
+        sid=response.value.json()['idSolicitud']
+        logout();login('1000000002')
+        page.get_by_role('button',name='Operaciones',exact=True).click()
+        page.locator('#operation-kind').select_option('cotizacion')
+        for field,value in [('idSolicitud',str(sid)),('tarifaKgKm','2'),('distanciaEstimadaKm','10')]:
+            page.locator('#op-'+field).fill(value)
+        with page.expect_response(lambda response:response.url.endswith('/operaciones/cotizaciones')) as response:
+            page.get_by_role('button',name='Crear cotización',exact=True).click()
+        assert response.value.status==201
+        page.locator('#operation-kind').select_option('rutas')
+        page.get_by_role('button',name='Consultar',exact=True).click()
+        page.get_by_text('Consulta completada',exact=True).wait_for()
+        logout();login('1000000005')
+        assert page.locator('#operations-tab').is_hidden()
+        logout()
+        checks.append('Procedimientos desde formularios; pago exitoso, fallo intermedio 409, mensaje RAISE 400 y accesos por rol')
         page.set_viewport_size({'width':390,'height':844})
         page.screenshot(path=str(root/'login-movil.png'),full_page=True)
         login('1000000010')

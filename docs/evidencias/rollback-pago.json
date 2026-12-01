@@ -1,0 +1,45 @@
+{
+  "antes": {
+    "cotizacion": {
+      "id_cotizacion": 16,
+      "id_solicitud": 17,
+      "cedula_analista": "1000000002",
+      "tarifa_kg_km": 2,
+      "peso_cotizado_kg": 120,
+      "distancia_estimada_km": 10,
+      "duracion_estimada_horas": 1,
+      "valor_total": 2400,
+      "fecha_cotizacion": "2026-12-01T16:18:42.487904-05:00",
+      "fecha_vencimiento": null,
+      "estado_cotizacion": "aceptada"
+    },
+    "pagos": [],
+    "auditorias": 2
+  },
+  "http": {
+    "estado": 409,
+    "respuesta": {
+      "error": "Los datos incumplen una regla de valores, fechas, estados o cálculos",
+      "codigo": "INTEGRIDAD"
+    }
+  },
+  "despues": {
+    "cotizacion": {
+      "id_cotizacion": 16,
+      "id_solicitud": 17,
+      "cedula_analista": "1000000002",
+      "tarifa_kg_km": 2,
+      "peso_cotizado_kg": 120,
+      "distancia_estimada_km": 10,
+      "duracion_estimada_horas": 1,
+      "valor_total": 2400,
+      "fecha_cotizacion": "2026-12-01T16:18:42.487904-05:00",
+      "fecha_vencimiento": null,
+      "estado_cotizacion": "aceptada"
+    },
+    "pagos": [],
+    "auditorias": 2
+  },
+  "idempotencia_residual": 0,
+  "rollback_verificado": true
+}
