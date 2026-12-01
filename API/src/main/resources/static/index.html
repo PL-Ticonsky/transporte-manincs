@@ -1,156 +1,36 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solicitudes · Transporte Manints</title>
-  <style>
-    :root { font-family: system-ui, sans-serif; color: #193238; background: #f3f6f4; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    header { background: #12383f; color: #fff; padding: 28px max(24px, calc((100vw - 1100px)/2)); }
-    header small { color: #dfba75; font-weight: 700; letter-spacing: .13em; }
-    header h1 { margin: 8px 0 0; font-size: clamp(26px, 4vw, 40px); }
-    main { max-width: 1148px; margin: 34px auto; padding: 0 24px 50px; display: grid; gap: 24px; }
-    section { padding: 27px; background: #fff; border: 1px solid #dfe8e3; border-radius: 16px; box-shadow: 0 10px 35px #12383f0b; }
-    h2 { margin: 0 0 7px; font-size: 22px; }
-    p { color: #667d7b; line-height: 1.5; }
-    .section-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
-    .section-head p { margin: 0 0 22px; }
-    .refresh { background: #e8f0ec; color: #1b4b4d; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 680px; }
-    th, td { padding: 13px 11px; text-align: left; border-bottom: 1px solid #e6ece8; font-size: 14px; }
-    th { color: #66817c; background: #f7faf8; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
-    td { color: #294249; }
-    form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; margin-top: 22px; }
-    label { display: grid; gap: 7px; color: #315057; font-size: 13px; font-weight: 700; }
-    input { width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid #cfdcd5; border-radius: 8px; color: #193238; background: #fff; font: inherit; }
-    input:focus { outline: 3px solid #cfe5dc; border-color: #267267; }
-    button { border: 0; border-radius: 8px; padding: 12px 16px; background: #185750; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-    button:hover { filter: brightness(.95); }
-    form button { grid-column: 1 / -1; justify-self: start; margin-top: 4px; }
-    .message { padding: 13px 16px; border-radius: 9px; margin: 18px 0 0; white-space: pre-wrap; }
-    .message[hidden] { display: none; }
-    .success { background: #e4f5e8; color: #15582d; }
-    .error { background: #fce9e6; color: #9c352b; }
-    @media (max-width: 750px) { form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 520px) { form { grid-template-columns: 1fr; } section { padding: 20px; } }
-  </style>
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transporte Manints · Procesos</title><link rel="stylesheet" href="./styles.css"><script src="./app.js" defer></script></head>
 <body>
-  <header><small>TRANSPORTE MANINTS</small><h1>Solicitudes y cotizaciones</h1></header>
-  <main>
-    <section aria-labelledby="lista-titulo">
-      <div class="section-head">
-        <div><h2 id="lista-titulo">Solicitudes registradas</h2><p>Consulta de las solicitudes existentes.</p></div>
-        <button class="refresh" id="recargar" type="button">Recargar</button>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>ID</th><th>Bodega</th><th>Municipio destino</th><th>Tipo de carga</th><th>Peso (kg)</th><th>Estado</th></tr></thead>
-        <tbody id="solicitudes"><tr><td colspan="6">Cargando solicitudes…</td></tr></tbody>
-      </table></div>
-      <p id="lista-error" class="message error" role="alert" hidden></p>
-    </section>
-
-    <section aria-labelledby="registro-titulo">
-      <h2 id="registro-titulo">Registrar solicitud con cotización</h2>
-      <p>La solicitud y su cotización se guardan juntas.</p>
-      <form id="registro">
-        <label>Bodega de origen<input name="idBodegaOrigen" type="number" min="1" required></label>
-        <label>Municipio destino<input name="idMunicipioDestino" type="number" min="1" required></label>
-        <label>Tipo de carga<input name="idTipoCarga" type="number" min="1" required></label>
-        <label>Peso de carga (kg)<input name="pesoCargaKg" type="number" min="0.01" step="any" required></label>
-        <label>Descripción de mercancía<input name="descripcionMercancia" type="text" required></label>
-        <label>Cédula del analista<input name="cedulaAnalista" type="text" maxlength="10" required></label>
-        <label>Tarifa por kg y km<input name="tarifaKgKm" type="number" min="0.01" step="any" required></label>
-        <label>Distancia estimada (km)<input name="distanciaEstimadaKm" type="number" min="0.01" step="any" required></label>
-        <label>Duración estimada (horas)<input name="duracionEstimadaHoras" type="number" min="0" step="any"></label>
-        <button type="submit">Registrar</button>
-      </form>
-      <p id="resultado" class="message" role="status" hidden></p>
-    </section>
+<div id="login" class="access-layout">
+  <aside class="access-story"><a class="brand" href="./"><span class="brand-symbol">m</span><span>Transporte<strong>Manints</strong></span></a><div class="story-copy"><span class="eyebrow">PERSONAS · CARGA · DESTINOS</span><h1>Cada proceso,<br>en su lugar.</h1><p>Un espacio para organizar el transporte y dar seguimiento a cada etapa de tu operación.</p><div class="story-flow" aria-hidden="true"><span>Solicitud</span><i>→</i><span>Viaje</span><i>→</i><span>Entrega</span></div></div><p class="story-footer">Tu trabajo conectado, de principio a fin.</p></aside>
+  <main class="access-main">
+    <section id="identity-screen" class="access-card" aria-labelledby="identity-title"><p class="access-step">PASO 1 DE 2 <span>Identificación</span></p><h2 id="identity-title">Bienvenido a Manints</h2><p class="muted">Comencemos con tu número de cédula.</p><form id="identity-form"><label for="cedula">Cédula</label><input id="cedula" name="usuario" inputmode="numeric" autocomplete="username" pattern="[0-9]{1,10}" maxlength="10" placeholder="Ingresa tu número de cédula" required><p class="field-help">Escribe los números, sin puntos ni espacios.</p><button type="submit" class="primary access-submit">Continuar <span aria-hidden="true">→</span></button></form><p id="identity-error" role="alert" class="access-error"></p></section>
+    <section id="password-screen" class="access-card hidden" aria-labelledby="password-title"><button type="button" id="change-identity" class="back-button">← Cambiar cédula</button><p class="access-step">PASO 2 DE 2 <span>Verificación</span></p><h2 id="password-title">Ingresa tu contraseña</h2><p class="muted">Estás accediendo con esta cuenta:</p><div class="identity-chip"><span class="account-avatar" aria-hidden="true">↳</span><strong id="pending-identity"></strong></div><form id="login-form"><input name="usuario" type="hidden" autocomplete="username"><label for="password">Contraseña</label><div class="password-field"><input id="password" name="clave" type="password" autocomplete="current-password" placeholder="Escribe tu contraseña" required><button id="toggle-password" type="button" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button></div><button type="submit" class="primary access-submit">Ingresar a mi espacio <span aria-hidden="true">→</span></button></form><p id="login-error" role="alert" class="access-error"></p><p class="field-help">El acceso conserva los permisos de tu cuenta PostgreSQL.</p></section>
+    <p id="runtime-note" class="runtime-note hidden">Estás viendo el archivo local. Para iniciar sesión, abre la aplicación desde <a href="http://127.0.0.1:8080/">http://127.0.0.1:8080/</a> con la API en ejecución.</p>
+    <p class="access-footer">TRANSPORTE MANINTS <span>Gestión de procesos</span></p>
   </main>
-  <script>
-    const filas = document.getElementById('solicitudes');
-    const listaError = document.getElementById('lista-error');
-    const resultado = document.getElementById('resultado');
-
-    function celda(fila, valor) {
-      const td = document.createElement('td');
-      td.textContent = valor == null ? '—' : String(valor);
-      fila.appendChild(td);
-    }
-
-    async function cargarSolicitudes() {
-      listaError.hidden = true;
-      try {
-        const respuesta = await fetch('/solicitudes');
-        if (!respuesta.ok) throw new Error('No se pudieron cargar las solicitudes (HTTP ' + respuesta.status + ')');
-        const datos = await respuesta.json();
-        filas.replaceChildren();
-        if (datos.length === 0) {
-          const tr = document.createElement('tr');
-          const td = document.createElement('td');
-          td.colSpan = 6;
-          td.textContent = 'Todavía no hay solicitudes.';
-          tr.appendChild(td);
-          filas.appendChild(tr);
-          return;
-        }
-        for (const s of datos) {
-          const tr = document.createElement('tr');
-          for (const valor of [s.idSolicitud, s.idBodegaOrigen, s.idMunicipioDestino,
-                               s.idTipoCarga, s.pesoCargaKg, s.estadoSolicitud]) celda(tr, valor);
-          filas.appendChild(tr);
-        }
-      } catch (error) {
-        listaError.textContent = error.message;
-        listaError.hidden = false;
-      }
-    }
-
-    document.getElementById('recargar').addEventListener('click', cargarSolicitudes);
-    document.getElementById('registro').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const campos = new FormData(form);
-      const solicitud = {
-        idBodegaOrigen: Number(campos.get('idBodegaOrigen')),
-        idMunicipioDestino: Number(campos.get('idMunicipioDestino')),
-        idTipoCarga: Number(campos.get('idTipoCarga')),
-        pesoCargaKg: Number(campos.get('pesoCargaKg')),
-        descripcionMercancia: String(campos.get('descripcionMercancia')).trim()
-      };
-      const cotizacion = {
-        cedulaAnalista: String(campos.get('cedulaAnalista')).trim(),
-        tarifaKgKm: Number(campos.get('tarifaKgKm')),
-        distanciaEstimadaKm: Number(campos.get('distanciaEstimadaKm')),
-        duracionEstimadaHoras: campos.get('duracionEstimadaHoras')
-          ? Number(campos.get('duracionEstimadaHoras')) : null
-      };
-      resultado.hidden = true;
-      try {
-        const respuesta = await fetch('/solicitudes/con-cotizacion', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ solicitud, cotizacion })
-        });
-        const datos = await respuesta.json();
-        resultado.className = 'message ' + (respuesta.ok ? 'success' : 'error');
-        resultado.textContent = respuesta.ok
-          ? 'Registradas solicitud #' + datos.solicitud.idSolicitud
-            + ' y cotización #' + datos.cotizacion.idCotizacion
-            + '. Total: ' + datos.cotizacion.valorTotal
-          : 'HTTP ' + respuesta.status + ': ' + (datos.error || 'No se pudo registrar');
-        resultado.hidden = false;
-        if (respuesta.ok) { form.reset(); await cargarSolicitudes(); }
-      } catch (error) {
-        resultado.className = 'message error';
-        resultado.textContent = 'No se pudo conectar con la API: ' + error.message;
-        resultado.hidden = false;
-      }
-    });
-    cargarSolicitudes();
-  </script>
-</body>
-</html>
+</div>
+<div id="workspace" class="workspace hidden">
+  <header class="topbar"><a class="workspace-brand" href="./"><span class="brand-symbol">m</span><strong>manints</strong><span class="workspace-label">GESTIÓN DE PROCESOS</span></a><nav class="top-tabs" aria-label="Vistas del espacio"><button type="button" data-view="cases" class="active" aria-pressed="true">Mi trabajo</button><button type="button" data-view="process" aria-pressed="false">Mapa del proceso</button><button type="button" data-view="endpoints" aria-pressed="false">Mis endpoints</button></nav><div class="account-menu"><span id="identity-avatar" class="user-avatar" aria-hidden="true"></span><div><strong id="identity-name"></strong><span id="identity-role"></span></div><button id="logout" type="button" aria-label="Cerrar sesión">Salir ↗</button></div></header>
+  <aside class="sidebar"><p class="sidebar-caption">ESPACIO DE TRABAJO</p><button id="my-inbox" class="inbox-button" type="button"><span aria-hidden="true">▤</span> Mi bandeja principal <span aria-hidden="true">›</span></button><div class="sidebar-search"><label class="sr-only" for="search">Buscar módulo</label><input id="search" type="search" placeholder="Buscar un módulo…"></div><nav id="navigation" aria-label="Módulos autorizados"></nav><div class="sidebar-footer"><span class="connection-dot"></span> Sesión con permisos por usuario</div></aside>
+  <main class="content"><div class="breadcrumb"><span>Inicio</span><span aria-hidden="true">/</span><span id="breadcrumb-view">Mi trabajo</span><span aria-hidden="true">/</span><strong id="breadcrumb-entity"></strong></div>
+    <p id="notice" class="notice hidden" role="status" aria-live="polite"></p>
+    <section id="cases-view">
+      <div class="page-heading"><div><p id="area" class="eyebrow"></p><h1 id="title">Mi bandeja</h1><p id="subtitle" class="muted"></p></div><button id="new-record" class="primary" type="button">＋ Nuevo registro</button></div>
+      <div id="workflow-tabs" class="workflow-tabs" aria-label="Filtrar por etapa"><button type="button" data-filter="all" class="active" aria-pressed="true">Todos <span id="total-count">0</span></button><button type="button" data-filter="pending" aria-pressed="false">En curso <span id="pending-count">0</span></button><button type="button" data-filter="done" aria-pressed="false">Completados <span id="done-count">0</span></button></div>
+      <section class="grid-panel" aria-label="Bandeja de registros"><div class="grid-toolbar"><div class="toolbar-title"><span aria-hidden="true">▤</span><strong id="grid-label">Registros</strong><span id="permissions-label" class="permissions-label"></span></div><div class="grid-tools"><label class="sr-only" for="record-search">Buscar en esta página</label><input id="record-search" type="search" placeholder="Buscar en esta página…"><button id="refresh" type="button" class="secondary">↻ Actualizar</button></div></div><div class="table-wrap"><table><thead id="columns"></thead><tbody id="records"></tbody></table></div><div class="pagination"><span id="count" class="muted"></span><span class="page-scope">Los filtros se aplican a esta página.</span><div class="actions"><button id="previous" type="button" class="secondary">← Anterior</button><button id="next" type="button" class="secondary">Siguiente →</button></div></div></section>
+    </section>
+    <section id="process-view" class="hidden" aria-labelledby="process-title"><div class="page-heading"><div><p class="eyebrow">FLUJO DE TRANSPORTE</p><h1 id="process-title">De la solicitud a la liquidación</h1><p class="muted">Selecciona una etapa para ver su responsable y abrir las operaciones que tienes disponibles.</p></div><span class="subtle-tag">Mapa de referencia</span></div><div class="process-layout"><section class="diagram-panel"><div class="diagram-toolbar"><strong>Proceso: transporte de carga</strong><div class="actions"><button id="zoom-out" class="secondary" type="button" aria-label="Alejar mapa">−</button><span id="zoom-label">100 %</span><button id="zoom-in" class="secondary" type="button" aria-label="Acercar mapa">＋</button><button id="zoom-fit" class="secondary" type="button">Ajustar</button></div></div><div id="map-scroll" class="map-scroll"><svg id="process-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 570" width="1180" height="570" aria-label="Mapa del proceso de transporte con etapas comerciales, operativas y financieras"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6c8494"/></marker></defs><rect x="18" y="26" width="1140" height="510" rx="3" fill="#fff" stroke="#ccd7df"/><path d="M70 26V536 M18 196H1158 M18 366H1158" stroke="#d9e1e7"/><text class="lane-label" transform="translate(48 151) rotate(-90)">COMERCIAL</text><text class="lane-label" transform="translate(48 326) rotate(-90)">OPERACIÓN</text><text class="lane-label" transform="translate(48 497) rotate(-90)">FINANZAS</text><g class="map-connectors" fill="none" stroke="#6c8494" stroke-width="1.7" marker-end="url(#arrow)"><path d="M128 112H180"/><path d="M355 112H415"/><path d="M590 112H650"/><path d="M825 112H886"/><path d="M922 148V280H862"/><path d="M687 280H595"/><path d="M420 280H332V451H405"/><path d="M580 451H690"/></g><circle cx="109" cy="112" r="19" fill="#e4f6ed" stroke="#54a57e" stroke-width="2"/><text x="108" y="154" text-anchor="middle" class="event-label">Inicio</text>
+      <g class="map-task" data-resource="solicitud" role="button" tabindex="0" aria-label="Etapa: solicitud"><rect x="180" y="76" width="175" height="72" rx="9"/><text x="200" y="99" class="task-index">01 · GERENTE</text><text x="200" y="126" class="task-label">Registrar solicitud</text></g>
+      <g class="map-task" data-resource="cotizacion_solicitud" role="button" tabindex="0" aria-label="Etapa: cotización"><rect x="415" y="76" width="175" height="72" rx="9"/><text x="435" y="99" class="task-index">02 · ANALISTA</text><text x="435" y="126" class="task-label">Elaborar cotización</text></g>
+      <g class="map-task" data-resource="pago_proveedor" role="button" tabindex="0" aria-label="Etapa: pago"><rect x="650" y="76" width="175" height="72" rx="9"/><text x="670" y="99" class="task-index">03 · COMERCIAL</text><text x="670" y="126" class="task-label">Confirmar pago</text></g>
+      <path d="M922 76L958 112L922 148L886 112Z" fill="#fff8e7" stroke="#c4a34f"/><path d="M912 102L932 122M932 102L912 122" stroke="#a28a4d" stroke-width="2"/><text x="977" y="106" class="event-label">¿Pago confirmado?</text><text x="937" y="181" class="event-label">Sí</text>
+      <g class="map-task" data-resource="manifiesto" role="button" tabindex="0" aria-label="Etapa: programación"><rect x="687" y="244" width="175" height="72" rx="9"/><text x="707" y="267" class="task-index">04 · ADMINISTRADOR</text><text x="707" y="294" class="task-label">Programar manifiesto</text></g>
+      <g class="map-task" data-resource="manifiesto" role="button" tabindex="0" aria-label="Etapa: viaje"><rect x="420" y="244" width="175" height="72" rx="9"/><text x="440" y="267" class="task-index">05 · OPERACIÓN</text><text x="440" y="294" class="task-label">Ejecutar y finalizar</text></g>
+      <g class="map-task" data-resource="liquidacion_conductor" role="button" tabindex="0" aria-label="Etapa: liquidación"><rect x="405" y="415" width="175" height="72" rx="9"/><text x="425" y="438" class="task-index">06 · ADMINISTRADOR</text><text x="425" y="465" class="task-label">Generar liquidaciones</text></g><circle cx="713" cy="451" r="22" fill="#f1f5f8" stroke="#6c8494" stroke-width="4"/><text x="713" y="499" text-anchor="middle" class="event-label">Fin del proceso</text><text x="795" y="450" class="map-note">Las etapas se validan en el backend.</text><text x="795" y="474" class="map-note">El mapa no indica el estado de un caso.</text></svg></div><div class="map-legend"><span><i class="legend-available"></i> Etapa con acceso</span><span><i class="legend-restricted"></i> Etapa de otro rol</span></div></section><aside class="task-panel"><p class="eyebrow">DETALLE DE LA ETAPA</p><h2 id="task-title">Selecciona una etapa</h2><p id="task-description" class="muted">El mapa conecta las actividades comerciales, operativas y financieras.</p><div id="task-methods" class="method-list"></div><button id="task-open" class="primary hidden" type="button">Abrir bandeja →</button><p class="field-help">Los accesos se obtienen de los permisos efectivos de tu cuenta.</p></aside></div></section>
+    <section id="endpoints-view" class="hidden" aria-labelledby="endpoints-title"><div class="page-heading"><div><p class="eyebrow">ACCESO POR IDENTIDAD</p><h1 id="endpoints-title">Mis endpoints</h1><p class="muted">Operaciones disponibles para tu cuenta. PostgreSQL vuelve a validar los permisos en cada petición.</p></div><span id="endpoint-count" class="subtle-tag"></span></div><div id="endpoint-list" class="endpoint-list"></div><section class="transaction-panel"><h2>Transacciones del backend</h2><p class="muted">Cada modificación se ejecuta completa o se revierte. Los reintentos de concurrencia comienzan una transacción nueva.</p><div id="transaction-list" class="transaction-grid"></div></section></section>
+  </main>
+</div>
+<dialog id="editor" aria-labelledby="editor-title"><form method="dialog" class="dialog-heading"><div><p id="editor-eyebrow" class="eyebrow">REGISTRO</p><h2 id="editor-title">Detalle del registro</h2></div><button type="submit" class="icon-button" aria-label="Cerrar detalle">×</button></form><form id="record-form"><div id="fields" class="fields"></div><p id="editor-error" role="alert" class="access-error"></p><div class="dialog-footer"><span class="field-help">Los cálculos y los permisos se validan en el servidor.</span><button id="save" type="submit" class="primary">Guardar cambios</button></div></form></dialog>
+</body></html>

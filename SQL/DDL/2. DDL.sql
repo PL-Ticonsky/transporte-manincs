@@ -1376,6 +1376,290 @@ ALTER TABLE audit_multa ADD CONSTRAINT fk_audit_multa_id_multa FOREIGN KEY (id_m
 
   
 
+-- Integridad local a cada fila: no agrega tablas ni columnas.
+-- Los campos opcionales conservan NULL salvo los importes necesarios para
+-- calcular solicitudes, cotizaciones y liquidaciones completas.
+-- Las magnitudes numericas se limitan a valores finitos (sin NaN/Infinity).
+-- Los estados admiten mayusculas y minusculas sin alterar el dato guardado.
+-- La habilitacion de recursos, las relaciones comerciales, los solapamientos
+-- y el cierre previo a liquidar se validaran en transacciones Java/JdbcTemplate.
+
+ALTER TABLE usuario ADD CONSTRAINT ck_usuario_cedula_formato
+CHECK (cedula ~ '^[0-9]{1,10}$');
+
+ALTER TABLE usuario ADD CONSTRAINT ck_usuario_fecha_nacimiento_fecha_creacion
+CHECK (fecha_nacimiento IS NULL OR fecha_creacion IS NULL OR fecha_creacion >= fecha_nacimiento);
+
+ALTER TABLE multa ADD CONSTRAINT ck_multa_valor_multa
+CHECK (valor_multa IS NULL OR (valor_multa > 0 AND valor_multa < 'Infinity'::numeric));
+
+ALTER TABLE multa ADD CONSTRAINT ck_multa_fecha_imposicion_fecha_vencimiento
+CHECK (fecha_imposicion IS NULL OR fecha_vencimiento IS NULL OR fecha_vencimiento >= fecha_imposicion);
+
+ALTER TABLE multa ADD CONSTRAINT ck_multa_fecha_imposicion_fecha_pago
+CHECK (fecha_imposicion IS NULL OR fecha_pago IS NULL OR fecha_pago >= fecha_imposicion);
+
+ALTER TABLE multa ADD CONSTRAINT ck_multa_estado_multa
+CHECK (estado_multa IS NULL OR lower(btrim(estado_multa)) IN ('pendiente', 'pagada', 'anulada'));
+
+ALTER TABLE tractocamion ADD CONSTRAINT ck_tractocamion_numero_ejes
+CHECK (numero_ejes IS NULL OR (numero_ejes > 0 AND numero_ejes < 'Infinity'::numeric));
+
+ALTER TABLE tractocamion ADD CONSTRAINT ck_tractocamion_cilindraje_cc
+CHECK (cilindraje_cc IS NULL OR (cilindraje_cc > 0 AND cilindraje_cc < 'Infinity'::numeric));
+
+ALTER TABLE tractocamion ADD CONSTRAINT ck_tractocamion_capacidad_combustible_gal
+CHECK (capacidad_combustible_gal IS NULL OR (capacidad_combustible_gal > 0 AND capacidad_combustible_gal < 'Infinity'::numeric));
+
+ALTER TABLE tractocamion ADD CONSTRAINT ck_tractocamion_peso_vacio_kg
+CHECK (peso_vacio_kg IS NULL OR (peso_vacio_kg > 0 AND peso_vacio_kg < 'Infinity'::numeric));
+
+ALTER TABLE tractocamion ADD CONSTRAINT ck_tractocamion_capacidad_arrastre_kg
+CHECK (capacidad_arrastre_kg IS NULL OR (capacidad_arrastre_kg > 0 AND capacidad_arrastre_kg < 'Infinity'::numeric));
+
+ALTER TABLE tractocamion ADD CONSTRAINT ck_tractocamion_capacidad_quinta_rueda_kg
+CHECK (capacidad_quinta_rueda_kg IS NULL OR (capacidad_quinta_rueda_kg > 0 AND capacidad_quinta_rueda_kg < 'Infinity'::numeric));
+
+ALTER TABLE tractocamion ADD CONSTRAINT ck_tractocamion_diametro_quinta_rueda_pulg
+CHECK (diametro_quinta_rueda_pulg IS NULL OR (diametro_quinta_rueda_pulg > 0 AND diametro_quinta_rueda_pulg < 'Infinity'::numeric));
+
+ALTER TABLE tractocamion ADD CONSTRAINT ck_tractocamion_altura_quinta_rueda_mm
+CHECK (altura_quinta_rueda_mm IS NULL OR (altura_quinta_rueda_mm > 0 AND altura_quinta_rueda_mm < 'Infinity'::numeric));
+
+ALTER TABLE tractocamion ADD CONSTRAINT ck_tractocamion_anio_fabricacion
+CHECK (anio_fabricacion IS NULL OR (anio_fabricacion > 0 AND anio_fabricacion < 'Infinity'::numeric));
+
+ALTER TABLE semirremolque ADD CONSTRAINT ck_semirremolque_numero_ejes
+CHECK (numero_ejes IS NULL OR (numero_ejes > 0 AND numero_ejes < 'Infinity'::numeric));
+
+ALTER TABLE semirremolque ADD CONSTRAINT ck_semirremolque_peso_vacio_kg
+CHECK (peso_vacio_kg IS NULL OR (peso_vacio_kg > 0 AND peso_vacio_kg < 'Infinity'::numeric));
+
+ALTER TABLE semirremolque ADD CONSTRAINT ck_semirremolque_capacidad_carga_kg
+CHECK (capacidad_carga_kg IS NULL OR (capacidad_carga_kg > 0 AND capacidad_carga_kg < 'Infinity'::numeric));
+
+ALTER TABLE semirremolque ADD CONSTRAINT ck_semirremolque_diametro_perno_rey_pulg
+CHECK (diametro_perno_rey_pulg IS NULL OR (diametro_perno_rey_pulg > 0 AND diametro_perno_rey_pulg < 'Infinity'::numeric));
+
+ALTER TABLE semirremolque ADD CONSTRAINT ck_semirremolque_altura_acoplamiento_mm
+CHECK (altura_acoplamiento_mm IS NULL OR (altura_acoplamiento_mm > 0 AND altura_acoplamiento_mm < 'Infinity'::numeric));
+
+ALTER TABLE semirremolque ADD CONSTRAINT ck_semirremolque_anio_fabricacion
+CHECK (anio_fabricacion IS NULL OR (anio_fabricacion > 0 AND anio_fabricacion < 'Infinity'::numeric));
+
+ALTER TABLE salario_base ADD CONSTRAINT ck_salario_base_valor_salario
+CHECK (valor_salario IS NULL OR (valor_salario > 0 AND valor_salario < 'Infinity'::numeric));
+
+ALTER TABLE salario_base ADD CONSTRAINT ck_salario_base_fecha_inicio_vigencia_fecha_fin_vigencia
+CHECK (fecha_inicio_vigencia IS NULL OR fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= fecha_inicio_vigencia);
+
+ALTER TABLE arriendo_tractocamion ADD CONSTRAINT ck_arriendo_tractocamion_valor_arriendo
+CHECK (valor_arriendo IS NULL OR (valor_arriendo > 0 AND valor_arriendo < 'Infinity'::numeric));
+
+ALTER TABLE arriendo_tractocamion ADD CONSTRAINT ck_arriendo_tractocamion_fecha_inicio_fecha_fin
+CHECK (fecha_inicio IS NULL OR fecha_fin IS NULL OR fecha_fin >= fecha_inicio);
+
+ALTER TABLE arriendo_tractocamion ADD CONSTRAINT ck_arriendo_tractocamion_estado_pago
+CHECK (estado_pago IS NULL OR lower(btrim(estado_pago)) IN ('pendiente', 'pagado', 'cancelado'));
+
+ALTER TABLE arriendo_tractocamion ADD CONSTRAINT ck_arriendo_tractocamion_pago_con_fecha
+CHECK (lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado' OR fecha_pago IS NOT NULL);
+
+ALTER TABLE arriendo_semirremolque ADD CONSTRAINT ck_arriendo_semirremolque_valor_arriendo
+CHECK (valor_arriendo IS NULL OR (valor_arriendo > 0 AND valor_arriendo < 'Infinity'::numeric));
+
+ALTER TABLE arriendo_semirremolque ADD CONSTRAINT ck_arriendo_semirremolque_fecha_inicio_fecha_fin
+CHECK (fecha_inicio IS NULL OR fecha_fin IS NULL OR fecha_fin >= fecha_inicio);
+
+ALTER TABLE arriendo_semirremolque ADD CONSTRAINT ck_arriendo_semirremolque_estado_pago
+CHECK (estado_pago IS NULL OR lower(btrim(estado_pago)) IN ('pendiente', 'pagado', 'cancelado'));
+
+ALTER TABLE arriendo_semirremolque ADD CONSTRAINT ck_arriendo_semirremolque_pago_con_fecha
+CHECK (lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado' OR fecha_pago IS NOT NULL);
+
+ALTER TABLE tipo_carga ADD CONSTRAINT ck_tipo_carga_precio_kg_km
+CHECK (precio_kg_km IS NULL OR (precio_kg_km > 0 AND precio_kg_km < 'Infinity'::numeric));
+
+ALTER TABLE solicitud ADD CONSTRAINT ck_solicitud_peso_carga_kg
+CHECK (peso_carga_kg IS NOT NULL AND peso_carga_kg > 0 AND peso_carga_kg < 'Infinity'::numeric);
+
+ALTER TABLE solicitud ADD CONSTRAINT ck_solicitud_fecha_creacion_fecha_recoleccion_solicitada
+CHECK (fecha_creacion IS NULL OR fecha_recoleccion_solicitada IS NULL OR fecha_recoleccion_solicitada >= fecha_creacion);
+
+ALTER TABLE solicitud ADD CONSTRAINT ck_solicitud_fecha_creacion_fecha_entrega_estimada
+CHECK (fecha_creacion IS NULL OR fecha_entrega_estimada IS NULL OR fecha_entrega_estimada >= fecha_creacion);
+
+ALTER TABLE solicitud ADD CONSTRAINT ck_solicitud_fechas_recoleccion_entrega
+CHECK (fecha_recoleccion_solicitada IS NULL OR fecha_entrega_estimada IS NULL OR fecha_entrega_estimada > fecha_recoleccion_solicitada);
+
+ALTER TABLE solicitud ADD CONSTRAINT ck_solicitud_estado_solicitud
+CHECK (estado_solicitud IS NULL OR lower(btrim(estado_solicitud)) IN ('pendiente', 'cotizada', 'aceptada', 'aprobada', 'programada', 'en_proceso', 'en_transito', 'finalizada', 'rechazada', 'cancelada'));
+
+ALTER TABLE cotizacion_solicitud ADD CONSTRAINT ck_cotizacion_solicitud_tarifa_kg_km
+CHECK (tarifa_kg_km IS NOT NULL AND tarifa_kg_km > 0 AND tarifa_kg_km < 'Infinity'::numeric);
+
+ALTER TABLE cotizacion_solicitud ADD CONSTRAINT ck_cotizacion_solicitud_peso_cotizado_kg
+CHECK (peso_cotizado_kg IS NOT NULL AND peso_cotizado_kg > 0 AND peso_cotizado_kg < 'Infinity'::numeric);
+
+ALTER TABLE cotizacion_solicitud ADD CONSTRAINT ck_cotizacion_solicitud_distancia_estimada_km
+CHECK (distancia_estimada_km IS NOT NULL AND distancia_estimada_km > 0 AND distancia_estimada_km < 'Infinity'::numeric);
+
+ALTER TABLE cotizacion_solicitud ADD CONSTRAINT ck_cotizacion_solicitud_duracion_estimada_horas
+CHECK (duracion_estimada_horas IS NULL OR (duracion_estimada_horas > 0 AND duracion_estimada_horas < 'Infinity'::numeric));
+
+ALTER TABLE cotizacion_solicitud ADD CONSTRAINT ck_cotizacion_solicitud_valor_total
+CHECK (valor_total IS NOT NULL AND valor_total >= 0 AND valor_total < 'Infinity'::numeric);
+
+ALTER TABLE cotizacion_solicitud ADD CONSTRAINT ck_cotizacion_solicitud_valor_total_calculado
+CHECK (valor_total = tarifa_kg_km * peso_cotizado_kg * distancia_estimada_km);
+
+ALTER TABLE cotizacion_solicitud ADD CONSTRAINT ck_cotizacion_solicitud_fecha_cotizacion_fecha_vencimiento
+CHECK (fecha_cotizacion IS NULL OR fecha_vencimiento IS NULL OR fecha_vencimiento > fecha_cotizacion);
+
+ALTER TABLE cotizacion_solicitud ADD CONSTRAINT ck_cotizacion_solicitud_estado_cotizacion
+CHECK (estado_cotizacion IS NULL OR lower(btrim(estado_cotizacion)) IN ('pendiente', 'emitida', 'aceptada', 'rechazada', 'vencida', 'cancelada'));
+
+ALTER TABLE pago_proveedor ADD CONSTRAINT ck_pago_proveedor_estado_pago
+CHECK (estado_pago IS NULL OR lower(btrim(estado_pago)) IN ('pendiente', 'realizado', 'cancelado', 'revertido'));
+
+ALTER TABLE pago_proveedor ADD CONSTRAINT ck_pago_proveedor_pago_con_fecha
+CHECK (lower(btrim(estado_pago)) IS DISTINCT FROM 'realizado' OR fecha_pago IS NOT NULL);
+
+ALTER TABLE manifiesto ADD CONSTRAINT ck_manifiesto_fecha_creacion_fecha_inicio
+CHECK (fecha_creacion IS NULL OR fecha_inicio IS NULL OR fecha_inicio >= fecha_creacion);
+
+ALTER TABLE manifiesto ADD CONSTRAINT ck_manifiesto_fecha_creacion_fecha_finalizacion
+CHECK (fecha_creacion IS NULL OR fecha_finalizacion IS NULL OR fecha_finalizacion >= fecha_creacion);
+
+ALTER TABLE manifiesto ADD CONSTRAINT ck_manifiesto_fecha_inicio_fecha_finalizacion
+CHECK (fecha_inicio IS NULL OR fecha_finalizacion IS NULL OR fecha_finalizacion >= fecha_inicio);
+
+ALTER TABLE manifiesto ADD CONSTRAINT ck_manifiesto_estado_manifiesto
+CHECK (estado_manifiesto IS NULL OR lower(btrim(estado_manifiesto)) IN ('pendiente', 'programado', 'asignado', 'en_curso', 'en_transito', 'finalizado', 'cancelado'));
+
+ALTER TABLE manifiesto ADD CONSTRAINT ck_manifiesto_finalizado_con_fechas
+CHECK (lower(btrim(estado_manifiesto)) IS DISTINCT FROM 'finalizado' OR (fecha_inicio IS NOT NULL AND fecha_finalizacion IS NOT NULL));
+
+ALTER TABLE ruta ADD CONSTRAINT ck_ruta_distancia_total_km
+CHECK (distancia_total_km IS NULL OR (distancia_total_km > 0 AND distancia_total_km < 'Infinity'::numeric));
+
+ALTER TABLE ruta ADD CONSTRAINT ck_ruta_tiempo_estimado_min
+CHECK (tiempo_estimado_min IS NULL OR (tiempo_estimado_min > 0 AND tiempo_estimado_min < 'Infinity'::numeric));
+
+ALTER TABLE ruta_segmento ADD CONSTRAINT ck_ruta_segmento_distancia_segmento_km
+CHECK (distancia_segmento_km IS NULL OR (distancia_segmento_km > 0 AND distancia_segmento_km < 'Infinity'::numeric));
+
+ALTER TABLE ruta_segmento ADD CONSTRAINT ck_ruta_segmento_tiempo_estimado_min
+CHECK (tiempo_estimado_min IS NULL OR (tiempo_estimado_min > 0 AND tiempo_estimado_min < 'Infinity'::numeric));
+
+ALTER TABLE ruta ADD CONSTRAINT ck_ruta_costo_estimado
+CHECK (costo_estimado IS NULL OR (costo_estimado >= 0 AND costo_estimado < 'Infinity'::numeric));
+
+ALTER TABLE ruta_segmento ADD CONSTRAINT ck_ruta_segmento_costo_estimado_segmento
+CHECK (costo_estimado_segmento IS NULL OR (costo_estimado_segmento >= 0 AND costo_estimado_segmento < 'Infinity'::numeric));
+
+ALTER TABLE ruta_segmento ADD CONSTRAINT ck_ruta_segmento_orden_positivo
+CHECK (orden_segmento > 0);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_valor_base_carga
+CHECK (valor_base_carga IS NOT NULL AND valor_base_carga >= 0 AND valor_base_carga < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_valor_comision
+CHECK (valor_comision IS NOT NULL AND valor_comision >= 0 AND valor_comision < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_descuentos
+CHECK (descuentos IS NOT NULL AND descuentos >= 0 AND descuentos < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_valor_final
+CHECK (valor_final IS NOT NULL AND valor_final >= 0 AND valor_final < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_porcentaje
+CHECK (porcentaje_conductor IS NOT NULL AND porcentaje_conductor BETWEEN 0 AND 100);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_comision_calculada
+CHECK (valor_comision = valor_base_carga * porcentaje_conductor / 100);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_descuentos_limite
+CHECK (descuentos <= valor_comision);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_valor_final_calculado
+CHECK (valor_final = valor_comision - descuentos);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_fecha_liquidacion_fecha_pago
+CHECK (fecha_liquidacion IS NULL OR fecha_pago IS NULL OR fecha_pago >= fecha_liquidacion);
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_estado_pago
+CHECK (estado_pago IS NULL OR lower(btrim(estado_pago)) IN ('pendiente', 'pagado', 'cancelado'));
+
+ALTER TABLE liquidacion_conductor ADD CONSTRAINT ck_liquidacion_conductor_pago_con_fecha
+CHECK (lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado' OR fecha_pago IS NOT NULL);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_valor_base
+CHECK (valor_base IS NOT NULL AND valor_base >= 0 AND valor_base < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_valor_comision
+CHECK (valor_comision IS NOT NULL AND valor_comision >= 0 AND valor_comision < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_descuentos
+CHECK (descuentos IS NOT NULL AND descuentos >= 0 AND descuentos < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_valor_final
+CHECK (valor_final IS NOT NULL AND valor_final >= 0 AND valor_final < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_porcentaje
+CHECK (porcentaje_propietario IS NOT NULL AND porcentaje_propietario BETWEEN 0 AND 100);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_comision_calculada
+CHECK (valor_comision = valor_base * porcentaje_propietario / 100);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_descuentos_limite
+CHECK (descuentos <= valor_comision);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_valor_final_calculado
+CHECK (valor_final = valor_comision - descuentos);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_fecha_liquidacion_fecha_pago
+CHECK (fecha_liquidacion IS NULL OR fecha_pago IS NULL OR fecha_pago >= fecha_liquidacion);
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_estado_pago
+CHECK (estado_pago IS NULL OR lower(btrim(estado_pago)) IN ('pendiente', 'pagado', 'cancelado'));
+
+ALTER TABLE liquidacion_tractocamion ADD CONSTRAINT ck_liquidacion_tractocamion_pago_con_fecha
+CHECK (lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado' OR fecha_pago IS NOT NULL);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_valor_base
+CHECK (valor_base IS NOT NULL AND valor_base >= 0 AND valor_base < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_valor_comision
+CHECK (valor_comision IS NOT NULL AND valor_comision >= 0 AND valor_comision < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_descuentos
+CHECK (descuentos IS NOT NULL AND descuentos >= 0 AND descuentos < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_valor_final
+CHECK (valor_final IS NOT NULL AND valor_final >= 0 AND valor_final < 'Infinity'::numeric);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_porcentaje
+CHECK (porcentaje_propietario IS NOT NULL AND porcentaje_propietario BETWEEN 0 AND 100);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_comision_calculada
+CHECK (valor_comision = valor_base * porcentaje_propietario / 100);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_descuentos_limite
+CHECK (descuentos <= valor_comision);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_valor_final_calculado
+CHECK (valor_final = valor_comision - descuentos);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_fecha_liquidacion_fecha_pago
+CHECK (fecha_liquidacion IS NULL OR fecha_pago IS NULL OR fecha_pago >= fecha_liquidacion);
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_estado_pago
+CHECK (estado_pago IS NULL OR lower(btrim(estado_pago)) IN ('pendiente', 'pagado', 'cancelado'));
+
+ALTER TABLE liquidacion_semirremolque ADD CONSTRAINT ck_liquidacion_semirremolque_pago_con_fecha
+CHECK (lower(btrim(estado_pago)) IS DISTINCT FROM 'pagado' OR fecha_pago IS NOT NULL);
+
 COMMIT;
 
   

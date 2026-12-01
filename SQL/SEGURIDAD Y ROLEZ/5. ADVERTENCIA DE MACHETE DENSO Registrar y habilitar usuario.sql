@@ -106,7 +106,7 @@ SELECT count(*) FROM public.solicitud;
 -- Se esperan 12 solicitudes.
 
 SELECT count(*) FROM public.ruta;
--- Se espera 0 con el script actual. Falta una política RLS de lectura para analista.
+-- Se esperan 6 rutas con la politica complementaria de lectura para analista.
 
 ROLLBACK;
 */
@@ -126,8 +126,7 @@ BEGIN;
 SET LOCAL SESSION AUTHORIZATION "1000000004";
 
 SELECT id_bodega FROM public.bodega;
--- Se espera un error de permisos con los GRANT actuales.
--- Al corregir el GRANT de lectura para gerente, se espera solo la bodega 1.
+-- Se espera solo la bodega 1 con los GRANT y las politicas del gerente.
 
 ROLLBACK;
 */

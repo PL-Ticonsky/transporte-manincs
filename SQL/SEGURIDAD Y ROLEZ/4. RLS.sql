@@ -1187,6 +1187,57 @@ USING (true);
 ------------------------------------------------------------
 
 ------------------------------------------------------------
+-- LECTURAS COMPLEMENTARIAS: GERENTE, ANALISTA E IDENTIDAD
+------------------------------------------------------------
+
+-- El catalogo de cargas es compartido; las solicitudes siguen filtradas
+-- por la bodega del gerente mediante las politicas anteriores.
+CREATE POLICY rls_gerente_tipo_carga_select
+ON tipo_carga FOR SELECT TO gerente
+USING (true);
+
+CREATE POLICY rls_analista_tipo_carga_select
+ON tipo_carga FOR SELECT TO analista
+USING (true);
+
+CREATE POLICY rls_analista_ruta_select
+ON ruta FOR SELECT TO analista
+USING (true);
+
+-- Lectura de la identidad propia para los JOIN de fn_roles_usuario.
+-- Los GRANT del rol usuario solo exponen cedula en estas tablas.
+-- Las politicas existentes conservan el acceso operativo de cada rol.
+ALTER TABLE sudo ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY rls_usuario_sudo_select
+ON sudo FOR SELECT TO usuario
+USING (cedula = session_user);
+
+CREATE POLICY rls_usuario_admin_select
+ON admin FOR SELECT TO usuario
+USING (cedula = session_user);
+
+CREATE POLICY rls_usuario_analista_select
+ON analista FOR SELECT TO usuario
+USING (cedula = session_user);
+
+CREATE POLICY rls_usuario_gerente_select
+ON gerente FOR SELECT TO usuario
+USING (cedula = session_user);
+
+CREATE POLICY rls_usuario_conductor_select
+ON conductor FOR SELECT TO usuario
+USING (cedula = session_user);
+
+CREATE POLICY rls_usuario_propietario_select
+ON propietario FOR SELECT TO usuario
+USING (cedula = session_user);
+
+CREATE POLICY rls_usuario_gestor_rutas_select
+ON gestor_rutas FOR SELECT TO usuario
+USING (cedula = session_user);
+
+------------------------------------------------------------
 -- 1. RLS SUDO: ACCESO GLOBAL DE LECTURA
 ------------------------------------------------------------
 

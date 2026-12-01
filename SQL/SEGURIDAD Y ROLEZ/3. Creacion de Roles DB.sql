@@ -116,6 +116,34 @@ GRANT INSERT ON
     semirremolque
 TO propietario;
 
+-- Gerente: operacion comercial sujeta a sus politicas RLS.
+GRANT SELECT ON
+    gerente,
+    proveedor,
+    manifiesto,
+    pago_proveedor,
+    solicitud,
+    bodega,
+    tipo_carga,
+    cotizacion_solicitud
+TO gerente;
+
+GRANT INSERT, UPDATE ON solicitud TO gerente;
+
+GRANT UPDATE ON bodega TO gerente;
+
+-- fn_roles_usuario solo lee la cedula en las especializaciones.
+-- El rol base permite descubrir las propias sin exponer atributos de terceros.
+GRANT SELECT (cedula) ON
+    sudo,
+    admin,
+    analista,
+    gerente,
+    conductor,
+    propietario,
+    gestor_rutas
+TO usuario;
+
 GRANT SELECT ON
     analista,
     proveedor,

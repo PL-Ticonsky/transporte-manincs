@@ -1,15 +1,31 @@
 package com.transportemanints.repository.auditoria.auditoria_identidad;
 
+import com.transportemanints.model.auditoria.auditoria_identidad.AuditPropietario;
+import com.transportemanints.repository.JdbcEntityRepository;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+import java.time.*;
+import java.math.BigDecimal;
 
-/** Acceso JDBC para AuditPropietario; consultas pendientes. */
 @Repository
-public class AuditPropietarioRepository {
-
-    protected final JdbcTemplate jdbc;
+public class AuditPropietarioRepository extends JdbcEntityRepository<AuditPropietario> {
+    private static final String SELECT = "SELECT id_auditoria, id_registro, operacion, fecha_operacion, cedula_responsable, datos_anteriores, datos_nuevos FROM audit_propietario";
+    private static final String WHERE = "id_auditoria = ?";
+    private static final String ORDER = "id_auditoria";
+    private static final RowMapper<AuditPropietario> MAPPER = (rs, n) -> {
+        AuditPropietario row = new AuditPropietario();
+        row.setIdAuditoria(rs.getObject("id_auditoria", Integer.class));
+        row.setIdRegistro(rs.getString("id_registro"));
+        row.setOperacion(rs.getString("operacion"));
+        row.setFechaOperacion(rs.getObject("fecha_operacion", OffsetDateTime.class));
+        row.setCedulaResponsable(rs.getString("cedula_responsable"));
+        row.setDatosAnteriores(rs.getString("datos_anteriores"));
+        row.setDatosNuevos(rs.getString("datos_nuevos"));
+        return row;
+    };
 
     public AuditPropietarioRepository(JdbcTemplate jdbc) {
-        this.jdbc = jdbc;
+        super(jdbc, "audit_propietario", "/auditorias/propietario", AuditPropietario.class, SELECT, WHERE, ORDER, MAPPER, true);
     }
 }

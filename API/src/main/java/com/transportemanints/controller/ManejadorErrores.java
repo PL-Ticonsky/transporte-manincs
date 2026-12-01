@@ -1,34 +1,33 @@
 package com.transportemanints.controller;
-
-import com.transportemanints.service.ReglaNegocioException;
+import com.transportemanints.service.*;
 import org.springframework.dao.DataAccessException;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
-
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import java.util.Map;
 
 @RestControllerAdvice
 public class ManejadorErrores {
-
+    private static final org.slf4j.Logger LOG=org.slf4j.LoggerFactory.getLogger(ManejadorErrores.class);
+    private ResponseEntity<Map<String,String>> error(int status,String code,String message) { return ResponseEntity.status(status).body(Map.of("codigo",code,"error",message)); }
+    @ExceptionHandler(ProblemaNegocio.class)
+    public ResponseEntity<Map<String,String>> negocio(ProblemaNegocio e) { return error(e.status(),e.codigo(),e.getMessage()); }
     @ExceptionHandler(ReglaNegocioException.class)
-    public ResponseEntity<Map<String, String>> negocio(ReglaNegocioException e) {
-        return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-    }
-
-    @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<Map<String, String>> integridad(DataIntegrityViolationException e) {
-        String detalle = e.getMostSpecificCause().getMessage();
-        String primeraLinea = detalle == null ? "Restricción de datos incumplida"
-                : detalle.split("\\R", 2)[0].replaceFirst("^ERROR: ", "");
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", primeraLinea));
-    }
-
-    @ExceptionHandler(DataAccessException.class)
-    public ResponseEntity<Map<String, String>> baseDeDatos(DataAccessException e) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(Map.of("error", "Error de base de datos; revisa el registro del servidor"));
+    public ResponseEntity<Map<String,String>> regla(ReglaNegocioException e) { return error(422,"REGLA_NEGOCIO",e.getMessage()); }
+    @ExceptionHandler({IllegalArgumentException.class,HttpMessageNotReadableException.class,MethodArgumentTypeMismatchException.class})
+    public ResponseEntity<Map<String,String>> entrada(Exception e) { return error(400,"ENTRADA_INVALIDA","Revisa los campos y sus tipos de datos"); }
+    @ExceptionHandler({DataAccessException.class,org.springframework.transaction.TransactionException.class})
+    public ResponseEntity<Map<String,String>> sql(RuntimeException e) {
+        String state=TransaccionConReintento.sqlState(e);
+        if(state==null)state="";
+        return switch(state) {
+            case "42501" -> error(403,"SIN_PERMISO","Tu usuario no tiene permiso para esta operación");
+            case "23505" -> error(409,"DUPLICADO","Ya existe un registro con esa identificación o referencia");
+            case "23503" -> error(409,"REFERENCIA_INVALIDA","Hay registros relacionados que faltan o impiden esta operación");
+            case "23514","23502","22003","22007","22008","22P02" -> error(422,"INTEGRIDAD","Los datos incumplen una regla de valores, fechas, estados o cálculos");
+            case "40001","40P01","55P03" -> error(409,"CONCURRENCIA","Otro usuario modificó estos datos; vuelve a consultar e intenta de nuevo");
+            default -> { LOG.error("Fallo de base de datos; SQLSTATE={}",state,e);yield error(500,"ERROR_INTERNO","No fue posible completar la operación"); }
+        };
     }
 }

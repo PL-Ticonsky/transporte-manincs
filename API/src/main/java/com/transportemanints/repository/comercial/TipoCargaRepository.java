@@ -1,66 +1,50 @@
 package com.transportemanints.repository.comercial;
 
 import com.transportemanints.model.comercial.TipoCarga;
+import com.transportemanints.repository.JdbcEntityRepository;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
-import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
-
-import java.util.List;
+import java.time.*;
+import java.math.BigDecimal;
 
 @Repository
-public class TipoCargaRepository {
-
-    private static final RowMapper<TipoCarga> MAPPER = (rs, rowNum) -> {
-        TipoCarga tipo = new TipoCarga();
-        tipo.setIdTipoCarga(rs.getInt("id_tipo_carga"));
-        tipo.setCodigoCarga(rs.getString("codigo_carga"));
-        tipo.setDescripcion(rs.getString("descripcion"));
-        tipo.setRequiereRefrigeracion(rs.getBoolean("requiere_refrigeracion"));
-        tipo.setPrecioKgKm(rs.getBigDecimal("precio_kg_km"));
-        tipo.setActivo(rs.getBoolean("activo"));
-        return tipo;
+public class TipoCargaRepository extends JdbcEntityRepository<TipoCarga> {
+    private static final String SELECT = "SELECT id_tipo_carga, codigo_carga, descripcion, requiere_refrigeracion, precio_kg_km, activo FROM tipo_carga";
+    private static final String WHERE = "id_tipo_carga = ?";
+    private static final String ORDER = "id_tipo_carga";
+    private static final RowMapper<TipoCarga> MAPPER = (rs, n) -> {
+        TipoCarga row = new TipoCarga();
+        row.setIdTipoCarga(rs.getObject("id_tipo_carga", Integer.class));
+        row.setCodigoCarga(rs.getString("codigo_carga"));
+        row.setDescripcion(rs.getString("descripcion"));
+        row.setRequiereRefrigeracion(rs.getObject("requiere_refrigeracion", Boolean.class));
+        row.setPrecioKgKm(rs.getBigDecimal("precio_kg_km"));
+        row.setActivo(rs.getObject("activo", Boolean.class));
+        return row;
     };
 
-    private final JdbcTemplate jdbc;
-    private final NamedParameterJdbcTemplate namedJdbc;
-
-    public TipoCargaRepository(JdbcTemplate jdbc, NamedParameterJdbcTemplate namedJdbc) {
-        this.jdbc = jdbc;
-        this.namedJdbc = namedJdbc;
+    public TipoCargaRepository(JdbcTemplate jdbc) {
+        super(jdbc, "tipo_carga", "/tipos-carga", TipoCarga.class, SELECT, WHERE, ORDER, MAPPER, false);
     }
 
-    public List<TipoCarga> findAll() {
-        return jdbc.query("""
-                SELECT id_tipo_carga, codigo_carga, descripcion,
-                       requiere_refrigeracion, precio_kg_km, activo
-                  FROM tipo_carga ORDER BY id_tipo_carga
-                """, MAPPER);
+    @Override
+    public TipoCarga save(TipoCarga row) {
+        return jdbc.queryForObject("INSERT INTO tipo_carga (codigo_carga, descripcion, requiere_refrigeracion, precio_kg_km, activo) VALUES (?, ?, COALESCE(?, false), ?, COALESCE(?, true)) RETURNING id_tipo_carga, codigo_carga, descripcion, requiere_refrigeracion, precio_kg_km, activo", MAPPER, row.getCodigoCarga(), row.getDescripcion(), row.getRequiereRefrigeracion(), row.getPrecioKgKm(), row.getActivo());
     }
 
-    public TipoCarga save(TipoCarga tipo) {
-        String sql = """
-                INSERT INTO tipo_carga (codigo_carga, descripcion,
-                                        requiere_refrigeracion, precio_kg_km, activo)
-                VALUES (:codigoCarga, :descripcion, :requiereRefrigeracion,
-                        :precioKgKm, :activo)
-                """;
-        MapSqlParameterSource params = new MapSqlParameterSource()
-                .addValue("codigoCarga", tipo.getCodigoCarga())
-                .addValue("descripcion", tipo.getDescripcion())
-                .addValue("requiereRefrigeracion", Boolean.TRUE.equals(tipo.getRequiereRefrigeracion()))
-                .addValue("precioKgKm", tipo.getPrecioKgKm())
-                .addValue("activo", tipo.getActivo() == null || tipo.getActivo());
-        KeyHolder keys = new GeneratedKeyHolder();
-        namedJdbc.update(sql, params, keys, new String[]{"id_tipo_carga"});
-        int id = keys.getKey().intValue();
-        return jdbc.queryForObject("""
-                SELECT id_tipo_carga, codigo_carga, descripcion,
-                       requiere_refrigeracion, precio_kg_km, activo
-                  FROM tipo_carga WHERE id_tipo_carga = ?
-                """, MAPPER, id);
+    @Override
+    public java.util.Optional<TipoCarga> update(TipoCarga row, Object... ids) {
+        java.util.Set<String> allowed = updateColumns();
+        java.util.List<String> columns = new java.util.ArrayList<>();
+        java.util.List<Object> values = new java.util.ArrayList<>();
+        if (allowed.contains("codigo_carga")) { columns.add("codigo_carga = ?"); values.add(row.getCodigoCarga()); }
+        if (allowed.contains("descripcion")) { columns.add("descripcion = ?"); values.add(row.getDescripcion()); }
+        if (allowed.contains("requiere_refrigeracion")) { columns.add("requiere_refrigeracion = ?"); values.add(row.getRequiereRefrigeracion()); }
+        if (allowed.contains("precio_kg_km")) { columns.add("precio_kg_km = ?"); values.add(row.getPrecioKgKm()); }
+        if (allowed.contains("activo")) { columns.add("activo = ?"); values.add(row.getActivo()); }
+        if (columns.isEmpty()) throw new com.transportemanints.service.ProblemaNegocio(403,"SIN_PERMISO","No tienes permiso para actualizar este recurso");
+        java.util.Collections.addAll(values, ids);
+        return jdbc.query("UPDATE tipo_carga SET "+String.join(", ",columns)+" WHERE "+WHERE+" RETURNING id_tipo_carga, codigo_carga, descripcion, requiere_refrigeracion, precio_kg_km, activo", MAPPER, values.toArray()).stream().findFirst();
     }
 }
