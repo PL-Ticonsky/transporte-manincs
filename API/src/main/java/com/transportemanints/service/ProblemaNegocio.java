@@ -6,5 +6,5 @@ public class ProblemaNegocio extends RuntimeException {
     public int status() { return status; }
     public String codigo() { return codigo; }
     public static ProblemaNegocio noEncontrado() { return new ProblemaNegocio(404,"NO_ENCONTRADO","El registro no existe o no está disponible para tu usuario"); }
-    public static ProblemaNegocio regla(String message) { return new ProblemaNegocio(422,"REGLA_NEGOCIO",message); }
+    public static ProblemaNegocio regla(String message) { return new ProblemaNegocio(400,"REGLA_NEGOCIO",message); }
 }

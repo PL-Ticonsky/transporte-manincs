@@ -19,12 +19,13 @@ import java.util.function.Supplier;
 public class TransporteService {
     private final TransaccionConReintento transactions;
     private final ReglasRepository reglas;
+    private final ProcedimientosRepository procedimientos;
     private final IdempotenciaRepository idempotencia;
     private final ObjectMapper json;
     private final Map<String,JdbcEntityRepository<?>> repositories=new HashMap<>();
     public TransporteService(TransaccionConReintento transactions,ReglasRepository reglas,
-            IdempotenciaRepository idempotencia,ObjectMapper json,List<JdbcEntityRepository<?>> repos) {
-        this.transactions=transactions;this.reglas=reglas;this.idempotencia=idempotencia;this.json=json;
+            IdempotenciaRepository idempotencia,ObjectMapper json,List<JdbcEntityRepository<?>> repos,ProcedimientosRepository procedimientos) {
+        this.procedimientos=procedimientos;this.transactions=transactions;this.reglas=reglas;this.idempotencia=idempotencia;this.json=json;
         for(var repo:repos)repositories.put(repo.table(),repo);
     }
     public <T> T buscar(JdbcEntityRepository<T> repo,Object... ids) {
@@ -36,14 +37,22 @@ public class TransporteService {
     public <T> T actualizar(JdbcEntityRepository<T> repo,T row,Object... ids) {
         return transactions.ejecutar(()->{
             T old=repo.lockById(ids).orElseThrow(ProblemaNegocio::noEncontrado);
+            if(old instanceof PagoProveedor p && "realizado".equals(estado(p.getEstadoPago())))
+                throw ProblemaNegocio.regla("Un pago confirmado no se modifica; utiliza un proceso de reversión autorizado");
             protegerColumnas(repo,row,old);
             validar(repo.table(),row,old);
+            if(row instanceof PagoProveedor p && "realizado".equals(estado(p.getEstadoPago()))) {
+                int id=procedimientos.pago(p.getIdCotizacion(),p.getNitProveedor());
+                return repo.findById(id).orElseThrow(ProblemaNegocio::noEncontrado);
+            }
             return repo.update(row,ids).orElseThrow(ProblemaNegocio::noEncontrado);
         });
     }
     public <T> void eliminar(JdbcEntityRepository<T> repo,Object... ids) {
         transactions.ejecutar(()->{
             T old=repo.lockById(ids).orElseThrow(ProblemaNegocio::noEncontrado);
+            if(old instanceof PagoProveedor p && "realizado".equals(estado(p.getEstadoPago())))
+                throw ProblemaNegocio.regla("Un pago confirmado no se elimina");
             protegerReferencias(repo.table(),old,null);
             if(!repo.delete(ids))throw ProblemaNegocio.noEncontrado();
             return true;
@@ -59,9 +68,36 @@ public class TransporteService {
             return new SolicitudCotizacionCreada(s,crearDentro(cotizaciones,request.cotizacion()));
         });
     }
+    /** Casos de la entrega 2: cada CALL y su idempotencia comparten la transacción. */
+    public Object registrarSolicitud(Solicitud value,UUID key) {
+        if(value==null)throw ProblemaNegocio.regla("Se requiere la solicitud");
+        return unaVez("/operaciones/solicitudes",value,key,Solicitud.class,()->{
+            int id=procedimientos.solicitud(value);
+            return (Solicitud)repositories.get("solicitud").findById(id).orElseThrow(ProblemaNegocio::noEncontrado);
+        });
+    }
+    public Object crearCotizacion(CotizacionSolicitud value,UUID key) {
+        if(value==null)throw ProblemaNegocio.regla("Se requiere la cotización");
+        if(!IdentidadConexion.identidad().tecnico())value.setCedulaAnalista(IdentidadConexion.usuario());
+        return unaVez("/operaciones/cotizaciones",value,key,CotizacionSolicitud.class,()->{
+            int id=procedimientos.cotizacion(value);
+            return (CotizacionSolicitud)repositories.get("cotizacion_solicitud").findById(id).orElseThrow(ProblemaNegocio::noEncontrado);
+        });
+    }
+    public Object confirmarPago(Integer cotizacion,String proveedor,UUID key) {
+        if(cotizacion==null)throw ProblemaNegocio.regla("Se requiere la cotización");
+        return unaVez("/operaciones/confirmar-pago",Arrays.asList(cotizacion,proveedor),key,PagoProveedor.class,()->{
+            int id=procedimientos.pago(cotizacion,proveedor);
+            return (PagoProveedor)repositories.get("pago_proveedor").findById(id).orElseThrow(ProblemaNegocio::noEncontrado);
+        });
+    }
     private <T> T crearDentro(JdbcEntityRepository<T> repo,T row) {
         if(repo.readOnly())throw new ProblemaNegocio(403,"SOLO_LECTURA","El historial no se modifica desde la aplicación");
         validar(repo.table(),row,null);
+        if(row instanceof PagoProveedor p && "realizado".equals(estado(p.getEstadoPago()))) {
+            int id=procedimientos.pago(p.getIdCotizacion(),p.getNitProveedor());
+            return repo.findById(id).orElseThrow(ProblemaNegocio::noEncontrado);
+        }
         return repo.save(row);
     }
     private <T> T unaVez(String route,Object body,UUID supplied,Class<T> type,Supplier<T> operation) {
@@ -108,6 +144,7 @@ public class TransporteService {
             exigir(Boolean.TRUE.equals(origin.get("activa"))&&Boolean.TRUE.equals(origin.get("activo")),"La bodega y su proveedor deben estar activos");
             exigir(Boolean.TRUE.equals(reglas.carga(s.getIdTipoCarga()).get("activo")),"El tipo de carga está inactivo");
         } else if(value instanceof CotizacionSolicitud c) {
+            if("pagada".equals(estado(c.getEstadoCotizacion())))throw ProblemaNegocio.regla("El estado pagada se asigna al confirmar el pago");
             requerido(c.getIdSolicitud(),"solicitud");
             if(old!=null && reglas.pagosConfirmados(c.getIdCotizacion())>0)throw new ProblemaNegocio(409,"COTIZACION_PAGADA","No se modifica una cotización que ya tiene un pago confirmado");
             if(!IdentidadConexion.identidad().tecnico()) {
