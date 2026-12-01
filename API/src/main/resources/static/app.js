@@ -1,6 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const PAGE = 50;
+let businessOperations = [], operationIntent = null;
 let authorization = '', pendingCedula = '', identity = null, catalog = [], selected = null;
 let rows = [], offset = 0, editing = null, intent = null, loadSerial = 0, currentView = 'cases';
 let tray = 'all', sortField = null, sortDirection = 1, zoom = 1, taskEntity = null;
@@ -94,14 +95,14 @@ $('login-form').onsubmit = async event => {
   try {
     const user=await api('/api/sesion');
     const resources=await api('/api/catalogo');
-    identity=user; catalog=resources;
+    identity=user; catalog=resources; businessOperations=await api('/api/operaciones');
     $('identity-name').textContent=identity.nombre;
     $('identity-role').textContent=identity.roles.map(role=>roleNames[role]||label(role)).join(' · ')||'Usuario';
     $('identity-avatar').textContent=identity.nombre.split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join('').toUpperCase();
     $('login').classList.add('hidden'); $('workspace').classList.remove('hidden');
     $('login-form').reset(); $('identity-form').reset(); pendingCedula=''; passwordVisibility();
     $('search').value='';
-    renderNavigation(); renderEndpoints(); renderMapAccess();
+    renderNavigation(); renderMapAccess(); renderOperations(); renderEndpoints();
     const home=homeEntity();
     if (home) await select(home); else { setView('endpoints'); notice('Tu cuenta no tiene módulos de consulta habilitados.'); }
   } catch(error) {
@@ -110,7 +111,7 @@ $('login-form').onsubmit = async event => {
   } finally { button.disabled=false; $('change-identity').disabled=false; button.firstChild.textContent='Ingresar a mi espacio '; }
 };
 function logout() {
-  authorization=''; pendingCedula=''; identity=null; catalog=[]; selected=null; rows=[]; editing=null; intent=null; taskEntity=null; loadSerial++;
+  authorization=''; pendingCedula=''; identity=null; catalog=[]; businessOperations=[]; operationIntent=null; $('operation-fields').replaceChildren(); $('operation-result').replaceChildren(); $('operation-error').textContent=''; selected=null; rows=[]; editing=null; intent=null; taskEntity=null; loadSerial++;
   $('records').replaceChildren(); $('fields').replaceChildren(); $('navigation').replaceChildren(); $('endpoint-list').replaceChildren();
   $('record-search').value=''; $('search').value=''; $('editor').close();
   $('workspace').classList.add('hidden'); $('login').classList.remove('hidden');
@@ -140,9 +141,9 @@ function renderNavigation() {
 $('search').oninput=renderNavigation;
 function setView(view) {
   currentView=view;
-  for(const name of ['cases','process','endpoints']) $(name+'-view').classList.toggle('hidden',name!==view);
+  for(const name of ['cases','process','endpoints','operations']) $(name+'-view').classList.toggle('hidden',name!==view);
   for(const button of document.querySelectorAll('[data-view]')) { const active=button.dataset.view===view;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active)); }
-  $('breadcrumb-view').textContent=({cases:'Mi trabajo',process:'Mapa del proceso',endpoints:'Mis endpoints'})[view];
+  $('breadcrumb-view').textContent=({cases:'Mi trabajo',process:'Mapa del proceso',endpoints:'Mis endpoints',operations:'Operaciones'})[view];
   $('breadcrumb-entity').textContent=view==='cases'&&selected?title(selected):'';
   if(view==='process')requestAnimationFrame(fitMap);
 }
@@ -238,11 +239,12 @@ async function remove(row){if(!confirm('¿Eliminar este registro? Esta acción n
 
 function operations(entity){const key=entity.claves.length===1?'/{id}':entity.claves.map(k=>'/{'+k+'}').join('');const list=[];if(entity.permisos.consultar){list.push(['GET',entity.ruta,'Listar registros']);list.push(['GET',entity.ruta+key,'Consultar un registro']);}if(entity.permisos.crear)list.push(['POST',entity.ruta,'Crear']);if(entity.permisos.actualizar)list.push(['PUT',entity.ruta+key,'Actualizar']);if(entity.permisos.eliminar)list.push(['DELETE',entity.ruta+key,'Eliminar']);return list;}
 function methodLine(method,path,description){const line=document.createElement('div'),badge=document.createElement('span'),code=document.createElement('code');badge.className='method '+method.toLowerCase();badge.textContent=method;code.textContent=path;line.title=description||'';line.append(badge,code);return line;}
-function renderEndpoints(){const container=$('endpoint-list');container.replaceChildren();let count=2;
+function renderEndpoints(){const container=$('endpoint-list');container.replaceChildren();let count=3;
   const session=document.createElement('article');session.className='endpoint-card';const heading=document.createElement('h2');heading.textContent='Mi sesión';const description=document.createElement('p');description.className='muted';description.textContent='Identidad y permisos de la conexión autenticada.';const methods=document.createElement('div');methods.className='method-list';methods.append(methodLine('GET','/api/sesion'),methodLine('GET','/api/catalogo'));session.append(heading,description,methods);container.append(session);
   for(const entity of catalog.filter(available)){const card=document.createElement('article');card.className='endpoint-card';const h=document.createElement('h2');h.textContent=title(entity);const description=document.createElement('p');description.className='muted';description.textContent=entity.soloLectura?'Historial de solo lectura':'Operaciones autorizadas para esta cuenta';const methods=document.createElement('div');methods.className='method-list';for(const [method,path,text] of operations(entity)){count++;const line=methodLine(method,path,text);if(method==='GET'&&path===entity.ruta){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent='Consultar';button.onclick=()=>select(entity);line.append(button);}methods.append(line);}card.append(h,description,methods);container.append(card);}
   const requests=catalog.find(e=>e.tabla==='solicitud'),quotes=catalog.find(e=>e.tabla==='cotizacion_solicitud');
   if(requests?.permisos.crear&&quotes?.permisos.crear&&(identity.tecnico||identity.roles.includes('analista'))){const card=document.createElement('article');card.className='endpoint-card';const h=document.createElement('h2');h.textContent='Solicitud con cotización';const p=document.createElement('p');p.className='muted';p.textContent='Alta conjunta: ambas operaciones se confirman o se revierten.';const methods=document.createElement('div');methods.className='method-list';methods.append(methodLine('POST','/solicitudes/con-cotizacion'));card.append(h,p,methods);container.append(card);count++;}
+  for(const action of businessOperations.filter(x=>x.id!=='conjunta')){const card=document.createElement('article'),h=document.createElement('h2');card.className='endpoint-card';h.textContent=action.nombre;card.append(h,methodLine(action.metodo,action.ruta));const button=document.createElement('button');button.className='secondary';button.type='button';button.textContent='Abrir operación';button.onclick=()=>{setView('operations');$('operation-kind').value=action.id;configureOperation();};card.append(button);container.append(card);count++;}
   $('endpoint-count').textContent=count+' operaciones disponibles';
   const transactions=[['Altas, cambios y eliminaciones','Cada modificación se valida y se guarda dentro de una transacción.'],['Solicitud + cotización','Si falla la cotización, también se revierte la solicitud.'],['Asignación de manifiestos','Valida pago, conductor, equipos, capacidad, refrigeración y ocupación.'],['Generación de liquidaciones','Exige el cierre del manifiesto y calcula comisión, descuentos y total.'],['Cambios en recursos activos','Protege las condiciones de los recursos que ya participan en viajes.'],['Altas sin duplicados','Una misma clave de operación devuelve el resultado anterior, sin repetir el alta.']];
   $('transaction-list').replaceChildren();for(const [name,text] of transactions){const article=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=name;p.textContent=text;article.append(h,p);$('transaction-list').append(article);}
@@ -254,3 +256,41 @@ $('task-open').onclick=()=>{if(taskEntity)select(taskEntity);};
 function setZoom(value){zoom=Math.min(1.6,Math.max(.35,value));$('process-map').setAttribute('width',String(1180*zoom));$('process-map').setAttribute('height',String(570*zoom));$('zoom-label').textContent=Math.round(zoom*100)+' %';}
 function fitMap(){if(currentView==='process')setZoom(Math.min(1,($('map-scroll').clientWidth-28)/1180));}
 $('zoom-in').onclick=()=>setZoom(zoom+.15);$('zoom-out').onclick=()=>setZoom(zoom-.15);$('zoom-fit').onclick=fitMap;
+
+// Formularios de los casos de uso. Las capacidades vienen de PostgreSQL.
+const operationDefinitions={
+ solicitud:{help:'Registra una solicitud pendiente para una bodega a tu cargo.',fields:[['idBodegaOrigen','Bodega de origen','number',true],['idMunicipioDestino','Municipio de destino','number',true],['idTipoCarga','Tipo de carga','number',true],['pesoCargaKg','Peso de la carga (kg)','number',true],['descripcionMercancia','Descripción de la mercancía','text',true],['fechaRecoleccionSolicitada','Recolección solicitada (con zona horaria)','text',false],['fechaEntregaEstimada','Entrega estimada (con zona horaria)','text',false]]},
+ cotizacion:{help:'Calcula la cotización y cambia la solicitud pendiente a cotizada. Se registra a tu nombre.',fields:[['idSolicitud','N.º solicitud','number',true],['tarifaKgKm','Tarifa por kg y km','number',true],['distanciaEstimadaKm','Distancia estimada (km)','number',true],['duracionEstimadaHoras','Duración estimada (horas)','number',false]]},
+ pago:{help:'Confirma el pago de una cotización aceptada y la marca como pagada. Si algo falla, ningún cambio queda guardado.',fields:[['idCotizacion','N.º cotización','number',true],['nitProveedor','NIT del proveedor (opcional)','text',false]]},
+ conjunta:{help:'Registra una solicitud y su cotización juntas. Tu cuenta necesita ambos permisos.',fields:[]},
+ rutas:{help:'Consulta las rutas visibles y la cantidad de segmentos de cada una.',fields:[]},
+ disponibilidad:{help:'Consulta la información de ocupación de recursos que tu cuenta tiene autorizada.',fields:[]}
+};
+function renderOperations(){
+ const request=catalog.find(e=>e.tabla==='solicitud'),quote=catalog.find(e=>e.tabla==='cotizacion_solicitud');
+ if(request?.permisos.crear&&quote?.permisos.crear&&(identity.tecnico||identity.roles.includes('analista')))businessOperations.push({id:'conjunta',nombre:'Solicitud con cotización',metodo:'POST',ruta:'/solicitudes/con-cotizacion'});
+ $('operations-tab').classList.toggle('hidden',!businessOperations.length);
+ $('operation-kind').replaceChildren();for(const action of businessOperations){const option=document.createElement('option');option.value=action.id;option.textContent=action.nombre;$('operation-kind').append(option);}configureOperation();
+}
+function configureOperation(){
+ operationIntent=null;$('operation-error').textContent='';$('operation-result').replaceChildren();$('operation-result').classList.add('hidden');$('operation-fields').replaceChildren();
+ const action=businessOperations.find(x=>x.id===$('operation-kind').value);if(!action)return;
+ const definition=operationDefinitions[action.id];$('operation-help').textContent=definition.help;
+ const fields=action.id==='conjunta'?[...operationDefinitions.solicitud.fields,...operationDefinitions.cotizacion.fields.filter(f=>f[0]!=='idSolicitud')]:definition.fields;
+ for(const [name,text,type,required] of fields){const label=document.createElement('label');label.textContent=text;const input=document.createElement('input');input.id='op-'+name;input.name=name;input.type=type;input.required=required;if(type==='number')input.step='any';label.append(input);$('operation-fields').append(label);}
+ $('operation-submit').textContent=action.metodo==='GET'?'Consultar':action.nombre;
+}
+$('operation-kind').onchange=configureOperation;
+$('operation-form').onsubmit=async event=>{
+ event.preventDefault();const action=businessOperations.find(x=>x.id===$('operation-kind').value);if(!action)return;
+ const submit=$('operation-submit');submit.disabled=true;$('operation-kind').disabled=true;$('operation-error').textContent='';$('operation-result').classList.add('hidden');
+ try{
+  let body={};for(const input of $('operation-fields').querySelectorAll('input'))body[input.name]=input.value.trim()===''?null:input.type==='number'?Number(input.value):input.value.trim();
+  if(action.id==='conjunta'){const cotizacion={};for(const key of ['tarifaKgKm','distanciaEstimadaKm','duracionEstimadaHoras']){cotizacion[key]=body[key];delete body[key];}body={solicitud:body,cotizacion};}
+  const signature=action.ruta+'\n'+JSON.stringify(body);if(!operationIntent||operationIntent.signature!==signature)operationIntent={signature,key:crypto.randomUUID()};
+  const result=await api(action.ruta,action.metodo==='GET'?{}:{method:'POST',headers:{'Idempotency-Key':operationIntent.key},body:JSON.stringify(body)});
+  const box=$('operation-result');box.replaceChildren();const h=document.createElement('h2');h.textContent=action.id==='pago'?'Pago confirmado. La cotización quedó pagada.':action.metodo==='GET'?'Consulta completada':'Operación completada';box.append(h);
+  const list=Array.isArray(result)?result:[result];for(const row of list){const dl=document.createElement('dl');for(const [key,value] of Object.entries(row)){if(value===null)continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label(key);dd.textContent=typeof value==='object'?'Registro creado':String(value);dl.append(dt,dd);}box.append(dl);}
+  if(!list.length){const p=document.createElement('p');p.textContent='No hay registros disponibles.';box.append(p);}box.classList.remove('hidden');
+ }catch(error){$('operation-error').textContent=error.message;}finally{submit.disabled=false;$('operation-kind').disabled=false;}
+};
