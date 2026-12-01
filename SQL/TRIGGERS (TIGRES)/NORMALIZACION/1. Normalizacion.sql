@@ -15,6 +15,8 @@ AS $$
 $$;
 
 -- 1. Usuario
+-- fn_norm_usuario: BEFORE INSERT/UPDATE de los campos de texto indicados abajo.
+-- Normaliza NEW antes de guardar y devuelve la fila; no cambia otras tablas.
 CREATE OR REPLACE FUNCTION public.fn_norm_usuario()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -32,6 +34,8 @@ FOR EACH ROW
 EXECUTE FUNCTION public.fn_norm_usuario();
 
 -- 2. Proveedor
+-- fn_norm_proveedor: BEFORE INSERT/UPDATE de los campos de texto indicados abajo.
+-- Normaliza NEW antes de guardar y devuelve la fila; no cambia otras tablas.
 CREATE OR REPLACE FUNCTION public.fn_norm_proveedor()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -48,6 +52,8 @@ FOR EACH ROW
 EXECUTE FUNCTION public.fn_norm_proveedor();
 
 -- 3. Bodega
+-- fn_norm_bodega: BEFORE INSERT/UPDATE de los campos de texto indicados abajo.
+-- Normaliza NEW antes de guardar y devuelve la fila; no cambia otras tablas.
 CREATE OR REPLACE FUNCTION public.fn_norm_bodega()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -63,6 +69,8 @@ FOR EACH ROW
 EXECUTE FUNCTION public.fn_norm_bodega();
 
 -- 4. Departamento
+-- fn_norm_departamento: BEFORE INSERT/UPDATE de los campos de texto indicados abajo.
+-- Normaliza NEW antes de guardar y devuelve la fila; no cambia otras tablas.
 CREATE OR REPLACE FUNCTION public.fn_norm_departamento()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -78,6 +86,8 @@ FOR EACH ROW
 EXECUTE FUNCTION public.fn_norm_departamento();
 
 -- 5. Municipio
+-- fn_norm_municipio: BEFORE INSERT/UPDATE de los campos de texto indicados abajo.
+-- Normaliza NEW antes de guardar y devuelve la fila; no cambia otras tablas.
 CREATE OR REPLACE FUNCTION public.fn_norm_municipio()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -93,6 +103,8 @@ FOR EACH ROW
 EXECUTE FUNCTION public.fn_norm_municipio();
 
 -- 6. Tipo de carga
+-- fn_norm_tipo_carga: BEFORE INSERT/UPDATE de los campos de texto indicados abajo.
+-- Normaliza NEW antes de guardar y devuelve la fila; no cambia otras tablas.
 CREATE OR REPLACE FUNCTION public.fn_norm_tipo_carga()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -108,6 +120,8 @@ FOR EACH ROW
 EXECUTE FUNCTION public.fn_norm_tipo_carga();
 
 -- 7. Solicitud
+-- fn_norm_solicitud: BEFORE INSERT/UPDATE de los campos de texto indicados abajo.
+-- Normaliza NEW antes de guardar y devuelve la fila; no cambia otras tablas.
 CREATE OR REPLACE FUNCTION public.fn_norm_solicitud()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN

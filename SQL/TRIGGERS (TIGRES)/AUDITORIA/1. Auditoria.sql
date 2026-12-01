@@ -58,6 +58,9 @@ GRANT INSERT ON
 TO transporte_auditor;
 
 -- 1. Usuario
+-- fn_audit_usuario: función del trigger AFTER de usuario.
+-- Construye los datos anteriores/nuevos y los inserta en audit_usuario.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_usuario()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -84,6 +87,9 @@ CREATE OR REPLACE TRIGGER trg_audit_usuario
 AFTER INSERT OR UPDATE OR DELETE ON public.usuario
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_usuario();
 
+-- fn_audit_multa: función del trigger AFTER de multa.
+-- Construye los datos anteriores/nuevos y los inserta en audit_multa.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_multa()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -115,6 +121,9 @@ FOR EACH ROW
 EXECUTE FUNCTION public.fn_audit_multa();
 
 -- 3. Teléfono
+-- fn_audit_telefono: función del trigger AFTER de telefono.
+-- Construye los datos anteriores/nuevos y los inserta en audit_telefono.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_telefono()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -142,6 +151,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.telefono
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_telefono();
 
 -- 4. Sudo
+-- fn_audit_sudo: función del trigger AFTER de sudo.
+-- Construye los datos anteriores/nuevos y los inserta en audit_sudo.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_sudo()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -169,6 +181,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.sudo
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_sudo();
 
 -- 5. Analista
+-- fn_audit_analista: función del trigger AFTER de analista.
+-- Construye los datos anteriores/nuevos y los inserta en audit_analista.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_analista()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -196,6 +211,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.analista
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_analista();
 
 -- 6. Administrador
+-- fn_audit_admin: función del trigger AFTER de admin.
+-- Construye los datos anteriores/nuevos y los inserta en audit_admin.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_admin()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -223,6 +241,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.admin
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_admin();
 
 -- 7. Gerente
+-- fn_audit_gerente: función del trigger AFTER de gerente.
+-- Construye los datos anteriores/nuevos y los inserta en audit_gerente.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_gerente()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -250,6 +271,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.gerente
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_gerente();
 
 -- 8. Conductor
+-- fn_audit_conductor: función del trigger AFTER de conductor.
+-- Construye los datos anteriores/nuevos y los inserta en audit_conductor.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_conductor()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -277,6 +301,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.conductor
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_conductor();
 
 -- 9. Propietario
+-- fn_audit_propietario: función del trigger AFTER de propietario.
+-- Construye los datos anteriores/nuevos y los inserta en audit_propietario.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_propietario()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -304,6 +331,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.propietario
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_propietario();
 
 -- 10. Gestor de rutas
+-- fn_audit_gestor_rutas: función del trigger AFTER de gestor_rutas.
+-- Construye los datos anteriores/nuevos y los inserta en audit_gestor_rutas.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_gestor_rutas()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -331,6 +361,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.gestor_rutas
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_gestor_rutas();
 
 -- 11. Proveedor
+-- fn_audit_proveedor: función del trigger AFTER de proveedor.
+-- Construye los datos anteriores/nuevos y los inserta en audit_proveedor.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_proveedor()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -358,6 +391,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.proveedor
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_proveedor();
 
 -- 12. Bodega
+-- fn_audit_bodega: función del trigger AFTER de bodega.
+-- Construye los datos anteriores/nuevos y los inserta en audit_bodega.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_bodega()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -385,6 +421,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.bodega
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_bodega();
 
 -- 13. Cotización de solicitud
+-- fn_audit_cotizacion_solicitud: función del trigger AFTER de cotizacion_solicitud.
+-- Construye los datos anteriores/nuevos y los inserta en audit_cotizacion_solicitud.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_cotizacion_solicitud()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -412,6 +451,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.cotizacion_solicitud
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_cotizacion_solicitud();
 
 -- 14. Ruta
+-- fn_audit_ruta: función del trigger AFTER de ruta.
+-- Construye los datos anteriores/nuevos y los inserta en audit_ruta.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_ruta()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -439,6 +481,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.ruta
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_ruta();
 
 -- 15. Tipo de carga
+-- fn_audit_tipo_carga: función del trigger AFTER de tipo_carga.
+-- Construye los datos anteriores/nuevos y los inserta en audit_tipo_carga.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_tipo_carga()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -466,6 +511,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.tipo_carga
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_tipo_carga();
 
 -- 16. Salario base
+-- fn_audit_salario_base: función del trigger AFTER de salario_base.
+-- Construye los datos anteriores/nuevos y los inserta en audit_salario_base.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_salario_base()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -493,6 +541,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.salario_base
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_salario_base();
 
 -- 17. Tractocamión
+-- fn_audit_tractocamion: función del trigger AFTER de tractocamion.
+-- Construye los datos anteriores/nuevos y los inserta en audit_tractocamion.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_tractocamion()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -520,6 +571,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.tractocamion
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_tractocamion();
 
 -- 18. Semirremolque
+-- fn_audit_semirremolque: función del trigger AFTER de semirremolque.
+-- Construye los datos anteriores/nuevos y los inserta en audit_semirremolque.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_semirremolque()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -547,6 +601,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.semirremolque
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_semirremolque();
 
 -- 19. Arriendo de tractocamión
+-- fn_audit_arriendo_tractocamion: función del trigger AFTER de arriendo_tractocamion.
+-- Construye los datos anteriores/nuevos y los inserta en audit_arriendo_tractocamion.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_arriendo_tractocamion()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -575,6 +632,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.arriendo_tractocamion
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_arriendo_tractocamion();
 
 -- 20. Arriendo de semirremolque
+-- fn_audit_arriendo_semirremolque: función del trigger AFTER de arriendo_semirremolque.
+-- Construye los datos anteriores/nuevos y los inserta en audit_arriendo_semirremolque.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_arriendo_semirremolque()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -603,6 +663,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.arriendo_semirremolque
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_arriendo_semirremolque();
 
 -- 21. Manifiesto
+-- fn_audit_manifiesto: función del trigger AFTER de manifiesto.
+-- Construye los datos anteriores/nuevos y los inserta en audit_manifiesto.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_manifiesto()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -630,6 +693,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.manifiesto
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_manifiesto();
 
 -- 22. Liquidación de conductor
+-- fn_audit_liquidacion_conductor: función del trigger AFTER de liquidacion_conductor.
+-- Construye los datos anteriores/nuevos y los inserta en audit_liquidacion_conductor.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_liquidacion_conductor()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -658,6 +724,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.liquidacion_conductor
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_liquidacion_conductor();
 
 -- 23. Liquidación de tractocamión
+-- fn_audit_liquidacion_tractocamion: función del trigger AFTER de liquidacion_tractocamion.
+-- Construye los datos anteriores/nuevos y los inserta en audit_liquidacion_tractocamion.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_liquidacion_tractocamion()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -686,6 +755,9 @@ AFTER INSERT OR UPDATE OR DELETE ON public.liquidacion_tractocamion
 FOR EACH ROW EXECUTE FUNCTION public.fn_audit_liquidacion_tractocamion();
 
 -- 24. Liquidación de semirremolque
+-- fn_audit_liquidacion_semirremolque: función del trigger AFTER de liquidacion_semirremolque.
+-- Construye los datos anteriores/nuevos y los inserta en audit_liquidacion_semirremolque.
+-- Conserva session_user como actor; su INSERT se revierte con la operación original.
 CREATE OR REPLACE FUNCTION public.fn_audit_liquidacion_semirremolque()
 RETURNS trigger
 LANGUAGE plpgsql

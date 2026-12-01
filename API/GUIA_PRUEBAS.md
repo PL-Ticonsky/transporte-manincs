@@ -90,7 +90,7 @@ Los filtros de bandeja y el mapa no crean nuevos endpoints ni transacciones fict
 
 ## Endpoints existentes
 
-Hay **196 combinaciones de método y ruta** de API: 145 operaciones sobre las 29 entidades operativas, 48 consultas sobre 24 auditorías, el alta conjunta y las dos rutas de sesión/catálogo. Los archivos estáticos no se cuentan.
+Hay **202 combinaciones de método y ruta** de API: 145 operaciones sobre las 29 entidades operativas, 48 consultas sobre 24 auditorías, el alta conjunta y las dos rutas de sesión/catálogo. Los archivos estáticos no se cuentan.
 
 ### Sesión y catálogo
 
@@ -177,3 +177,9 @@ La validación de interfaz cubre el acceso en dos pasos, contraseña incorrecta,
 ## Demostración local de esta sesión
 
 Vista disponible temporalmente en `http://127.0.0.1:18093/`, conectada a `manints_demo` en un clúster independiente, puerto 55449. Las 18 cuentas se verificaron contra esa copia con contraseña `123`. Solo en esa demostración se habilitó la ficha del gestor `1000000018`; la población original y la base `transporte` permanecen sin cambios. Los datos de esta vista son sintéticos.
+
+## Operaciones finales integradas
+
+En Operaciones se muestran los formularios y reportes autorizados: registrar solicitud (gerente), crear cotización (analista), confirmar pago (gerente de la bodega o admin), rutas con segmentos y disponibilidad. Los tres primeros llaman los procedimientos SQL. La confirmación es RF-03 y marca también la cotización pagada. El alta conjunta adicional se muestra solo si la cuenta reúne ambos permisos.
+
+Errores de negocio y RAISE EXCEPTION controlado: HTTP 400. Restricciones de integridad: HTTP 409. Las evidencias finales y el guion de demostración están en docs/ de la raíz. El acceso a la demostración solo existe mientras su proceso temporal está en ejecución; para preparar otra ejecutar `python3 API/tests/demostracion.py`.

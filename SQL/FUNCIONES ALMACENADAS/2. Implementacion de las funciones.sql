@@ -1,3 +1,6 @@
+-- FUNCIÓN fn_roles_usuario: consulta roles usuario.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_roles_usuario(p_cedula text)
 RETURNS TABLE (rol text)
 LANGUAGE sql
@@ -27,6 +30,9 @@ AS $$
     ORDER BY r.rol;
 $$;
 
+-- FUNCIÓN fn_historial_semirremolque: consulta historial semirremolque.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_historial_semirremolque(p_placa text)
 RETURNS TABLE (tipo text, fecha timestamptz, datos jsonb)
 LANGUAGE sql
@@ -56,6 +62,9 @@ AS $$
     ORDER BY 2 DESC NULLS LAST, 1;
 $$;
 
+-- FUNCIÓN fn_historial_tractocamion: consulta historial tractocamion.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_historial_tractocamion(p_placa text)
 RETURNS TABLE (tipo text, fecha timestamptz, datos jsonb)
 LANGUAGE sql
@@ -85,6 +94,9 @@ AS $$
     ORDER BY 2 DESC NULLS LAST, 1;
 $$;
 
+-- FUNCIÓN fn_total_arriendos_semirremolque: consulta total arriendos semirremolque.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_total_arriendos_semirremolque(p_placa text)
 RETURNS TABLE (
     cantidad_arriendos bigint,
@@ -106,6 +118,9 @@ AS $$
     WHERE a.placa_semirremolque = p_placa;
 $$;
 
+-- FUNCIÓN fn_total_arriendos_tractocamion: consulta total arriendos tractocamion.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_total_arriendos_tractocamion(p_placa text)
 RETURNS TABLE (
     cantidad_arriendos bigint,
@@ -127,6 +142,9 @@ AS $$
     WHERE a.placa_tractocamion = p_placa;
 $$;
 
+-- FUNCIÓN fn_pagos_semirremolque: consulta pagos semirremolque.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_pagos_semirremolque(p_placa text)
 RETURNS TABLE (
     origen text,
@@ -161,6 +179,9 @@ AS $$
     ORDER BY 3 DESC, 1, 2;
 $$;
 
+-- FUNCIÓN fn_pagos_tractocamion: consulta pagos tractocamion.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_pagos_tractocamion(p_placa text)
 RETURNS TABLE (
     origen text,
@@ -195,6 +216,9 @@ AS $$
     ORDER BY 3 DESC, 1, 2;
 $$;
 
+-- FUNCIÓN fn_ingresos_conductor: consulta ingresos conductor.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_ingresos_conductor(
     p_cedula text,
     p_desde date,
@@ -238,6 +262,9 @@ AS $$
     ORDER BY 3 DESC, 1, 2;
 $$;
 
+-- FUNCIÓN fn_ingresos_propietario: consulta ingresos propietario.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_ingresos_propietario(
     p_cedula text,
     p_desde date,
@@ -283,6 +310,9 @@ AS $$
     ORDER BY 5 DESC, 1, 2, 3, 4;
 $$;
 
+-- FUNCIÓN fn_manifiestos_conductor: consulta manifiestos conductor.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_manifiestos_conductor(p_cedula text)
 RETURNS TABLE (
     mes date,
@@ -303,6 +333,9 @@ AS $$
     ORDER BY 1 DESC NULLS LAST, 2;
 $$;
 
+-- FUNCIÓN fn_utilizacion_equipos: consulta utilizacion equipos.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_utilizacion_equipos(
     p_desde date,
     p_hasta date
@@ -357,6 +390,9 @@ AS $$
     ORDER BY o.tipo, o.placa;
 $$;
 
+-- FUNCIÓN fn_flujo_mensual: consulta flujo mensual.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_flujo_mensual(p_anio int, p_mes int)
 RETURNS TABLE (
     entradas_estimadas numeric,
@@ -413,6 +449,9 @@ AS $$
           < (mes.inicio + interval '1 month')::date;
 $$;
 
+-- FUNCIÓN fn_cargas_por_tipo: consulta cargas por tipo.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_cargas_por_tipo(
     p_desde date,
     p_hasta date
@@ -441,6 +480,9 @@ AS $$
     ORDER BY t.id_tipo_carga;
 $$;
 
+-- FUNCIÓN fn_rutas_mas_utilizadas: consulta rutas mas utilizadas.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_rutas_mas_utilizadas(p_limite int)
 RETURNS TABLE (
     id_ruta integer,
@@ -456,6 +498,9 @@ AS $$
     LIMIT GREATEST(p_limite, 0);
 $$;
 
+-- FUNCIÓN fn_liquidaciones_pendientes: consulta liquidaciones pendientes.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_liquidaciones_pendientes(p_tipo text)
 RETURNS TABLE (
     tipo text,
@@ -507,6 +552,9 @@ AS $$
     ORDER BY 5 NULLS LAST, 1, 2;
 $$;
 
+-- FUNCIÓN fn_historial_auditoria: consulta historial auditoria.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_historial_auditoria(
     p_tabla text,
     p_id text
@@ -592,6 +640,9 @@ AS $$
     ORDER BY h.fecha_operacion NULLS LAST, h.id_auditoria;
 $$;
 
+-- FUNCIÓN fn_solicitudes_bodega: consulta solicitudes bodega.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_solicitudes_bodega(p_id_bodega int)
 RETURNS TABLE (
     id_solicitud integer,
@@ -617,6 +668,9 @@ AS $$
     ORDER BY s.id_solicitud, c.id_cotizacion;
 $$;
 
+-- FUNCIÓN fn_estadisticas_proveedor: consulta estadisticas proveedor.
+-- Se ejecuta al invocarla con SELECT; conserva los permisos y RLS del llamador.
+-- Los bloques SELECT filtran las referencias de entrada y agrupan o relacionan sus datos.
 CREATE OR REPLACE FUNCTION public.fn_estadisticas_proveedor(p_nit text)
 RETURNS TABLE (
     cantidad_solicitudes bigint,

@@ -9,7 +9,7 @@ Implementación del 30 de noviembre de 2026. Java 17, Spring Boot 4.1.1, Spring 
 - Los 53 modelos de tablas conservan sus campos. `Usuario.passwordHash` queda excluido de entrada y salida JSON.
 - Cada tabla tiene su repositorio con columnas, SQL parametrizado y conversión explícita de filas. Hay 29 recursos operativos con altas, consultas, actualización y eliminación sujetas a permisos; las 24 auditorías solo tienen GET.
 - Los controllers reciben HTTP y delegan. No contienen SQL ni cálculos comerciales.
-- Las reglas entre tablas están en Java/JdbcTemplate, como se acordó. No se agregan procedures ni triggers de negocio.
+- La aplicación conserva su límite transaccional en Java/JdbcTemplate. RF-01, RF-02 y RF-03 usan los procedimientos integrados de la entrega 2; las reglas complejas de manifiestos y liquidaciones siguen en Java.
 - `OperacionTransaccional` es otro bean: `@Transactional(rollbackFor=Exception.class, isolation=SERIALIZABLE)` envuelve cada modificación y el alta conjunta.
 - `TransaccionConReintento` queda fuera de ese proxy. Repite hasta tres intentos completos solo para SQLSTATE `40001` y `40P01`, incluyendo fallos al confirmar. No se captura un error SQL para continuar dentro de una transacción abortada.
 - Los triggers existentes siguen registrando auditoría dentro de la misma transacción.
@@ -22,7 +22,9 @@ La conexión predeterminada es `jdbc:postgresql://localhost:5432/transporte?curr
 
 Primero deben estar instalados los SQL maestros de `../SQL`: DDL, población si es una base de prueba vacía, roles/GRANT, RLS, normalización, auditoría, funciones de consulta y cuentas PostgreSQL. No se deben ejecutar `ClearDB` ni `Restaurar registros` para actualizar una base que se quiera conservar.
 
-Después, conectado como cuenta de instalación, aplicar:
+Para instalación completa en una base vacía usar `../sql/00_instalar.sql` desde la raíz del proyecto. En una copia de desarrollo ya instalada, el complemento siguiente debe ir seguido de `SQL/FUNCIONES ALMACENADAS/3. Procedimientos de negocio.sql` y `SQL/DDL/3. Indices de consulta.sql`. No ejecutar población sobre datos existentes.
+
+El complemento original es:
 
 ```bash
 psql -h 127.0.0.1 -U postgres -d transporte -v ON_ERROR_STOP=1 -f sql/03_soporte_backend.sql
@@ -158,7 +160,8 @@ La clasificación de errores usa SQLSTATE, no el texto de PostgreSQL:
 | 403 | Cuenta inactiva, columna protegida u operación sin permiso. |
 | 404 | Registro inexistente o no visible para la cuenta. |
 | 409 | Duplicado, referencias incompatibles, clave reutilizada o concurrencia agotada. |
-| 422 | Regla de negocio o integridad incumplida. |
+| 400 | Regla de negocio incumplida; mensaje controlado de procedimiento o trigger. |
+| 409 | CHECK, NOT NULL, UNIQUE o FK incumplidos. |
 | 503 | No se pudo autenticar contra la base disponible. |
 
 Los errores tienen `codigo` y `error`. No se devuelven nombres de restricciones, SQL ni contraseñas. Los detalles técnicos inesperados van al registro del servidor.
@@ -192,3 +195,18 @@ Verificación del 30 de noviembre de 2026: 107 pruebas HTTP correctas, incluyend
 ## Interfaz y cuentas de prueba
 
 La [guía de pruebas](GUIA_PRUEBAS.md) contiene las 18 cuentas sintéticas, sus roles y estado, la contraseña de prueba, las transacciones existentes y el inventario de las 196 combinaciones de método/ruta. Explica también el acceso separado y la organización de bandejas inspirada en ProcessMaker 3.2.
+
+## Casos de uso y reportes de la entrega final
+
+| Método | Ruta | Resultado |
+|---|---|---|
+| GET | /api/operaciones | Capacidades EXECUTE/SELECT efectivas |
+| POST | /operaciones/solicitudes | CALL sp_registrar_solicitud, 201 |
+| POST | /operaciones/cotizaciones | CALL sp_crear_cotizacion, 201 |
+| POST | /operaciones/confirmar-pago | CALL sp_confirmar_pago, 200; caso principal RF-03 |
+| GET | /reportes/rutas | Subconsulta de segmentos |
+| GET | /reportes/disponibilidad | Vista con JOINs y filtro por identidad |
+
+El POST de pago recibe `{"idCotizacion": 21}` y opcionalmente `nitProveedor`. Requiere gerente de esa bodega o admin. Cambia pago y cotización conjuntamente. El CRUD técnico que confirma pagos también usa ese procedimiento; un pago confirmado no se elimina ni se modifica mediante CRUD. Las capacidades procedimentales no conceden escritura genérica a las cuentas operativas.
+
+Los tres formularios y los reportes están en la pestaña Operaciones según permisos. El alta conjunta solicitud/cotización también tiene formulario cuando la cuenta reúne ambas capacidades. Hay 202 combinaciones de método/ruta contando los seis endpoints nuevos. Evidencias y documento final en `../docs/`.
