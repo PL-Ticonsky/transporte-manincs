@@ -1,84 +1,235 @@
-# Transporte Manints
+<p align="center">
+  <img src="docs/assets/portada.svg" alt="Transporte Manints. Cada proceso, en su lugar." width="100%">
+</p>
 
-Sistema de gestión de transporte de carga: conecta solicitudes, cotizaciones y pagos con la asignación de manifiestos y las liquidaciones de conductores y propietarios. Lo utilizan gerentes, analistas, administradores, conductores, propietarios, gestores de rutas y un perfil de consulta global.
+<p align="center">
+  <a href="#empezar">Empezar</a> ·
+  <a href="API/GUIA_DEMOSTRACION.md">Guía de demostración</a> ·
+  <a href="docs/entrega-final/EntregaFinal_Ampliada.pdf">Entrega final · PDF</a> ·
+  <a href="docs/entrega-final/Entrega2_Ampliada_LaTeX.zip">Fuentes LaTeX</a> ·
+  <a href="NOSQL/README.md">Neo4j</a>
+</p>
 
-**Integrante único:** Josué Urrego López, código 20222020131. Responsable de análisis, modelo, SQL, API, interfaz, pruebas y documentación. No se atribuyen contribuciones a otros integrantes.
+<p align="center">
+  <img alt="Java 17 o posterior" src="https://img.shields.io/badge/Java-17%2B-214675?style=flat-square">
+  <img alt="Spring Boot 4.1.1" src="https://img.shields.io/badge/Spring_Boot-4.1.1-477C45?style=flat-square">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-RLS_%2B_transacciones-336791?style=flat-square">
+  <img alt="Neo4j" src="https://img.shields.io/badge/Neo4j-red_vial_OSM-326D61?style=flat-square">
+  <a href="docs/evidencias/resultados-http.json"><img alt="136 comprobaciones documentadas" src="https://img.shields.io/badge/Evidencia-136_comprobaciones-3E7755?style=flat-square"></a>
+</p>
 
-## Funcionalidades implementadas
+**Transporte Manints** es un sistema de gestión de transporte de carga. Conecta solicitudes, cotizaciones y pagos con la asignación de manifiestos y las liquidaciones de conductores y propietarios. Combina una API REST, una base PostgreSQL con seguridad por identidad y una red vial de Colombia en Neo4j.
 
-1. Autenticación por cédula y contraseña PostgreSQL, con dos pantallas y permisos por identidad.
-2. Registro de solicitudes de transporte y consulta de las solicitudes de cada bodega.
-3. Creación de cotizaciones con cálculo de tarifa × peso × distancia.
-4. Confirmación de pago y cierre de cotización como una sola transacción (caso principal RF-03).
-5. Asignación de manifiestos con pago, licencia, capacidad, refrigeración y ocupación validados.
-6. Finalización de manifiestos y generación de liquidaciones de conductor y equipos.
-7. Administración de vehículos y consulta de los equipos propios del propietario.
-8. Administración de rutas y segmentos y consulta de su cantidad mediante subconsulta.
-9. Consulta de disponibilidad mediante una vista con JOINs y control por identidad.
-10. Consulta del historial de auditoría, con actor y cambios anteriores/nuevos.
-11. Validación de vigencias salariales y protección de recursos asignados.
-12. Altas idempotentes y reintentos limitados de concurrencia.
+Proyecto de **Bases de Datos Avanzadas**, Universidad Distrital Francisco José de Caldas. Autor: **Josué Urrego López**.
 
-## Instalación y configuración
+## Del negocio a la operación
 
-Requiere PostgreSQL con `unaccent`, JDK 17 o posterior y Maven. Java usa Spring Boot, Spring MVC y JdbcTemplate; no necesita iniciar el prototipo React de `API/frontend`.
-
-1. Crear **una base vacía** con una cuenta de instalación PostgreSQL SUPERUSER. Ejemplo: `createdb -U postgres manints_pruebas`.
-2. Desde la raíz del proyecto ejecutar `psql -X -U postgres -d manints_pruebas -v ON_ERROR_STOP=1 -f sql/00_instalar.sql`. Instala las 53 tablas del dominio/auditoría, una tabla técnica, datos sintéticos, roles, RLS, triggers, funciones, vista, procedimientos e índices. No ejecuta borrado ni restauración. Las entradas numeradas de `sql/` referencian los maestros originales de `SQL/` sin reorganizarlos.
-3. Configurar `TRANSPORTE_DB_URL=jdbc:postgresql://127.0.0.1:5432/manints_pruebas?currentSchema=public`. La conexión de usuario se obtiene del inicio de sesión, no de una contraseña global de aplicación.
-4. Desde `API/`, ejecutar `mvn spring-boot:run` y abrir `http://127.0.0.1:8080/`. `PORT` cambia el puerto y `TRANSPORTE_BIND` la dirección local. Para una publicación remota configurar HTTPS.
-5. Usar las cuentas sintéticas de [la guía](API/GUIA_PRUEBAS.md). Contraseña sintética: `123`. El gestor 1000000018 está inactivo en los datos originales; su activación para demostraciones debe hacerse solo en la copia de pruebas.
-
-**No ejecutar el instalador sobre `transporte` ni sobre otra base con datos que se quieran conservar.** Los scripts de limpieza son herramientas separadas y no forman parte del instalador.
-
-## Documentación y diagrama ER
-
-- [Documento final](docs/PROYECTO_FINAL.md) y [versión PDF de nueve páginas](docs/Proyecto_Final_Transporte_Manints.pdf).
-- [Diagrama completo generado del catálogo PostgreSQL](docs/diagrama-er.svg), con PK, FK y cardinalidades. [Versión PDF ampliable](docs/diagrama-er.pdf).
-- [Modelo y decisiones de cardinalidad](docs/MODELO.md).
-- [Transacción y evidencia de rollback](docs/TRANSACCION.md).
-- [Matriz de requisitos y archivos de evidencia](docs/REQUISITOS.md).
-- [Guion de sustentación](docs/SUSTENTACION.md).
-
-## Endpoints principales
-
-Todas las rutas de datos requieren autenticación. El catálogo no concede permisos; PostgreSQL vuelve a comprobarlos.
-
-| Método | URL | Descripción |
+| Gestión comercial | Operación logística | Control y trazabilidad |
 |---|---|---|
-| GET | `/api/sesion` | Identidad y roles actuales |
-| GET | `/api/catalogo` | Recursos y permisos efectivos |
-| GET | `/api/operaciones` | Procedimientos y reportes autorizados |
-| GET | `/solicitudes` | Solicitudes visibles, con límite y desplazamiento |
-| POST | `/operaciones/solicitudes` | RF-01, llama a `sp_registrar_solicitud` |
-| POST | `/operaciones/cotizaciones` | RF-02, llama a `sp_crear_cotizacion` |
-| POST | `/operaciones/confirmar-pago` | RF-03 principal, llama a `sp_confirmar_pago` |
-| POST | `/solicitudes/con-cotizacion` | Alta conjunta implementada en Java |
-| GET | `/reportes/rutas` | Rutas y cantidad de segmentos, subconsulta correlacionada |
-| GET | `/reportes/disponibilidad` | Consulta la vista con JOINs y filtro de identidad |
-| POST | `/manifiestos` | Asignación de viaje validada |
-| PUT | `/manifiestos/{id}` | Actualización y cierre de viaje |
-| POST | `/liquidaciones-conductor` | Liquidación calculada por el servidor |
-| GET | `/auditorias/cotizacion-solicitud` | Historial comercial autorizado |
+| Registrar solicitudes de carga. | Asignar conductor, ruta y equipos. | Autenticar por cédula y contraseña. |
+| Calcular y aceptar cotizaciones. | Validar licencia, capacidad y ocupación. | Aplicar permisos y políticas RLS. |
+| Confirmar pago y cerrar cotización juntos. | Finalizar viajes y calcular liquidaciones. | Consultar auditorías y evitar duplicados. |
+| Consultar bodegas y proveedores. | Administrar flota, rutas y segmentos. | Proteger vigencias salariales y recursos activos. |
 
-Los 29 recursos operativos implementan GET de lista/detalle, POST, PUT y DELETE; las 24 auditorías solo GET de lista/detalle. Hay 202 combinaciones de método y ruta. Inventario de recursos en [API/README.md](API/README.md). Segmentos usa la clave compuesta `/segmentos-ruta/{id_ruta}/{orden_segmento}`.
+## Un vistazo al aplicativo
 
-POST de registro devuelve 201, confirmación de pago 200, PUT 200 y DELETE 204. Entrada o regla de negocio: 400; autenticación: 401; permisos: 403; no encontrado/no visible: 404; restricción o conflicto: 409. El mensaje de las excepciones controladas de negocio de los procedimientos llega a la interfaz. Los detalles internos de SQL no se publican.
+<table>
+  <tr>
+    <td width="50%"><a href="docs/evidencias/login-cedula.png"><img src="docs/evidencias/login-cedula.png" alt="Primera pantalla de acceso: identificación por cédula" width="100%"></a></td>
+    <td width="50%"><a href="docs/evidencias/pago-exito.png"><img src="docs/evidencias/pago-exito.png" alt="Confirmación de pago exitosa en el entorno de pruebas" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td><strong>Acceso en dos pasos</strong><br>Cédula, contraseña y espacio de trabajo según permisos.</td>
+    <td><strong>Operaciones completas</strong><br>El pago y el estado de la cotización se confirman juntos.</td>
+  </tr>
+</table>
 
-## Procedimientos, triggers y transacciones
+La interfaz incluye bandejas por rol, búsqueda, filtros, formularios, reportes, endpoints autorizados y un mapa navegable del proceso. Se sirve con Spring Boot; no necesitas iniciar un frontend separado.
 
-Los tres procedimientos de la entrega 2 están integrados y llamados desde endpoints. Registro de solicitud conserva SECURITY INVOKER; cotización y confirmación usan un rol técnico NOLOGIN con privilegios limitados, sin miembros, identidad `session_user`, comprobación de actor y `search_path` fijo. El gerente solo confirma pagos de su bodega; admin puede confirmar pagos operativos. Esto no da INSERT/UPDATE genérico de pagos a esos roles.
+<details>
+<summary><strong>Más capturas y evidencias</strong></summary>
 
-El BEFORE rechaza cotizaciones con analista inexistente o inactivo; el AFTER de auditoría escribe en otra tabla y conserva al actor original. Las reglas complejas de manifiestos y liquidaciones permanecen en Java. Todas las modificaciones usan `@Transactional` SERIALIZABLE, reintentos de 40001/40P01 e idempotencia de POST.
+- [Segunda pantalla: contraseña](docs/evidencias/login-contrasena.png).
+- [Error y rollback desde la interfaz](docs/evidencias/pago-rollback.png).
+- [Vista en móvil](docs/evidencias/bandeja-movil.png).
+- [Resultados y comprobaciones conservadas](docs/evidencias/README.md).
 
-## Pruebas y reproducción
+Las capturas proceden de pruebas con datos sintéticos.
 
-Desde `API/`: `mvn dependency:go-offline`, luego `python3 tests/integracion.py`. Se requieren `javac`, `initdb`, `pg_ctl`, `createdb` y `psql`; puertos temporales 55448 y 18092 libres. La suite compila fuera del repositorio, instala todos los scripts en un clúster temporal independiente y detiene los servicios al finalizar. Nunca abre `transporte`.
+</details>
 
-Para incluir interfaz, instalar Playwright en el entorno de pruebas, preparar Chromium y ejecutar `python3 tests/integracion.py --interfaz`. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` permite usar un navegador instalado. Resultados seleccionados en [docs/evidencias](docs/evidencias/); la ruta completa de resultados temporales se imprime al terminar.
+## Cómo está construido
 
-La prueba de fallo intermedio instala una restricción **solo en la base temporal** que rechaza el segundo cambio de RF-03. No existe parámetro ni encabezado de simulación de fallos en la API de aplicación.
+<img src="docs/assets/arquitectura.svg" alt="Interfaz, controllers, servicios, JDBC y PostgreSQL. Neo4j es un componente independiente." width="100%">
 
-## Alcance de la entrega
+| Componente | Implementación |
+|---|---|
+| **PostgreSQL** | 53 tablas de dominio/auditoría y una tabla técnica de idempotencia; PK, FK, CHECK, UNIQUE, políticas RLS, procedimientos, triggers e índices. |
+| **API REST** | Java, Spring Boot, Spring MVC y JdbcTemplate. 29 recursos CRUD, 24 auditorías de consulta y operaciones comerciales transaccionales. |
+| **Interfaz** | HTML, CSS y JavaScript con navegación por permisos. Credenciales en memoria durante la sesión. |
+| **Neo4j** | Red vial OSM: 9.101.814 nodos `PuntoVial` y 18.338.436 relaciones dirigidas `TRAMO`, según los registros de carga. |
+| **Documentación** | Entrega 2 conservada y ampliada a 26 páginas con API REST y Neo4j; fuentes editables en LaTeX. |
 
-El mapa visual es una referencia navegable; no es un editor BPMN. Neo4j y sus herramientas de importación se conservan en `NOSQL/`, pero el cálculo automático de rutas no se integra en el flujo REST de esta entrega. El historial de Git conserva las fechas y autores reales. La especificación pide grupos de 2–5 estudiantes y aquí se declara un integrante único; su aceptación académica depende del docente.
+La base Neo4j está cargada y documentada como componente independiente. **El cálculo automático de rutas desde la API hacia Neo4j sigue pendiente.** El mapa de la interfaz es una referencia del proceso, no un editor ni motor BPMN.
+
+<a id="empezar"></a>
+
+## Puesta en marcha
+
+**Requisitos:** JDK 17 o posterior —en el equipo de desarrollo se usa 21—, Maven, PostgreSQL con `unaccent` y herramientas `psql`/`createdb`.
+
+### 1. Obtener el proyecto
+
+```bash
+git clone https://github.com/PL-Ticonsky/transporte-manincs.git
+cd transporte-manincs
+```
+
+### 2. Preparar una base vacía
+
+```bash
+createdb -U postgres manints_pruebas
+psql -X -U postgres -d manints_pruebas \
+  -v ON_ERROR_STOP=1 -f sql/00_instalar.sql
+```
+
+El instalador ejecuta los scripts numerados y referencia los maestros originales de `SQL/`. Instala estructura, datos sintéticos, roles, RLS, funciones, procedimientos, triggers, vista e índices.
+
+### 3. Arrancar la API y la interfaz
+
+```bash
+export TRANSPORTE_DB_URL='jdbc:postgresql://127.0.0.1:5432/manints_pruebas?currentSchema=public'
+cd API
+mvn spring-boot:run
+```
+
+Abre **http://127.0.0.1:8080/**. Cada petición usa la cuenta PostgreSQL de la cédula autenticada; no se configura una contraseña global de administración en el aplicativo.
+
+<details>
+<summary><strong>IntelliJ, conexión a transporte y opciones de arranque</strong></summary>
+
+- **IntelliJ:** abrir `API/pom.xml` como proyecto Maven, sincronizar, seleccionar JDK 21 y ejecutar `TransporteManintsApplication.main()`.
+- **Conexión predeterminada:** `transporte`, esquema `public`, puerto PostgreSQL `5432`. Una variable `TRANSPORTE_DB_URL` permite seleccionar otra base.
+- **Arranque local alternativo:** `python3 API/ejecutar.py`, con JDK y las dependencias del POM ya preparadas en `~/.m2`.
+- **Servicio Linux opcional:** `python3 API/instalar_servicio.py`. Configura un servicio de usuario para la conexión local a `transporte`.
+- **Puerto web:** `PORT`, predeterminado `8080`; dirección de escucha: `TRANSPORTE_BIND`, predeterminada `127.0.0.1`.
+- **Actualización de una base existente:** respaldar y revisar `sql/20_actualizar_existente.sql`. El instalador `00_instalar.sql` es para bases vacías y no debe ejecutarse sobre datos que se quieran conservar.
+- **Acceso remoto:** configurar HTTPS para transportar las credenciales.
+
+</details>
+
+### Cuentas de demostración
+
+La contraseña de las cuentas **sintéticas de prueba** es `123`.
+
+| Perfil | Cédula |
+|---|---|
+| Gerente | `1000000004` |
+| Analista | `1000000002` |
+| Administrador | `1000000003` |
+| Conductor | `1000000005` |
+| Propietario | `1000000010` |
+| Sudo, consulta global | `1000000001` |
+
+[Consultar todas las cuentas y sus estados →](API/GUIA_PRUEBAS.md)
+
+## Probar el caso principal
+
+**RF-03 · Confirmar pago:** guarda el pago realizado, cambia la cotización a pagada y registra su auditoría dentro de una sola transacción. Si falla un paso, se revierten los cambios.
+
+Para ensayar con una copia independiente y casos preparados de éxito y fallo intermedio:
+
+```bash
+# Desde la raíz del repositorio
+python3 API/tests/demostracion.py
+```
+
+Espera el mensaje `DEMO DISPONIBLE` y abre **http://127.0.0.1:18094/**. La terminal imprime los números de cotización para éxito y rollback. Ingresa como gerente, ve a **Operaciones → Confirmar pago** y utiliza esos números.
+
+| Entorno | Aplicación | PostgreSQL |
+|---|---|---|
+| Aplicativo habitual | `8080` | La base configurada; `transporte:5432` por defecto. |
+| Demostración aislada | `18094` | `backend_prueba:55450`, en un clúster temporal. |
+
+Deja la terminal abierta durante la demostración y termina con **Ctrl+C**. La restricción de fallo se prepara solo en la copia temporal.
+
+**[Guía paso a paso: usuario → pantalla → datos → resultado → código](API/GUIA_DEMOSTRACION.md)**
+
+## API en pocas rutas
+
+| Método | Endpoint | Qué hace |
+|---|---|---|
+| `GET` | `/api/sesion` | Identidad y roles autenticados. |
+| `GET` | `/api/catalogo` | Recursos y permisos efectivos. |
+| `GET` | `/api/operaciones` | Procedimientos y reportes autorizados. |
+| `POST` | `/operaciones/solicitudes` | Registrar solicitud mediante procedimiento. |
+| `POST` | `/operaciones/cotizaciones` | Cotizar y actualizar la solicitud. |
+| `POST` | `/operaciones/confirmar-pago` | Confirmar pago de forma atómica. |
+| `GET` | `/reportes/rutas` | Rutas y número de segmentos: subconsulta. |
+| `GET` | `/reportes/disponibilidad` | Consulta de la vista con JOINs. |
+
+Hay **202 combinaciones de método y ruta**. Los recursos principales tienen GET de lista/detalle, POST, PUT y DELETE; las auditorías solo GET. Todas las rutas de datos requieren autenticación y siguen sujetas a GRANT/RLS.
+
+[Inventario de recursos y detalles del backend →](API/README.md)
+
+## Pruebas y evidencia
+
+```bash
+# Preparar dependencias una vez, desde API/
+mvn dependency:go-offline
+
+# Ejecutar desde la raíz
+python3 API/tests/integracion.py
+
+# Añadir navegador si Playwright y Chromium están preparados
+python3 API/tests/integracion.py --interfaz
+```
+
+La suite crea su propio clúster PostgreSQL, instala los SQL, comprueba la API y detiene sus procesos al finalizar. **No ejecuta las pruebas de escritura sobre `transporte`.**
+
+La ejecución documentada del 1 de diciembre de 2026 conserva **136 comprobaciones HTTP/SQL correctas**, siete grupos de comprobaciones de navegador y cero errores JavaScript. Incluye autenticación, RLS, procedimientos, BEFORE/AFTER, concurrencia, idempotencia, cálculos y rollback.
+
+[Resultados JSON y capturas](docs/evidencias/) · [Diseño transaccional](docs/TRANSACCION.md) · [Matriz de requisitos](docs/REQUISITOS.md)
+
+La insignia de evidencia resume esa ejecución conservada. Para comprobar el estado de otra versión, ejecuta la suite con los comandos anteriores.
+
+## Documentación de la entrega
+
+| Para consultar | Documento |
+|---|---|
+| **Entrega final ampliada · 26 páginas** | [PDF con la Entrega 2, API REST y Neo4j](docs/entrega-final/EntregaFinal_Ampliada.pdf) |
+| **Editar o recompilar el informe** | [Paquete LaTeX completo](docs/entrega-final/Entrega2_Ampliada_LaTeX.zip) · [Fuente principal](docs/entrega-final/EntregaFinal_Ampliada.tex) |
+| **Modelo ER del autor** | [Imagen original en alta resolución](docs/entrega-final/figuras/diagrama_er_original.png) |
+| **Diccionario relacional** | [Tablas, columnas y restricciones](docs/MODELO.md) |
+| **Preparar la demostración** | [Guía de pruebas y rutas del código](API/GUIA_DEMOSTRACION.md) |
+| **Comprender la red vial** | [Dataset, carga y consultas Neo4j](NOSQL/README.md) |
+| **Preparar la sustentación** | [Guion y preguntas](docs/SUSTENTACION.md) |
+
+[Explorar el índice de documentación →](docs/README.md)
+
+## Estructura del repositorio
+
+```text
+transporte-manincs/
+├── API/                       Backend, interfaz y pruebas
+│   ├── src/main/java/         Controllers, servicios y repositorios
+│   ├── src/main/resources/    Configuración e interfaz web
+│   └── tests/                 Integración y demostración aislada
+├── SQL/                       Scripts maestros del proyecto
+├── sql/                       Instalación numerada y actualización existente
+├── NOSQL/                     Conversor OSM, Cypher e informes de Neo4j
+├── docs/
+│   ├── entrega-final/         PDF, LaTeX, figuras y referencias
+│   ├── evidencias/            Resultados de ejecución y capturas
+│   └── assets/                Identidad visual del repositorio
+└── Documentacion Transporte Manints/
+                               Documentación técnica de Obsidian
+```
+
+---
+
+**Josué Urrego López** · Código **20222020131**<br>
+Universidad Distrital Francisco José de Caldas · Ingeniería de Sistemas<br>
+Bases de Datos Avanzadas · Docente René Alejandro Lobo Quintero
+
+Datos viales © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), bajo ODbL. Los datos masivos y las credenciales locales se mantienen fuera de Git.
