@@ -1,0 +1,12 @@
+{
+  "comprobaciones": [
+    "Acceso separado: cedula, contraseña, mostrar/ocultar, cambio de cedula y error",
+    "Filtrado, aislamiento de registros, edicion y campos protegidos",
+    "Endpoints segun permisos efectivos",
+    "Mapa navegable, zoom y acceso por etapa",
+    "Bandejas por los siete roles y union de roles conductor-propietario",
+    "Procedimientos desde formularios; pago exitoso, fallo intermedio 409, mensaje RAISE 400 y accesos por rol",
+    "Movil, credenciales sin persistencia y cierre de sesion"
+  ],
+  "errores_javascript": []
+}

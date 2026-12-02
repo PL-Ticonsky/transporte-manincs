@@ -1,0 +1,246 @@
+\section{Arquitectura actual de la API REST}
+Transporte Manints organiza la operación de una empresa de transporte de carga: recibe solicitudes desde bodegas, calcula cotizaciones, confirma pagos, asigna conductor y equipos a un manifiesto y liquida el viaje. El problema que resuelve es mantener consistentes los datos comerciales y operativos, evitando pagos parciales, asignaciones incompatibles y liquidaciones duplicadas.
+
+Los actores son gerente, analista, administrador, conductor, propietario, gestor de rutas y Sudo de consulta global. La identidad se mantiene desde el acceso por cédula hasta PostgreSQL para que permisos, políticas por fila y auditoría correspondan a la persona conectada.
+
+\begin{tcolorbox}[colback=pale,colframe=blue,arc=2mm,boxrule=.6pt]
+\textbf{Estado de la entrega.} PostgreSQL, API REST y la interfaz web están integrados. El aplicativo local usa \texttt{transporte}, esquema \texttt{public}, en el puerto 5432; la web se abre en \url{http://127.0.0.1:8080/}. La migración conservó los 194 registros originales; las pruebas posteriores pueden aumentar ese total.
+\end{tcolorbox}
+
+\textbf{Arquitectura.} Interfaz HTML/CSS/JavaScript $\rightarrow$ Controller $\rightarrow$ Service $\rightarrow$ Repository/JdbcTemplate $\rightarrow$ PostgreSQL. Los procedimientos se llaman desde Java; manifiestos y liquidaciones mantienen sus reglas complejas en los servicios. El prototipo React y los recursos NoSQL se conservan por separado; no son necesarios para abrir esta interfaz.
+
+\clearpage
+\section{Casos de uso implementados en el aplicativo}
+Los siguientes casos describen el comportamiento implementado. \textbf{RF-03 Confirmar pago} conserva el caso transaccional principal de la segunda entrega.
+
+\small
+\begin{tabularx}{\linewidth}{@{}p{1.2cm}p{3.5cm}p{2.3cm}Y@{}}
+\toprule Código & Caso de uso & Actor & Descripción \\\midrule
+RF-01 & Registrar solicitud & Gerente & Registra origen, destino, carga y peso mediante procedimiento; deja la solicitud pendiente. \\
+RF-02 & Crear cotización & Analista & Calcula tarifa por peso y distancia; inserta la cotización y cambia la solicitud a cotizada. \\
+\textbf{RF-03} & \textbf{Confirmar pago} & \textbf{Gerente / admin} & \textbf{Guarda pago realizado y estado pagada de la cotización dentro de una sola transacción.} \\
+RF-04 & Aceptar cotización & Analista & Actualiza el estado de una cotización visible antes de su pago. \\
+RF-05 & Programar manifiesto & Administrador & Asigna pago, conductor, equipos y ruta con validación de capacidad y ocupación. \\
+RF-06 & Finalizar viaje & Administrador & Actualiza el estado del manifiesto y exige los datos de cierre. \\
+RF-07 & Liquidar conductor & Administrador & Calcula base, comisión, descuentos y neto de un manifiesto finalizado. \\
+RF-08 & Liquidar equipos & Administrador & Genera liquidaciones de tractocamión y semirremolque, cada una por separado. \\
+RF-09 & Consultar equipos propios & Propietario & Lista sus vehículos y modifica únicamente las columnas autorizadas. \\
+RF-10 & Consultar viajes propios & Conductor & Consulta manifiestos relacionados con su cédula y su información personal. \\
+RF-11 & Gestionar rutas & Gestor de rutas & Registra, consulta, actualiza y elimina rutas y segmentos permitidos. \\
+RF-12 & Consultar auditoría & Sudo / autorizado & Revisa actor, fecha y datos anteriores/nuevos sin editar el historial. \\
+RF-13 & Consultar disponibilidad & Rol autorizado & Consulta una vista con JOINs y proyección de recursos según identidad. \\
+RF-14 & Consultar segmentos & Rol autorizado & Lista rutas visibles y cuenta sus segmentos mediante una subconsulta. \\
+RF-15 & Registrar salario base & Administrador & Registra vigencias sin superposición para un mismo conductor. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\vspace{.15cm}
+Se implementan más de ocho funcionalidades propias del dominio, documentadas también en el README. La autenticación, la protección de columnas y la idempotencia son capacidades transversales a estos casos.
+
+\clearpage
+\section{Integración de procedimientos y triggers desde HTTP}
+Los tres procedimientos de la entrega anterior se integran ahora con la API mediante \texttt{CALL} parametrizado. No confirman transacciones por su cuenta: participan en la delimitada por el servicio Java.
+
+\small
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}Y@{}}
+\toprule Objeto & Validaciones y cambios \\\midrule
+\ruta{sp_registrar_solicitud} & Valida peso, descripción, fechas, bodega/proveedor activos, carga y municipio. Inserta solicitud pendiente y devuelve su ID. SECURITY INVOKER conserva permisos/RLS del gerente. \\
+\ruta{sp_crear_cotizacion} & Comprueba identidad de analista, valores positivos y solicitud pendiente. Bloquea la solicitud, calcula tarifa $\times$ peso $\times$ distancia, inserta cotización y actualiza la solicitud a cotizada. \\
+\ruta{sp_confirmar_pago} & Autoriza al gerente de la bodega o admin, exige cotización aceptada y proveedor activo, guarda el pago y cambia la cotización a pagada. Es el caso principal. \\
+\ruta{fn_roles_usuario} & Función de consulta que identifica las especializaciones del usuario; la API la utiliza durante la autenticación. \\
+\ruta{fn_normalizar_texto} & Función utilizada por los BEFORE de normalización; recorta espacios, elimina tildes y convierte a minúsculas. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection*{BEFORE que rechaza una operación}
+\ruta{trg_validar_analista_activo} ejecuta \ruta{fn_validar_analista_activo} antes de insertar una cotización o cambiar su analista. Una subconsulta con EXISTS verifica especialización y actividad. Si no se cumple, lanza \texttt{RAISE EXCEPTION}; no se guarda la cotización.
+
+\subsection*{AFTER con efecto en otra tabla}
+\ruta{trg_audit_cotizacion_solicitud} inserta en \ruta{audit_cotizacion_solicitud} los datos anteriores/nuevos, la operación, la fecha y \texttt{session\_user}. La auditoría comparte la transacción del cambio original. Se conservan también los demás AFTER y los BEFORE de normalización; la instalación revisada contiene 32 triggers.
+
+\begin{tcolorbox}[colback=lightgray,colframe=blue!40,arc=2mm,boxrule=.5pt]
+\textbf{Evidencia a través de la API.} La prueba \texttt{BEFORE rechaza analista inactivo desde HTTP} devuelve \textbf{400}, con el mensaje \emph{El analista no existe o esta inactivo}. La prueba del AFTER verifica la fila de auditoría y el actor \texttt{1000000002}. Ambas constan en \ruta{API/tests/requisitos.py} y en los resultados JSON.
+\end{tcolorbox}
+
+\small
+\textbf{Ubicación del código.} Los procedimientos y el BEFORE de rechazo están en \ruta{SQL/FUNCIONES ALMACENADAS/3. Procedimientos de negocio.sql}. La normalización está en \ruta{SQL/TRIGGERS (TIGRES)/NORMALIZACION/1. Normalizacion.sql} y la auditoría en \ruta{SQL/TRIGGERS (TIGRES)/AUDITORIA/1. Auditoria.sql}. En \ruta{API/src/main/java/com/transportemanints/}, el flujo es \ruta{controller/OperacionesController.java} $\rightarrow$ \ruta{service/TransporteService.java} $\rightarrow$ \ruta{repository/ProcedimientosRepository.java}. La anotación transaccional está en \ruta{service/OperacionTransaccional.java}.
+\normalsize
+
+\textbf{Seguridad.} Los roles técnicos \texttt{transporte\_operador} y \texttt{transporte\_auditor} son NOLOGIN, sin miembros, privilegios administrativos ni BYPASSRLS. Las rutinas definer verifican \texttt{session\_user}, fijan \texttt{search\_path} y califican los objetos. PUBLIC no recibe EXECUTE sobre esas rutinas.
+
+\clearpage
+\section{RF-03: diseño transaccional y concurrencia}
+\texttt{POST /operaciones/confirmar-pago} recibe el ID de la cotización y opcionalmente el NIT. Java coordina idempotencia, CALL y resultado dentro de la misma conexión/transacción. Se eligió esta combinación para integrar el procedimiento académico con el control de concurrencia y los servicios del aplicativo.
+
+\begin{lstlisting}[language=Java]
+// OperacionTransaccional.java
+@Transactional(rollbackFor = Exception.class,
+               isolation = Isolation.SERIALIZABLE)
+public <T> T ejecutar(Supplier<T> operation) {
+    return operation.get();
+}
+\end{lstlisting}
+
+\small
+\begin{tabularx}{\linewidth}{@{}p{.9cm}p{3.4cm}Y@{}}
+\toprule Paso & Acción & Protección o efecto \\\midrule
+1 & Reservar clave & Identidad + Idempotency-Key; una repetición devuelve el resultado guardado. \\
+2 & Autorizar y bloquear & Usuario activo, gerente/admin y cotización con \texttt{FOR UPDATE OF c}. \\
+3 & Validar cotización & Gerente de su bodega; cotización aceptada y proveedor correspondiente. \\
+4 & Leer proveedor & \texttt{FOR SHARE} protege su fila activa durante la confirmación. \\
+5 & Guardar pago & \texttt{FOR UPDATE} sobre el pago existente; si no existe, INSERT. UNIQUE(id\_cotizacion) evita duplicados. \\
+6 & Cerrar cotización & Estado pagada; el AFTER registra la auditoría en esa misma transacción. \\
+7 & Confirmar & Guarda la respuesta idempotente y confirma al terminar el servicio; ante excepción revierte todo. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\textbf{Orden de bloqueo del caso principal:} cotización $\rightarrow$ proveedor $\rightarrow$ pago. Dos sesiones no pueden confirmar independientemente la misma cotización aceptada. SERIALIZABLE puede producir SQLSTATE \texttt{40001}; un deadlock produce \texttt{40P01}. \texttt{TransaccionConReintento} repite hasta tres intentos completos, siempre fuera de la transacción fallida.
+
+La prueba concurrente usa dos cuentas autorizadas: exige un \textbf{200}, un \textbf{400} y un solo pago. Con la misma clave idempotente se devuelve el resultado previo; con una clave nueva se rechaza la cotización ya pagada. No se reintentan errores de negocio ni falta de permisos.
+
+\textbf{Otras operaciones atómicas.} El alta conjunta solicitud/cotización se conserva en Java. Las altas, cambios y eliminaciones se ejecutan transaccionalmente. Manifiestos validan pago, licencia, capacidad, refrigeración y ocupación; las liquidaciones exigen cierre, calculan importes y evitan duplicados por tipo.
+
+\clearpage
+\section{Evidencia real del rollback}
+La prueba crea en la base temporal una cotización aceptada y agrega un CHECK de ensayo que impide cambiar \emph{esa cotización} a pagada. El procedimiento ya escribió el pago cuando falla la segunda modificación. La excepción llega como HTTP 409 y el servicio revierte pago, cotización, auditoría e idempotencia.
+
+\small
+\begin{tabularx}{\linewidth}{@{}Yp{3.1cm}p{3.1cm}@{}}
+\toprule Dato verificado & Antes & Después del fallo \\\midrule
+Cotización de la evidencia & 16 & 16 \\
+Estado de cotización & aceptada & aceptada \\
+Pagos de esa cotización & 0 & 0 \\
+Eventos de auditoría & 2 & 2 \\
+Reserva idempotente residual & 0 & 0 \\
+Respuesta de la API & --- & 409 / INTEGRIDAD \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\begin{lstlisting}[language=SQL]
+SELECT id_cotizacion, estado_cotizacion
+FROM public.cotizacion_solicitud WHERE id_cotizacion=16;
+SELECT id_pago_proveedor, estado_pago
+FROM public.pago_proveedor WHERE id_cotizacion=16;
+SELECT count(*) FROM public.audit_cotizacion_solicitud
+WHERE id_registro='16';
+\end{lstlisting}
+\small Respuesta registrada: \emph{Los datos incumplen una regla de valores, fechas, estados o cálculos}. El archivo \ruta{evidencias/rollback-pago.json} conserva los objetos completos antes/después y \texttt{rollback\_verificado=true}. El ID 16 pertenece a esa ejecución temporal, no a un registro reservado de transporte.\normalsize
+
+\begin{center}
+\includegraphics[width=.83\linewidth,height=5.4cm,keepaspectratio]{figuras/pago-rollback.png}
+\captionof{figure}{El caso principal falla desde la interfaz y comunica el error del backend. La prueba de navegador comprueba también que no queda un pago residual.}
+\end{center}
+
+No hay un encabezado ni un parámetro de fallo en la API. La restricción de ensayo no se instaló en \texttt{transporte}. Rechazar una entrada antes de escribir demuestra validación; esta prueba sí alcanza una escritura y después la revierte.
+
+\clearpage
+\section{Endpoints y nueva interfaz de trabajo}
+Hay 29 recursos operativos con GET de lista/detalle, POST, PUT y DELETE y 24 auditorías de consulta. Se implementan 202 combinaciones de método/ruta; su disponibilidad depende de los permisos PostgreSQL, no de que una ruta esté publicada.
+
+\small
+\begin{tabularx}{\linewidth}{@{}p{1.2cm}p{6.4cm}Y@{}}
+\toprule Método & Ruta & Uso \\\midrule
+GET & \ruta{/api/sesion} & Usuario autenticado y roles. \\
+GET & \ruta{/api/catalogo} y \ruta{/api/operaciones} & Recursos, columnas y capacidades efectivas. \\
+POST & \ruta{/operaciones/solicitudes} & RF-01, CALL y respuesta 201. \\
+POST & \ruta{/operaciones/cotizaciones} & RF-02, CALL y respuesta 201. \\
+POST & \ruta{/operaciones/confirmar-pago} & RF-03, CALL y respuesta 200. \\
+POST & \ruta{/solicitudes/con-cotizacion} & Alta conjunta Java, respuesta 201. \\
+GET & \ruta{/reportes/rutas} & Subconsulta de segmentos. \\
+GET & \ruta{/reportes/disponibilidad} & Vista con JOINs. \\
+CRUD & \ruta{/manifiestos}, \ruta{/rutas}, \ruta{/tractocamiones} & Recursos principales de operación y flota. \\
+POST & \ruta{/liquidaciones-conductor} & Liquidación calculada. \\
+GET & \ruta{/auditorias/cotizacion-solicitud} & Historial comercial autorizado. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\textbf{Respuestas.} GET/PUT 200, altas 201, DELETE 204; entrada y negocio 400; autenticación 401; permisos 403; inexistente/no visible 404; restricciones o conflictos 409. Los mensajes controlados de RAISE EXCEPTION llegan al usuario, sin contexto SQL ni stack trace.
+
+\begin{center}
+\includegraphics[width=.48\linewidth]{figuras/login-cedula.png}\hfill
+\includegraphics[width=.48\linewidth]{figuras/login-contrasena.png}
+\captionof{figure}{Acceso en dos pantallas: primero cédula, después contraseña.}
+\end{center}
+La interfaz consume la API y ofrece bandejas, búsqueda, filtros, formularios, operaciones por rol, endpoints autorizados y mapa navegable. Mantiene las credenciales solo en memoria y las descarta al salir. El mapa es una referencia visual, no un editor o motor BPMN.
+
+\clearpage
+\section{Subconsulta, vista, índices y seguridad}
+\subsection*{Consulta con subconsulta correlacionada}
+\texttt{GET /reportes/rutas} cuenta segmentos para cada ruta visible. Las políticas RLS se aplican a las tablas consultadas.
+\begin{lstlisting}[language=SQL]
+-- Cuenta los segmentos relacionados con cada ruta.
+SELECT r.id_ruta, r.estado_ruta,
+       (SELECT count(*) FROM public.ruta_segmento s
+        WHERE s.id_ruta=r.id_ruta) AS segmentos
+FROM public.ruta r ORDER BY r.id_ruta LIMIT 100;
+\end{lstlisting}
+
+\subsection*{Vista con JOINs utilizada desde un endpoint}
+\texttt{GET /reportes/disponibilidad} usa \ruta{disponibilidad_manifiestos}. La vista relaciona manifiesto, pago, cotización, solicitud, bodega, tipo de carga y equipos. Proyecta intervalos y recursos para detectar ocupación entre administradores sin publicar todos los campos comerciales. Filtra por \texttt{session\_user} y rol; no equivale a dar acceso irrestricto al resto de tablas.
+
+\subsection*{Índices justificados en el SQL}
+\small
+\begin{tabularx}{\linewidth}{@{}p{7.1cm}Y@{}}
+\toprule Índice & Consulta que favorece \\\midrule
+\ruta{ix_cotizacion_solicitud_id_solicitud} & Búsquedas de cotizaciones por solicitud y referencias comerciales. \\
+\ruta{ix_manifiesto_conductor_inicio} & Viajes y detección de ocupación por conductor/fecha. \\
+\ruta{ix_tractocamion_propietario} & Equipos filtrados por cédula del propietario. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+Sus comentarios están en \ruta{SQL/DDL/3. Indices de consulta.sql}. No se sustituyen por los índices implícitos de PK y UNIQUE.
+
+\subsection*{Identidad, GRANT y RLS}
+Cada petición HTTP Basic valida una conexión PostgreSQL con la cédula y contraseña del usuario. No se utiliza la cuenta postgres para atender las operaciones ordinarias. GRANT controla tabla/columna y RLS limita filas: el conductor consulta sus viajes, el propietario sus equipos y el gerente su bodega. \texttt{CatalogoService} informa capacidades a la interfaz, pero ocultar botones no reemplaza la comprobación de la base.
+
+La revisión de instalación registró 126 políticas, 18 LOGIN sintéticos y cero índices inválidos, restricciones sin validar o CHECK artificiales de rollback en transporte. La ficha inactiva \texttt{1000000018} permanece inactiva allí; solo se habilita en la copia de demostración.
+
+\clearpage
+\section{Arranque, pruebas y entrega del aplicativo}
+\subsection*{Instalación y arranque}
+En una \textbf{base vacía}, la cuenta de instalación ejecuta \ruta{sql/00_instalar.sql}. Sus once entradas numeradas referencian los SQL maestros conservados: DDL, datos, roles, RLS, normalización, auditoría, funciones, cuentas, vista/backend, procedimientos e índices. No se incluye la limpieza ni la restauración de registros.
+\begin{lstlisting}[language=bash]
+psql -X -U postgres -d manints_pruebas \
+  -v ON_ERROR_STOP=1 -f sql/00_instalar.sql
+\end{lstlisting}
+Para una base existente compatible se dispone de \ruta{sql/20_actualizar_existente.sql}: actualización transaccional, precedida de respaldo y ensayo sobre una copia. La migración a transporte conservó las huellas de los 194 registros originales de sus 53 tablas; no repobló los datos.
+
+En IntelliJ se abre \ruta{API/pom.xml}, se sincroniza Maven y se ejecuta \texttt{TransporteManintsApplication.main()} con JDK 21 (nivel de compilación 17). La URL JDBC predeterminada es \texttt{localhost:5432/transporte}, esquema public. La interfaz y la API se sirven juntas en 8080. Como alternativa está \ruta{API/ejecutar.py}; el servicio de usuario se llama \texttt{transporte-manints}.
+
+\subsection*{Pruebas y entorno de sustentación}
+\begin{lstlisting}[language=bash]
+python3 API/tests/integracion.py
+python3 API/tests/integracion.py --interfaz
+python3 API/tests/demostracion.py
+\end{lstlisting}
+Requieren JDK, herramientas PostgreSQL y dependencias Maven locales; la variante de navegador requiere Playwright/Chromium. La evidencia incluida contiene \textbf{136 comprobaciones HTTP/SQL correctas} y siete grupos de navegador sin errores JavaScript. La revisión de la copia restaurada agregó 113 comprobaciones; la conexión real se revisó con 123 consultas HTTP de lectura y comprobación de acceso en navegador. Son ejecuciones diferentes, no un solo conteo acumulado.
+
+La demostración imprime \url{http://127.0.0.1:18094/}, puerto PostgreSQL 55450 y los ID de éxito/rollback. Usa \texttt{backend\_prueba}, independiente de transporte; Ctrl+C detiene esos procesos. La guía \ruta{API/GUIA_DEMOSTRACION.md} contiene cuentas, pasos, resultados y rutas exactas. Las cuentas sintéticas usan 123; la contraseña administrativa no se incluye en los fuentes. Las pruebas de Postman quedan para una etapa posterior.
+
+\textbf{Repositorio:} \url{https://github.com/PL-Ticonsky/transporte-manincs}. Incluye README, SQL numerados, API, interfaz y evidencias; se conserva el historial real. Autor único: Josué Urrego López. El fuente de esta documentación sigue en LaTeX, con la imagen original y las capturas referenciadas.
+
+\textbf{Sustentación:} demostrar CRUD, RF-03 exitoso, fallo intermedio y SELECT antes/después; explicar procedimientos, BEFORE/AFTER, bloqueos, RLS, vista, subconsulta e índices. El guion detallado está en \ruta{docs/SUSTENTACION.md}.
+
+\clearpage
+\section{Correspondencia entre la entrega anterior y la implementación final}
+La documentación previa se conserva como evidencia del paquete de la segunda entrega. Los cambios siguientes explican cómo evolucionó ese paquete; no sustituyen ni borran las pruebas y las tablas ya presentadas.
+
+\small\begin{tabularx}{\linewidth}{@{}p{3.1cm}YY@{}}
+\toprule Aspecto & Entrega 2 conservada & Ampliación REST actual \\\midrule
+Modelo & 53 tablas del dominio y auditoría. & Se mantienen las 53 y se agrega api\_idempotencia como tabla técnica independiente del ER de dominio. \\
+Procedimientos & Tres procedimientos demostrados mediante CALL en psql. & Los tres se invocan desde endpoints con JdbcTemplate. \\
+Transacción principal & Confirmar pago con bloqueo y prueba SQL de reversión. & CALL dentro de @Transactional, SERIALIZABLE, reintentos y clave idempotente; rollback demostrado desde HTTP e interfaz. \\
+Triggers & BEFORE de analista activo y AFTER de cotización. & Se integran con el conjunto de normalización/auditoría: 32 triggers en la instalación revisada. \\
+Datos & Población académica del paquete anterior: mínimos de filas e instantáneas de importación. & La migración de transporte preservó sus 194 registros originales; las nuevas auditorías las generan los triggers de operaciones posteriores. \\
+Interfaz & Prototipo React y demostración inicial. & Interfaz activa HTML/CSS/JavaScript servida por Spring Boot; React se conserva como prototipo separado. \\
+Instalación & El paquete antiguo recrea tablas en una base vacía. & El instalador numerado se usa en bases vacías; la actualización existente se ejecuta con respaldo, sin repoblar transporte. \\
+Neo4j & No incluido en el alcance de ese paquete PostgreSQL. & Se documenta a continuación la carga vial OSM, las consultas y la visualización geográfica. \\
+\bottomrule\end{tabularx}\normalsize
+
+\subsection*{Límite real entre la API y el grafo}
+La API actual lee y administra las tablas relacionales de rutas y segmentos. No llama automáticamente a Neo4j para calcular un recorrido ni sincroniza los identificadores sintéticos TEST-* con OSM. La base vial sí está cargada y consultada como componente independiente. La ampliación distingue ese trabajo realizado de la integración futura, para no atribuir a los endpoints una funcionalidad que aún no implementan.

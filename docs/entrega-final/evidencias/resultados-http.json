@@ -1,0 +1,6464 @@
+[
+  {
+    "test": "Sin credenciales",
+    "passed": true,
+    "status": 401,
+    "expected": 401,
+    "response": {
+      "codigo": "NO_AUTENTICADO",
+      "error": "Ingresa tu usuario de PostgreSQL y contraseña"
+    }
+  },
+  {
+    "test": "Clave incorrecta",
+    "passed": true,
+    "status": 401,
+    "expected": 401,
+    "response": {
+      "codigo": "CREDENCIALES_INVALIDAS",
+      "error": "Usuario o contraseña incorrectos"
+    }
+  },
+  {
+    "test": "Cuenta inactiva",
+    "passed": true,
+    "status": 403,
+    "expected": 403,
+    "response": {
+      "codigo": "USUARIO_INACTIVO",
+      "error": "El usuario no está habilitado"
+    }
+  },
+  {
+    "test": "Sesion 1000000001",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000001",
+      "nombre": "Ana Torres",
+      "roles": [
+        "sudo"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000002",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000002",
+      "nombre": "Luis Moreno",
+      "roles": [
+        "analista"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000003",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000003",
+      "nombre": "Carlos Rojas",
+      "roles": [
+        "admin"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000004",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000004",
+      "nombre": "Maria Diaz",
+      "roles": [
+        "gerente"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000005",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000005",
+      "nombre": "Pedro Vargas",
+      "roles": [
+        "conductor"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000006",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000006",
+      "nombre": "Laura Gomez",
+      "roles": [
+        "conductor"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000007",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000007",
+      "nombre": "Jorge Castro",
+      "roles": [
+        "conductor"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000008",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000008",
+      "nombre": "Sofia Ramirez",
+      "roles": [
+        "conductor"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000009",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000009",
+      "nombre": "Diego Perez",
+      "roles": [
+        "conductor",
+        "propietario"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000010",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000010",
+      "nombre": "Elena Ruiz",
+      "roles": [
+        "propietario"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000011",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000011",
+      "nombre": "Camila Lopez",
+      "roles": [
+        "analista"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000012",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000012",
+      "nombre": "Andres Silva",
+      "roles": [
+        "admin"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000013",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000013",
+      "nombre": "Natalia Ortiz",
+      "roles": [
+        "gerente"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000014",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000014",
+      "nombre": "Felipe Reyes",
+      "roles": [
+        "gerente"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000015",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000015",
+      "nombre": "Daniela Mora",
+      "roles": [
+        "conductor"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000016",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000016",
+      "nombre": "Ricardo Leon",
+      "roles": [
+        "propietario"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Sesion 1000000017",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedula": "1000000017",
+      "nombre": "Paula Mejia",
+      "roles": [
+        "propietario"
+      ],
+      "tecnico": false
+    }
+  },
+  {
+    "test": "Conductor solo ve su usuario",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "activo": true,
+        "apellidos": "Vargas",
+        "cedula": "1000000005",
+        "correo": "prueba05@example.invalid",
+        "direccion": "Direccion sintetica 5",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1985-05-15",
+        "idMunicipio": 1,
+        "nombres": "Pedro"
+      }
+    ]
+  },
+  {
+    "test": "Conductor manifiestos propios",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedulaAdmin": "1000000003",
+        "cedulaConductor": "1000000005",
+        "estadoManifiesto": "finalizado",
+        "fechaCreacion": "2026-01-04T16:00:00Z",
+        "fechaFinalizacion": "2026-01-07T23:00:00Z",
+        "fechaInicio": "2026-01-05T13:00:00Z",
+        "idManifiesto": 1,
+        "idPagoProveedor": 1,
+        "idRuta": 1,
+        "numeroManifiestoRndc": "RNDC-TEST-0001",
+        "placaSemirremolque": "SRM001",
+        "placaTractocamion": "TRK001"
+      },
+      {
+        "cedulaAdmin": "1000000003",
+        "cedulaConductor": "1000000005",
+        "estadoManifiesto": "finalizado",
+        "fechaCreacion": "2026-03-04T16:00:00Z",
+        "fechaFinalizacion": "2026-03-07T23:00:00Z",
+        "fechaInicio": "2026-03-05T13:00:00Z",
+        "idManifiesto": 3,
+        "idPagoProveedor": 3,
+        "idRuta": 2,
+        "numeroManifiestoRndc": "RNDC-TEST-0003",
+        "placaSemirremolque": "SRM002",
+        "placaTractocamion": "TRK002"
+      }
+    ]
+  },
+  {
+    "test": "Conductor no ve a otro",
+    "passed": true,
+    "status": 404,
+    "expected": 404,
+    "response": {
+      "error": "El registro no existe o no está disponible para tu usuario",
+      "codigo": "NO_ENCONTRADO"
+    }
+  },
+  {
+    "test": "Conductor no crea rutas",
+    "passed": true,
+    "status": 403,
+    "expected": 403,
+    "response": {
+      "error": "Tu usuario no tiene permiso para esta operación",
+      "codigo": "SIN_PERMISO"
+    }
+  },
+  {
+    "test": "Conductor no cambia cedula",
+    "passed": true,
+    "status": 403,
+    "expected": 403,
+    "response": {
+      "error": "No puedes modificar el campo cedula",
+      "codigo": "COLUMNA_PROTEGIDA"
+    }
+  },
+  {
+    "test": "Catalogo de 53 entidades",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/bodega",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditBodega",
+        "tabla": "audit_bodega",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/cotizacion-solicitud",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditCotizacionSolicitud",
+        "tabla": "audit_cotizacion_solicitud",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/proveedor",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditProveedor",
+        "tabla": "audit_proveedor",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/tipo-carga",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditTipoCarga",
+        "tabla": "audit_tipo_carga",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/liquidacion-conductor",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditLiquidacionConductor",
+        "tabla": "audit_liquidacion_conductor",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/liquidacion-semirremolque",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditLiquidacionSemirremolque",
+        "tabla": "audit_liquidacion_semirremolque",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/liquidacion-tractocamion",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditLiquidacionTractocamion",
+        "tabla": "audit_liquidacion_tractocamion",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/multa",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditMulta",
+        "tabla": "audit_multa",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idMulta"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/salario-base",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditSalarioBase",
+        "tabla": "audit_salario_base",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/arriendo-semirremolque",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditArriendoSemirremolque",
+        "tabla": "audit_arriendo_semirremolque",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/arriendo-tractocamion",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditArriendoTractocamion",
+        "tabla": "audit_arriendo_tractocamion",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/semirremolque",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditSemirremolque",
+        "tabla": "audit_semirremolque",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/tractocamion",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditTractocamion",
+        "tabla": "audit_tractocamion",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/admin",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditAdmin",
+        "tabla": "audit_admin",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/analista",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditAnalista",
+        "tabla": "audit_analista",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/conductor",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditConductor",
+        "tabla": "audit_conductor",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/gerente",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditGerente",
+        "tabla": "audit_gerente",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/gestor-rutas",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditGestorRutas",
+        "tabla": "audit_gestor_rutas",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/propietario",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditPropietario",
+        "tabla": "audit_propietario",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/sudo",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditSudo",
+        "tabla": "audit_sudo",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/telefono",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditTelefono",
+        "tabla": "audit_telefono",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/usuario",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditUsuario",
+        "tabla": "audit_usuario",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/manifiesto",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditManifiesto",
+        "tabla": "audit_manifiesto",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idAuditoria"
+        ],
+        "ruta": "/auditorias/ruta",
+        "area": "auditoria",
+        "soloLectura": true,
+        "nombre": "AuditRuta",
+        "tabla": "audit_ruta",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idAuditoria"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "operacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaOperacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaResponsable"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosAnteriores"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "datosNuevos"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idBodega"
+        ],
+        "ruta": "/bodegas",
+        "area": "comercial",
+        "soloLectura": false,
+        "nombre": "Bodega",
+        "tabla": "bodega",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idBodega"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "nitProveedor"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaGerente"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "direccion"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idMunicipio"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "nombreBodega"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "Boolean",
+            "nombre": "activa"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idCotizacion"
+        ],
+        "ruta": "/cotizaciones",
+        "area": "comercial",
+        "soloLectura": false,
+        "nombre": "CotizacionSolicitud",
+        "tabla": "cotizacion_solicitud",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idCotizacion"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idSolicitud"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaAnalista"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "tarifaKgKm"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "pesoCotizadoKg"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "distanciaEstimadaKm"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "duracionEstimadaHoras"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorTotal"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaCotizacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaVencimiento"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoCotizacion"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idPagoProveedor"
+        ],
+        "ruta": "/pagos-proveedor",
+        "area": "comercial",
+        "soloLectura": false,
+        "nombre": "PagoProveedor",
+        "tabla": "pago_proveedor",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idPagoProveedor"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idCotizacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "nitProveedor"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoPago"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaPago"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "nit"
+        ],
+        "ruta": "/proveedores",
+        "area": "comercial",
+        "soloLectura": false,
+        "nombre": "Proveedor",
+        "tabla": "proveedor",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "nit"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "nombreEmpresa"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "direccionSedePrincipal"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idMunicipio"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "telefono"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "correoContacto"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaRegistro"
+          },
+          {
+            "generado": false,
+            "tipo": "Boolean",
+            "nombre": "activo"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idSolicitud"
+        ],
+        "ruta": "/solicitudes",
+        "area": "comercial",
+        "soloLectura": false,
+        "nombre": "Solicitud",
+        "tabla": "solicitud",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idSolicitud"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idBodegaOrigen"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idMunicipioDestino"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idTipoCarga"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "direccionDestino"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "pesoCargaKg"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "descripcionMercancia"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaCreacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaRecoleccionSolicitada"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaEntregaEstimada"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoSolicitud"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "observaciones"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idTipoCarga"
+        ],
+        "ruta": "/tipos-carga",
+        "area": "comercial",
+        "soloLectura": false,
+        "nombre": "TipoCarga",
+        "tabla": "tipo_carga",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idTipoCarga"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "codigoCarga"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "descripcion"
+          },
+          {
+            "generado": false,
+            "tipo": "Boolean",
+            "nombre": "requiereRefrigeracion"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "precioKgKm"
+          },
+          {
+            "generado": false,
+            "tipo": "Boolean",
+            "nombre": "activo"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idLiquidacionConductor"
+        ],
+        "ruta": "/liquidaciones-conductor",
+        "area": "finanzas",
+        "soloLectura": false,
+        "nombre": "LiquidacionConductor",
+        "tabla": "liquidacion_conductor",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idLiquidacionConductor"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idManifiesto"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorBaseCarga"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "porcentajeConductor"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorComision"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "descuentos"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorFinal"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaLiquidacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaPago"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoPago"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idLiquidacionSemirremolque"
+        ],
+        "ruta": "/liquidaciones-semirremolque",
+        "area": "finanzas",
+        "soloLectura": false,
+        "nombre": "LiquidacionSemirremolque",
+        "tabla": "liquidacion_semirremolque",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idLiquidacionSemirremolque"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idManifiesto"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorBase"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "porcentajePropietario"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorComision"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "descuentos"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorFinal"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaLiquidacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaPago"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoPago"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idLiquidacionTractocamion"
+        ],
+        "ruta": "/liquidaciones-tractocamion",
+        "area": "finanzas",
+        "soloLectura": false,
+        "nombre": "LiquidacionTractocamion",
+        "tabla": "liquidacion_tractocamion",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idLiquidacionTractocamion"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idManifiesto"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorBase"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "porcentajePropietario"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorComision"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "descuentos"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorFinal"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaLiquidacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaPago"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoPago"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idMulta"
+        ],
+        "ruta": "/multas",
+        "area": "finanzas",
+        "soloLectura": false,
+        "nombre": "Multa",
+        "tabla": "multa",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idMulta"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaUsuario"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "numeroReferencia"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "descripcion"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorMulta"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaImposicion"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaVencimiento"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaPago"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoMulta"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaRegistro"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idSalario"
+        ],
+        "ruta": "/salarios-base",
+        "area": "finanzas",
+        "soloLectura": false,
+        "nombre": "SalarioBase",
+        "tabla": "salario_base",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idSalario"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaConductor"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorSalario"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaInicioVigencia"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaFinVigencia"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaRegistro"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idArriendoSemirremolque"
+        ],
+        "ruta": "/arriendos-semirremolque",
+        "area": "flota",
+        "soloLectura": false,
+        "nombre": "ArriendoSemirremolque",
+        "tabla": "arriendo_semirremolque",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idArriendoSemirremolque"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "placaSemirremolque"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorArriendo"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "periodicidad"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaInicio"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaFin"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaPago"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoPago"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idArriendoTractocamion"
+        ],
+        "ruta": "/arriendos-tractocamion",
+        "area": "flota",
+        "soloLectura": false,
+        "nombre": "ArriendoTractocamion",
+        "tabla": "arriendo_tractocamion",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idArriendoTractocamion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "placaTractocamion"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "valorArriendo"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "periodicidad"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaInicio"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaFin"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaPago"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoPago"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "placa"
+        ],
+        "ruta": "/semirremolques",
+        "area": "flota",
+        "soloLectura": false,
+        "nombre": "Semirremolque",
+        "tabla": "semirremolque",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "placa"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaPropietario"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "numeroLicenciaTransito"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "marca"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "modelo"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "anioFabricacion"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "numeroEjes"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "pesoVacioKg"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "capacidadCargaKg"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "tipoSemirremolque"
+          },
+          {
+            "generado": false,
+            "tipo": "Boolean",
+            "nombre": "refrigerado"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "diametroPernoReyPulg"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "alturaAcoplamientoMm"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoOperativo"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaRegistro"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": true,
+          "actualizar": true,
+          "eliminar": false
+        },
+        "columnasActualizables": [
+          "numero_licencia_transito",
+          "marca",
+          "modelo",
+          "anio_fabricacion",
+          "numero_ejes",
+          "peso_vacio_kg",
+          "capacidad_carga_kg",
+          "tipo_semirremolque",
+          "refrigerado",
+          "diametro_perno_rey_pulg",
+          "altura_acoplamiento_mm"
+        ]
+      },
+      {
+        "claves": [
+          "placa"
+        ],
+        "ruta": "/tractocamiones",
+        "area": "flota",
+        "soloLectura": false,
+        "nombre": "Tractocamion",
+        "tabla": "tractocamion",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "placa"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaPropietario"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "numeroLicenciaTransito"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "marca"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "modelo"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "anioFabricacion"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "numeroEjes"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "cilindrajeCc"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "capacidadCombustibleGal"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "pesoVacioKg"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "capacidadArrastreKg"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "capacidadQuintaRuedaKg"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "diametroQuintaRuedaPulg"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "alturaQuintaRuedaMm"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoOperativo"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaRegistro"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": true,
+          "actualizar": true,
+          "eliminar": false
+        },
+        "columnasActualizables": [
+          "numero_licencia_transito",
+          "marca",
+          "modelo",
+          "anio_fabricacion",
+          "numero_ejes",
+          "cilindraje_cc",
+          "capacidad_combustible_gal",
+          "peso_vacio_kg",
+          "capacidad_arrastre_kg",
+          "capacidad_quinta_rueda_kg",
+          "diametro_quinta_rueda_pulg",
+          "altura_quinta_rueda_mm"
+        ]
+      },
+      {
+        "claves": [
+          "cedula"
+        ],
+        "ruta": "/administradores",
+        "area": "identidad",
+        "soloLectura": false,
+        "nombre": "Admin",
+        "tabla": "admin",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedula"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaAsignacion"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "cedula"
+        ],
+        "ruta": "/analistas",
+        "area": "identidad",
+        "soloLectura": false,
+        "nombre": "Analista",
+        "tabla": "analista",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedula"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaAsignacion"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "cedula"
+        ],
+        "ruta": "/conductores",
+        "area": "identidad",
+        "soloLectura": false,
+        "nombre": "Conductor",
+        "tabla": "conductor",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedula"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "numeroLicencia"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "categoriaLicencia"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaVencimientoLicencia"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoHabilitacion"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "cedula"
+        ],
+        "ruta": "/gerentes",
+        "area": "identidad",
+        "soloLectura": false,
+        "nombre": "Gerente",
+        "tabla": "gerente",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedula"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaVinculacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoVinculacion"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "cedula"
+        ],
+        "ruta": "/gestores-rutas",
+        "area": "identidad",
+        "soloLectura": false,
+        "nombre": "GestorRutas",
+        "tabla": "gestor_rutas",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedula"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaAsignacion"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "cedula"
+        ],
+        "ruta": "/propietarios",
+        "area": "identidad",
+        "soloLectura": false,
+        "nombre": "Propietario",
+        "tabla": "propietario",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedula"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaRegistro"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "cedula"
+        ],
+        "ruta": "/sudos",
+        "area": "identidad",
+        "soloLectura": false,
+        "nombre": "Sudo",
+        "tabla": "sudo",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedula"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaAsignacion"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "telefono"
+        ],
+        "ruta": "/telefonos",
+        "area": "identidad",
+        "soloLectura": false,
+        "nombre": "Telefono",
+        "tabla": "telefono",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "telefono"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "codigo"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedula"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "cedula"
+        ],
+        "ruta": "/usuarios",
+        "area": "identidad",
+        "soloLectura": false,
+        "nombre": "Usuario",
+        "tabla": "usuario",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedula"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "nombres"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "apellidos"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "direccion"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idMunicipio"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "correo"
+          },
+          {
+            "generado": false,
+            "tipo": "LocalDate",
+            "nombre": "fechaNacimiento"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaCreacion"
+          },
+          {
+            "generado": false,
+            "tipo": "Boolean",
+            "nombre": "activo"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": true,
+          "actualizar": true,
+          "eliminar": false
+        },
+        "columnasActualizables": [
+          "nombres",
+          "apellidos",
+          "direccion",
+          "correo",
+          "activo"
+        ]
+      },
+      {
+        "claves": [
+          "idManifiesto"
+        ],
+        "ruta": "/manifiestos",
+        "area": "operacion",
+        "soloLectura": false,
+        "nombre": "Manifiesto",
+        "tabla": "manifiesto",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idManifiesto"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idPagoProveedor"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaAdmin"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idRuta"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "placaTractocamion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "placaSemirremolque"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "cedulaConductor"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "numeroManifiestoRndc"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaCreacion"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaInicio"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaFinalizacion"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoManifiesto"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idRuta"
+        ],
+        "ruta": "/rutas",
+        "area": "operacion",
+        "soloLectura": false,
+        "nombre": "Ruta",
+        "tabla": "ruta",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idRuta"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idMunicipioOrigen"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idMunicipioDestino"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "distanciaTotalKm"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "tiempoEstimadoMin"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "costoEstimado"
+          },
+          {
+            "generado": false,
+            "tipo": "OffsetDateTime",
+            "nombre": "fechaCalculo"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "algoritmoUtilizado"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "versionGrafo"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "estadoRuta"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "geometriaJson"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idRuta",
+          "ordenSegmento"
+        ],
+        "ruta": "/segmentos-ruta",
+        "area": "operacion",
+        "soloLectura": false,
+        "nombre": "RutaSegmento",
+        "tabla": "ruta_segmento",
+        "campos": [
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idRuta"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "ordenSegmento"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "idCarreteraNeo4j"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "distanciaSegmentoKm"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "tiempoEstimadoMin"
+          },
+          {
+            "generado": false,
+            "tipo": "BigDecimal",
+            "nombre": "costoEstimadoSegmento"
+          }
+        ],
+        "permisos": {
+          "consultar": false,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idDepartamento"
+        ],
+        "ruta": "/departamentos",
+        "area": "territorio",
+        "soloLectura": false,
+        "nombre": "Departamento",
+        "tabla": "departamento",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idDepartamento"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "nombre"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      },
+      {
+        "claves": [
+          "idMunicipio"
+        ],
+        "ruta": "/municipios",
+        "area": "territorio",
+        "soloLectura": false,
+        "nombre": "Municipio",
+        "tabla": "municipio",
+        "campos": [
+          {
+            "generado": true,
+            "tipo": "Integer",
+            "nombre": "idMunicipio"
+          },
+          {
+            "generado": false,
+            "tipo": "String",
+            "nombre": "nombre"
+          },
+          {
+            "generado": false,
+            "tipo": "Integer",
+            "nombre": "idDepartamento"
+          }
+        ],
+        "permisos": {
+          "consultar": true,
+          "crear": false,
+          "actualizar": false,
+          "eliminar": false
+        },
+        "columnasActualizables": []
+      }
+    ]
+  },
+  {
+    "test": "Listar audit_bodega",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_cotizacion_solicitud",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_proveedor",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_tipo_carga",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_liquidacion_conductor",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_liquidacion_semirremolque",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_liquidacion_tractocamion",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_multa",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_salario_base",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_arriendo_semirremolque",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_arriendo_tractocamion",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_semirremolque",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_tractocamion",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_admin",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_analista",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_conductor",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_gerente",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_gestor_rutas",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_propietario",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_sudo",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_telefono",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_usuario",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_manifiesto",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar audit_ruta",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Listar bodega",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "activa": true,
+        "cedulaGerente": "1000000004",
+        "direccion": "Zona industrial",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "idBodega": 1,
+        "idMunicipio": 1,
+        "nitProveedor": "900000001-1",
+        "nombreBodega": "Bodega Central"
+      },
+      {
+        "activa": true,
+        "cedulaGerente": "1000000013",
+        "direccion": "Parque industrial",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "idBodega": 2,
+        "idMunicipio": 5,
+        "nitProveedor": "900000002-1",
+        "nombreBodega": "Bodega Frio"
+      },
+      {
+        "activa": true,
+        "cedulaGerente": "1000000014",
+        "direccion": "Zona franca",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "idBodega": 3,
+        "idMunicipio": 7,
+        "nitProveedor": "900000003-1",
+        "nombreBodega": "Bodega Pacifico"
+      }
+    ]
+  },
+  {
+    "test": "Listar cotizacion_solicitud",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedulaAnalista": "1000000002",
+        "distanciaEstimadaKm": 420,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "aceptada",
+        "fechaCotizacion": "2026-01-02T14:00:00Z",
+        "fechaVencimiento": "2026-01-04T14:00:00Z",
+        "idCotizacion": 1,
+        "idSolicitud": 1,
+        "pesoCotizadoKg": 12000,
+        "tarifaKgKm": 2,
+        "valorTotal": 10080000
+      },
+      {
+        "cedulaAnalista": "1000000011",
+        "distanciaEstimadaKm": 415,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "aceptada",
+        "fechaCotizacion": "2026-02-02T14:00:00Z",
+        "fechaVencimiento": "2026-02-04T14:00:00Z",
+        "idCotizacion": 2,
+        "idSolicitud": 2,
+        "pesoCotizadoKg": 9000,
+        "tarifaKgKm": 2,
+        "valorTotal": 7470000
+      },
+      {
+        "cedulaAnalista": "1000000002",
+        "distanciaEstimadaKm": 1200,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "aceptada",
+        "fechaCotizacion": "2026-03-02T14:00:00Z",
+        "fechaVencimiento": "2026-03-04T14:00:00Z",
+        "idCotizacion": 3,
+        "idSolicitud": 3,
+        "pesoCotizadoKg": 8000,
+        "tarifaKgKm": 2,
+        "valorTotal": 19200000
+      },
+      {
+        "cedulaAnalista": "1000000011",
+        "distanciaEstimadaKm": 460,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "aceptada",
+        "fechaCotizacion": "2026-04-02T14:00:00Z",
+        "fechaVencimiento": "2026-04-04T14:00:00Z",
+        "idCotizacion": 4,
+        "idSolicitud": 4,
+        "pesoCotizadoKg": 15000,
+        "tarifaKgKm": 2,
+        "valorTotal": 13800000
+      },
+      {
+        "cedulaAnalista": "1000000002",
+        "distanciaEstimadaKm": 700,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "aceptada",
+        "fechaCotizacion": "2026-05-02T14:00:00Z",
+        "fechaVencimiento": "2026-05-04T14:00:00Z",
+        "idCotizacion": 5,
+        "idSolicitud": 5,
+        "pesoCotizadoKg": 10000,
+        "tarifaKgKm": 2,
+        "valorTotal": 14000000
+      },
+      {
+        "cedulaAnalista": "1000000011",
+        "distanciaEstimadaKm": 420,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "aceptada",
+        "fechaCotizacion": "2026-06-02T14:00:00Z",
+        "fechaVencimiento": "2026-06-04T14:00:00Z",
+        "idCotizacion": 6,
+        "idSolicitud": 6,
+        "pesoCotizadoKg": 7000,
+        "tarifaKgKm": 2,
+        "valorTotal": 5880000
+      },
+      {
+        "cedulaAnalista": "1000000002",
+        "distanciaEstimadaKm": 415,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "aceptada",
+        "fechaCotizacion": "2026-01-02T14:00:00Z",
+        "fechaVencimiento": "2026-01-04T14:00:00Z",
+        "idCotizacion": 7,
+        "idSolicitud": 7,
+        "pesoCotizadoKg": 6000,
+        "tarifaKgKm": 2,
+        "valorTotal": 4980000
+      },
+      {
+        "cedulaAnalista": "1000000011",
+        "distanciaEstimadaKm": 1200,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "aceptada",
+        "fechaCotizacion": "2026-02-02T14:00:00Z",
+        "fechaVencimiento": "2026-02-04T14:00:00Z",
+        "idCotizacion": 8,
+        "idSolicitud": 8,
+        "pesoCotizadoKg": 11000,
+        "tarifaKgKm": 2,
+        "valorTotal": 26400000
+      },
+      {
+        "cedulaAnalista": "1000000002",
+        "distanciaEstimadaKm": 460,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "pendiente",
+        "fechaCotizacion": "2026-03-02T14:00:00Z",
+        "fechaVencimiento": "2026-03-04T14:00:00Z",
+        "idCotizacion": 9,
+        "idSolicitud": 9,
+        "pesoCotizadoKg": 4000,
+        "tarifaKgKm": 2,
+        "valorTotal": 3680000
+      },
+      {
+        "cedulaAnalista": "1000000011",
+        "distanciaEstimadaKm": 700,
+        "duracionEstimadaHoras": 12,
+        "estadoCotizacion": "pendiente",
+        "fechaCotizacion": "2026-04-02T14:00:00Z",
+        "fechaVencimiento": "2026-04-04T14:00:00Z",
+        "idCotizacion": 10,
+        "idSolicitud": 10,
+        "pesoCotizadoKg": 3000,
+        "tarifaKgKm": 2,
+        "valorTotal": 4200000
+      }
+    ]
+  },
+  {
+    "test": "Listar pago_proveedor",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "estadoPago": "realizado",
+        "fechaPago": "2026-01-04T15:00:00Z",
+        "idCotizacion": 1,
+        "idPagoProveedor": 1,
+        "nitProveedor": "900000001-1"
+      },
+      {
+        "estadoPago": "realizado",
+        "fechaPago": "2026-02-04T15:00:00Z",
+        "idCotizacion": 2,
+        "idPagoProveedor": 2,
+        "nitProveedor": "900000001-1"
+      },
+      {
+        "estadoPago": "realizado",
+        "fechaPago": "2026-03-04T15:00:00Z",
+        "idCotizacion": 3,
+        "idPagoProveedor": 3,
+        "nitProveedor": "900000002-1"
+      },
+      {
+        "estadoPago": "realizado",
+        "fechaPago": "2026-04-04T15:00:00Z",
+        "idCotizacion": 4,
+        "idPagoProveedor": 4,
+        "nitProveedor": "900000003-1"
+      },
+      {
+        "estadoPago": "realizado",
+        "fechaPago": "2026-05-04T15:00:00Z",
+        "idCotizacion": 5,
+        "idPagoProveedor": 5,
+        "nitProveedor": "900000001-1"
+      },
+      {
+        "estadoPago": "realizado",
+        "fechaPago": "2026-06-04T15:00:00Z",
+        "idCotizacion": 6,
+        "idPagoProveedor": 6,
+        "nitProveedor": "900000002-1"
+      },
+      {
+        "estadoPago": "pendiente",
+        "fechaPago": null,
+        "idCotizacion": 7,
+        "idPagoProveedor": 7,
+        "nitProveedor": "900000001-1"
+      },
+      {
+        "estadoPago": "pendiente",
+        "fechaPago": null,
+        "idCotizacion": 8,
+        "idPagoProveedor": 8,
+        "nitProveedor": "900000003-1"
+      }
+    ]
+  },
+  {
+    "test": "Listar proveedor",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "activo": true,
+        "correoContacto": "empresa1@example.invalid",
+        "direccionSedePrincipal": "Sede sintetica",
+        "fechaRegistro": "2025-02-01T14:00:00Z",
+        "idMunicipio": 1,
+        "nit": "900000001-1",
+        "nombreEmpresa": "Alimentos Andinos",
+        "telefono": "6019000001"
+      },
+      {
+        "activo": true,
+        "correoContacto": "empresa2@example.invalid",
+        "direccionSedePrincipal": "Sede sintetica",
+        "fechaRegistro": "2025-02-01T14:00:00Z",
+        "idMunicipio": 5,
+        "nit": "900000002-1",
+        "nombreEmpresa": "Frio Nacional",
+        "telefono": "6019000002"
+      },
+      {
+        "activo": true,
+        "correoContacto": "empresa3@example.invalid",
+        "direccionSedePrincipal": "Sede sintetica",
+        "fechaRegistro": "2025-02-01T14:00:00Z",
+        "idMunicipio": 7,
+        "nit": "900000003-1",
+        "nombreEmpresa": "Carga Pacifico",
+        "telefono": "6019000003"
+      },
+      {
+        "activo": false,
+        "correoContacto": "empresa4@example.invalid",
+        "direccionSedePrincipal": "Sede sintetica",
+        "fechaRegistro": "2025-02-01T14:00:00Z",
+        "idMunicipio": 9,
+        "nit": "900000004-1",
+        "nombreEmpresa": "Distribuciones Caribe",
+        "telefono": "6019000004"
+      }
+    ]
+  },
+  {
+    "test": "Listar solicitud",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "finalizada",
+        "fechaCreacion": "2026-01-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-01-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-01-05T13:00:00Z",
+        "idBodegaOrigen": 1,
+        "idMunicipioDestino": 5,
+        "idSolicitud": 1,
+        "idTipoCarga": 1,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 12000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "finalizada",
+        "fechaCreacion": "2026-02-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-02-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-02-05T13:00:00Z",
+        "idBodegaOrigen": 1,
+        "idMunicipioDestino": 7,
+        "idSolicitud": 2,
+        "idTipoCarga": 2,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 9000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "finalizada",
+        "fechaCreacion": "2026-03-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-03-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-03-05T13:00:00Z",
+        "idBodegaOrigen": 2,
+        "idMunicipioDestino": 7,
+        "idSolicitud": 3,
+        "idTipoCarga": 2,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 8000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "finalizada",
+        "fechaCreacion": "2026-04-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-04-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-04-05T13:00:00Z",
+        "idBodegaOrigen": 3,
+        "idMunicipioDestino": 9,
+        "idSolicitud": 4,
+        "idTipoCarga": 3,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 15000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "finalizada",
+        "fechaCreacion": "2026-05-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-05-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-05-05T13:00:00Z",
+        "idBodegaOrigen": 1,
+        "idMunicipioDestino": 5,
+        "idSolicitud": 5,
+        "idTipoCarga": 1,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 10000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "finalizada",
+        "fechaCreacion": "2026-06-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-06-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-06-05T13:00:00Z",
+        "idBodegaOrigen": 2,
+        "idMunicipioDestino": 9,
+        "idSolicitud": 6,
+        "idTipoCarga": 4,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 7000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "cotizada",
+        "fechaCreacion": "2026-01-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-01-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-01-05T13:00:00Z",
+        "idBodegaOrigen": 1,
+        "idMunicipioDestino": 7,
+        "idSolicitud": 7,
+        "idTipoCarga": 1,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 6000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "cotizada",
+        "fechaCreacion": "2026-02-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-02-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-02-05T13:00:00Z",
+        "idBodegaOrigen": 3,
+        "idMunicipioDestino": 9,
+        "idSolicitud": 8,
+        "idTipoCarga": 3,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 11000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "pendiente",
+        "fechaCreacion": "2026-03-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-03-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-03-05T13:00:00Z",
+        "idBodegaOrigen": 2,
+        "idMunicipioDestino": 1,
+        "idSolicitud": 9,
+        "idTipoCarga": 2,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 4000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "pendiente",
+        "fechaCreacion": "2026-04-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-04-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-04-05T13:00:00Z",
+        "idBodegaOrigen": 1,
+        "idMunicipioDestino": 5,
+        "idSolicitud": 10,
+        "idTipoCarga": 1,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 3000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "pendiente",
+        "fechaCreacion": "2026-05-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-05-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-05-05T13:00:00Z",
+        "idBodegaOrigen": 3,
+        "idMunicipioDestino": 5,
+        "idSolicitud": 11,
+        "idTipoCarga": 3,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 5000
+      },
+      {
+        "descripcionMercancia": "Mercancia de prueba",
+        "direccionDestino": "Destino sintetico",
+        "estadoSolicitud": "pendiente",
+        "fechaCreacion": "2026-06-01T13:00:00Z",
+        "fechaEntregaEstimada": "2026-06-07T23:00:00Z",
+        "fechaRecoleccionSolicitada": "2026-06-05T13:00:00Z",
+        "idBodegaOrigen": 1,
+        "idMunicipioDestino": 9,
+        "idSolicitud": 12,
+        "idTipoCarga": 1,
+        "observaciones": "TEST: no corresponde a operaciones reales",
+        "pesoCargaKg": 8000
+      }
+    ]
+  },
+  {
+    "test": "Listar tipo_carga",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "activo": true,
+        "codigoCarga": "SEC",
+        "descripcion": "Carga seca",
+        "idTipoCarga": 1,
+        "precioKgKm": 1.8,
+        "requiereRefrigeracion": false
+      },
+      {
+        "activo": true,
+        "codigoCarga": "REF",
+        "descripcion": "Alimentos refrigerados",
+        "idTipoCarga": 2,
+        "precioKgKm": 2.5,
+        "requiereRefrigeracion": true
+      },
+      {
+        "activo": true,
+        "codigoCarga": "GRA",
+        "descripcion": "Granel",
+        "idTipoCarga": 3,
+        "precioKgKm": 1.5,
+        "requiereRefrigeracion": false
+      },
+      {
+        "activo": true,
+        "codigoCarga": "FAR",
+        "descripcion": "Farmaceuticos refrigerados",
+        "idTipoCarga": 4,
+        "precioKgKm": 3.2,
+        "requiereRefrigeracion": true
+      },
+      {
+        "activo": false,
+        "codigoCarga": "INA",
+        "descripcion": "Carga inactiva",
+        "idTipoCarga": 5,
+        "precioKgKm": 1.0,
+        "requiereRefrigeracion": false
+      }
+    ]
+  },
+  {
+    "test": "Listar liquidacion_conductor",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "descuentos": 0,
+        "estadoPago": "pagado",
+        "fechaLiquidacion": "2026-01-08T15:00:00Z",
+        "fechaPago": "2026-01-09T15:00:00Z",
+        "idLiquidacionConductor": 1,
+        "idManifiesto": 1,
+        "porcentajeConductor": 10,
+        "valorBaseCarga": 10000000,
+        "valorComision": 1000000.0,
+        "valorFinal": 1000000.0
+      },
+      {
+        "descuentos": 100000,
+        "estadoPago": "pendiente",
+        "fechaLiquidacion": "2026-02-08T15:00:00Z",
+        "fechaPago": null,
+        "idLiquidacionConductor": 2,
+        "idManifiesto": 2,
+        "porcentajeConductor": 10,
+        "valorBaseCarga": 10000000,
+        "valorComision": 1000000.0,
+        "valorFinal": 900000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pagado",
+        "fechaLiquidacion": "2026-03-08T15:00:00Z",
+        "fechaPago": "2026-03-09T15:00:00Z",
+        "idLiquidacionConductor": 3,
+        "idManifiesto": 3,
+        "porcentajeConductor": 10,
+        "valorBaseCarga": 10000000,
+        "valorComision": 1000000.0,
+        "valorFinal": 1000000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pagado",
+        "fechaLiquidacion": "2026-04-08T15:00:00Z",
+        "fechaPago": "2026-04-09T15:00:00Z",
+        "idLiquidacionConductor": 4,
+        "idManifiesto": 4,
+        "porcentajeConductor": 10,
+        "valorBaseCarga": 10000000,
+        "valorComision": 1000000.0,
+        "valorFinal": 1000000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pendiente",
+        "fechaLiquidacion": "2026-05-08T15:00:00Z",
+        "fechaPago": null,
+        "idLiquidacionConductor": 5,
+        "idManifiesto": 5,
+        "porcentajeConductor": 10,
+        "valorBaseCarga": 10000000,
+        "valorComision": 1000000.0,
+        "valorFinal": 1000000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pendiente",
+        "fechaLiquidacion": "2026-06-08T15:00:00Z",
+        "fechaPago": null,
+        "idLiquidacionConductor": 6,
+        "idManifiesto": 6,
+        "porcentajeConductor": 10,
+        "valorBaseCarga": 10000000,
+        "valorComision": 1000000.0,
+        "valorFinal": 1000000.0
+      }
+    ]
+  },
+  {
+    "test": "Listar liquidacion_semirremolque",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "descuentos": 0,
+        "estadoPago": "pagado",
+        "fechaLiquidacion": "2026-01-08T15:00:00Z",
+        "fechaPago": "2026-01-09T15:00:00Z",
+        "idLiquidacionSemirremolque": 1,
+        "idManifiesto": 1,
+        "porcentajePropietario": 8,
+        "valorBase": 10000000,
+        "valorComision": 800000.0,
+        "valorFinal": 800000.0
+      },
+      {
+        "descuentos": 100000,
+        "estadoPago": "pendiente",
+        "fechaLiquidacion": "2026-02-08T15:00:00Z",
+        "fechaPago": null,
+        "idLiquidacionSemirremolque": 2,
+        "idManifiesto": 2,
+        "porcentajePropietario": 8,
+        "valorBase": 10000000,
+        "valorComision": 800000.0,
+        "valorFinal": 700000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pagado",
+        "fechaLiquidacion": "2026-03-08T15:00:00Z",
+        "fechaPago": "2026-03-09T15:00:00Z",
+        "idLiquidacionSemirremolque": 3,
+        "idManifiesto": 3,
+        "porcentajePropietario": 8,
+        "valorBase": 10000000,
+        "valorComision": 800000.0,
+        "valorFinal": 800000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pagado",
+        "fechaLiquidacion": "2026-04-08T15:00:00Z",
+        "fechaPago": "2026-04-09T15:00:00Z",
+        "idLiquidacionSemirremolque": 4,
+        "idManifiesto": 4,
+        "porcentajePropietario": 8,
+        "valorBase": 10000000,
+        "valorComision": 800000.0,
+        "valorFinal": 800000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pendiente",
+        "fechaLiquidacion": "2026-05-08T15:00:00Z",
+        "fechaPago": null,
+        "idLiquidacionSemirremolque": 5,
+        "idManifiesto": 5,
+        "porcentajePropietario": 8,
+        "valorBase": 10000000,
+        "valorComision": 800000.0,
+        "valorFinal": 800000.0
+      }
+    ]
+  },
+  {
+    "test": "Listar liquidacion_tractocamion",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "descuentos": 0,
+        "estadoPago": "pagado",
+        "fechaLiquidacion": "2026-01-08T15:00:00Z",
+        "fechaPago": "2026-01-09T15:00:00Z",
+        "idLiquidacionTractocamion": 1,
+        "idManifiesto": 1,
+        "porcentajePropietario": 15,
+        "valorBase": 10000000,
+        "valorComision": 1500000.0,
+        "valorFinal": 1500000.0
+      },
+      {
+        "descuentos": 100000,
+        "estadoPago": "pendiente",
+        "fechaLiquidacion": "2026-02-08T15:00:00Z",
+        "fechaPago": null,
+        "idLiquidacionTractocamion": 2,
+        "idManifiesto": 2,
+        "porcentajePropietario": 15,
+        "valorBase": 10000000,
+        "valorComision": 1500000.0,
+        "valorFinal": 1400000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pagado",
+        "fechaLiquidacion": "2026-03-08T15:00:00Z",
+        "fechaPago": "2026-03-09T15:00:00Z",
+        "idLiquidacionTractocamion": 3,
+        "idManifiesto": 3,
+        "porcentajePropietario": 15,
+        "valorBase": 10000000,
+        "valorComision": 1500000.0,
+        "valorFinal": 1500000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pagado",
+        "fechaLiquidacion": "2026-04-08T15:00:00Z",
+        "fechaPago": "2026-04-09T15:00:00Z",
+        "idLiquidacionTractocamion": 4,
+        "idManifiesto": 4,
+        "porcentajePropietario": 15,
+        "valorBase": 10000000,
+        "valorComision": 1500000.0,
+        "valorFinal": 1500000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pendiente",
+        "fechaLiquidacion": "2026-05-08T15:00:00Z",
+        "fechaPago": null,
+        "idLiquidacionTractocamion": 5,
+        "idManifiesto": 5,
+        "porcentajePropietario": 15,
+        "valorBase": 10000000,
+        "valorComision": 1500000.0,
+        "valorFinal": 1500000.0
+      },
+      {
+        "descuentos": 0,
+        "estadoPago": "pendiente",
+        "fechaLiquidacion": "2026-06-08T15:00:00Z",
+        "fechaPago": null,
+        "idLiquidacionTractocamion": 6,
+        "idManifiesto": 6,
+        "porcentajePropietario": 15,
+        "valorBase": 10000000,
+        "valorComision": 1500000.0,
+        "valorFinal": 1500000.0
+      }
+    ]
+  },
+  {
+    "test": "Listar multa",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedulaUsuario": "1000000005",
+        "descripcion": "Multa sintetica",
+        "estadoMulta": "pagada",
+        "fechaImposicion": "2026-01-15",
+        "fechaPago": "2026-02-01T15:00:00Z",
+        "fechaRegistro": "2026-01-15T15:00:00Z",
+        "fechaVencimiento": "2026-02-15",
+        "idMulta": 1,
+        "numeroReferencia": "MUL-TEST-001",
+        "valorMulta": 300000
+      },
+      {
+        "cedulaUsuario": "1000000005",
+        "descripcion": "Multa sintetica",
+        "estadoMulta": "pendiente",
+        "fechaImposicion": "2026-01-15",
+        "fechaPago": null,
+        "fechaRegistro": "2026-01-15T15:00:00Z",
+        "fechaVencimiento": "2026-02-15",
+        "idMulta": 2,
+        "numeroReferencia": "MUL-TEST-002",
+        "valorMulta": 450000
+      },
+      {
+        "cedulaUsuario": "1000000006",
+        "descripcion": "Multa sintetica",
+        "estadoMulta": "pagada",
+        "fechaImposicion": "2026-01-15",
+        "fechaPago": "2026-02-01T15:00:00Z",
+        "fechaRegistro": "2026-01-15T15:00:00Z",
+        "fechaVencimiento": "2026-02-15",
+        "idMulta": 3,
+        "numeroReferencia": "MUL-TEST-003",
+        "valorMulta": 200000
+      },
+      {
+        "cedulaUsuario": "1000000007",
+        "descripcion": "Multa sintetica",
+        "estadoMulta": "pendiente",
+        "fechaImposicion": "2026-01-15",
+        "fechaPago": null,
+        "fechaRegistro": "2026-01-15T15:00:00Z",
+        "fechaVencimiento": "2026-02-15",
+        "idMulta": 4,
+        "numeroReferencia": "MUL-TEST-004",
+        "valorMulta": 500000
+      },
+      {
+        "cedulaUsuario": "1000000009",
+        "descripcion": "Multa sintetica",
+        "estadoMulta": "pendiente",
+        "fechaImposicion": "2026-01-15",
+        "fechaPago": null,
+        "fechaRegistro": "2026-01-15T15:00:00Z",
+        "fechaVencimiento": "2026-02-15",
+        "idMulta": 5,
+        "numeroReferencia": "MUL-TEST-005",
+        "valorMulta": 100000
+      },
+      {
+        "cedulaUsuario": "1000000015",
+        "descripcion": "Multa sintetica",
+        "estadoMulta": "pendiente",
+        "fechaImposicion": "2026-01-15",
+        "fechaPago": null,
+        "fechaRegistro": "2026-01-15T15:00:00Z",
+        "fechaVencimiento": "2026-02-15",
+        "idMulta": 6,
+        "numeroReferencia": "MUL-TEST-006",
+        "valorMulta": 600000
+      }
+    ]
+  },
+  {
+    "test": "Listar salario_base",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedulaConductor": "1000000005",
+        "fechaFinVigencia": "2025-12-31",
+        "fechaInicioVigencia": "2025-01-01",
+        "fechaRegistro": "2025-01-01T14:00:00Z",
+        "idSalario": 1,
+        "valorSalario": 2200000
+      },
+      {
+        "cedulaConductor": "1000000005",
+        "fechaFinVigencia": null,
+        "fechaInicioVigencia": "2026-01-01",
+        "fechaRegistro": "2025-01-01T14:00:00Z",
+        "idSalario": 2,
+        "valorSalario": 2500000
+      },
+      {
+        "cedulaConductor": "1000000006",
+        "fechaFinVigencia": null,
+        "fechaInicioVigencia": "2026-01-01",
+        "fechaRegistro": "2025-01-01T14:00:00Z",
+        "idSalario": 3,
+        "valorSalario": 2300000
+      },
+      {
+        "cedulaConductor": "1000000007",
+        "fechaFinVigencia": null,
+        "fechaInicioVigencia": "2026-01-01",
+        "fechaRegistro": "2025-01-01T14:00:00Z",
+        "idSalario": 4,
+        "valorSalario": 2400000
+      },
+      {
+        "cedulaConductor": "1000000008",
+        "fechaFinVigencia": null,
+        "fechaInicioVigencia": "2026-01-01",
+        "fechaRegistro": "2025-01-01T14:00:00Z",
+        "idSalario": 5,
+        "valorSalario": 2100000
+      },
+      {
+        "cedulaConductor": "1000000009",
+        "fechaFinVigencia": null,
+        "fechaInicioVigencia": "2026-01-01",
+        "fechaRegistro": "2025-01-01T14:00:00Z",
+        "idSalario": 6,
+        "valorSalario": 2600000
+      },
+      {
+        "cedulaConductor": "1000000015",
+        "fechaFinVigencia": null,
+        "fechaInicioVigencia": "2026-01-01",
+        "fechaRegistro": "2025-01-01T14:00:00Z",
+        "idSalario": 7,
+        "valorSalario": 2000000
+      }
+    ]
+  },
+  {
+    "test": "Listar arriendo_semirremolque",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "estadoPago": "pagado",
+        "fechaFin": "2026-01-05",
+        "fechaInicio": "2026-01-01",
+        "fechaPago": "2026-01-06T15:00:00Z",
+        "idArriendoSemirremolque": 1,
+        "periodicidad": "por_viaje",
+        "placaSemirremolque": "SRM001",
+        "valorArriendo": 550000
+      },
+      {
+        "estadoPago": "pendiente",
+        "fechaFin": "2026-02-05",
+        "fechaInicio": "2026-02-01",
+        "fechaPago": null,
+        "idArriendoSemirremolque": 2,
+        "periodicidad": "por_viaje",
+        "placaSemirremolque": "SRM001",
+        "valorArriendo": 600000
+      },
+      {
+        "estadoPago": "pagado",
+        "fechaFin": "2026-03-05",
+        "fechaInicio": "2026-03-01",
+        "fechaPago": "2026-03-06T15:00:00Z",
+        "idArriendoSemirremolque": 3,
+        "periodicidad": "por_viaje",
+        "placaSemirremolque": "SRM002",
+        "valorArriendo": 650000
+      },
+      {
+        "estadoPago": "pagado",
+        "fechaFin": "2026-04-05",
+        "fechaInicio": "2026-04-01",
+        "fechaPago": "2026-04-06T15:00:00Z",
+        "idArriendoSemirremolque": 4,
+        "periodicidad": "por_viaje",
+        "placaSemirremolque": "SRM003",
+        "valorArriendo": 700000
+      },
+      {
+        "estadoPago": "pendiente",
+        "fechaFin": "2026-05-05",
+        "fechaInicio": "2026-05-01",
+        "fechaPago": null,
+        "idArriendoSemirremolque": 5,
+        "periodicidad": "por_viaje",
+        "placaSemirremolque": "SRM004",
+        "valorArriendo": 750000
+      },
+      {
+        "estadoPago": "pagado",
+        "fechaFin": "2026-06-05",
+        "fechaInicio": "2026-06-01",
+        "fechaPago": "2026-06-06T15:00:00Z",
+        "idArriendoSemirremolque": 6,
+        "periodicidad": "por_viaje",
+        "placaSemirremolque": "SRM005",
+        "valorArriendo": 800000
+      },
+      {
+        "estadoPago": "pendiente",
+        "fechaFin": "2026-07-05",
+        "fechaInicio": "2026-07-01",
+        "fechaPago": null,
+        "idArriendoSemirremolque": 7,
+        "periodicidad": "por_viaje",
+        "placaSemirremolque": "SRM006",
+        "valorArriendo": 850000
+      }
+    ]
+  },
+  {
+    "test": "Listar arriendo_tractocamion",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "estadoPago": "pagado",
+        "fechaFin": "2026-01-05",
+        "fechaInicio": "2026-01-01",
+        "fechaPago": "2026-01-06T15:00:00Z",
+        "idArriendoTractocamion": 1,
+        "periodicidad": "por_viaje",
+        "placaTractocamion": "TRK001",
+        "valorArriendo": 1100000
+      },
+      {
+        "estadoPago": "pendiente",
+        "fechaFin": "2026-02-05",
+        "fechaInicio": "2026-02-01",
+        "fechaPago": null,
+        "idArriendoTractocamion": 2,
+        "periodicidad": "por_viaje",
+        "placaTractocamion": "TRK001",
+        "valorArriendo": 1200000
+      },
+      {
+        "estadoPago": "pagado",
+        "fechaFin": "2026-03-05",
+        "fechaInicio": "2026-03-01",
+        "fechaPago": "2026-03-06T15:00:00Z",
+        "idArriendoTractocamion": 3,
+        "periodicidad": "por_viaje",
+        "placaTractocamion": "TRK002",
+        "valorArriendo": 1300000
+      },
+      {
+        "estadoPago": "pagado",
+        "fechaFin": "2026-04-05",
+        "fechaInicio": "2026-04-01",
+        "fechaPago": "2026-04-06T15:00:00Z",
+        "idArriendoTractocamion": 4,
+        "periodicidad": "por_viaje",
+        "placaTractocamion": "TRK003",
+        "valorArriendo": 1400000
+      },
+      {
+        "estadoPago": "pendiente",
+        "fechaFin": "2026-05-05",
+        "fechaInicio": "2026-05-01",
+        "fechaPago": null,
+        "idArriendoTractocamion": 5,
+        "periodicidad": "por_viaje",
+        "placaTractocamion": "TRK004",
+        "valorArriendo": 1500000
+      },
+      {
+        "estadoPago": "pagado",
+        "fechaFin": "2026-06-05",
+        "fechaInicio": "2026-06-01",
+        "fechaPago": "2026-06-06T15:00:00Z",
+        "idArriendoTractocamion": 6,
+        "periodicidad": "por_viaje",
+        "placaTractocamion": "TRK005",
+        "valorArriendo": 1600000
+      },
+      {
+        "estadoPago": "pendiente",
+        "fechaFin": "2026-07-05",
+        "fechaInicio": "2026-07-01",
+        "fechaPago": null,
+        "idArriendoTractocamion": 7,
+        "periodicidad": "por_viaje",
+        "placaTractocamion": "TRK006",
+        "valorArriendo": 1700000
+      }
+    ]
+  },
+  {
+    "test": "Listar semirremolque",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "alturaAcoplamientoMm": 1250,
+        "anioFabricacion": 2021,
+        "capacidadCargaKg": 25000,
+        "cedulaPropietario": "1000000009",
+        "diametroPernoReyPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Utility",
+        "modelo": "Serie X",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-S-001",
+        "pesoVacioKg": 7000,
+        "placa": "SRM001",
+        "refrigerado": false,
+        "tipoSemirremolque": "plataforma"
+      },
+      {
+        "alturaAcoplamientoMm": 1250,
+        "anioFabricacion": 2022,
+        "capacidadCargaKg": 25000,
+        "cedulaPropietario": "1000000009",
+        "diametroPernoReyPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Utility",
+        "modelo": "Serie X",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-S-002",
+        "pesoVacioKg": 7000,
+        "placa": "SRM002",
+        "refrigerado": true,
+        "tipoSemirremolque": "refrigerado"
+      },
+      {
+        "alturaAcoplamientoMm": 1250,
+        "anioFabricacion": 2023,
+        "capacidadCargaKg": 25000,
+        "cedulaPropietario": "1000000010",
+        "diametroPernoReyPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Utility",
+        "modelo": "Serie X",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-S-003",
+        "pesoVacioKg": 7000,
+        "placa": "SRM003",
+        "refrigerado": false,
+        "tipoSemirremolque": "plataforma"
+      },
+      {
+        "alturaAcoplamientoMm": 1250,
+        "anioFabricacion": 2024,
+        "capacidadCargaKg": 25000,
+        "cedulaPropietario": "1000000016",
+        "diametroPernoReyPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Utility",
+        "modelo": "Serie X",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-S-004",
+        "pesoVacioKg": 7000,
+        "placa": "SRM004",
+        "refrigerado": true,
+        "tipoSemirremolque": "refrigerado"
+      },
+      {
+        "alturaAcoplamientoMm": 1250,
+        "anioFabricacion": 2020,
+        "capacidadCargaKg": 25000,
+        "cedulaPropietario": "1000000017",
+        "diametroPernoReyPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Utility",
+        "modelo": "Serie X",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-S-005",
+        "pesoVacioKg": 7000,
+        "placa": "SRM005",
+        "refrigerado": false,
+        "tipoSemirremolque": "plataforma"
+      },
+      {
+        "alturaAcoplamientoMm": 1250,
+        "anioFabricacion": 2021,
+        "capacidadCargaKg": 25000,
+        "cedulaPropietario": "1000000017",
+        "diametroPernoReyPulg": 2,
+        "estadoOperativo": "mantenimiento",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Utility",
+        "modelo": "Serie X",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-S-006",
+        "pesoVacioKg": 7000,
+        "placa": "SRM006",
+        "refrigerado": false,
+        "tipoSemirremolque": "plataforma"
+      }
+    ]
+  },
+  {
+    "test": "Listar tractocamion",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "alturaQuintaRuedaMm": 1250,
+        "anioFabricacion": 2021,
+        "capacidadArrastreKg": 30000,
+        "capacidadCombustibleGal": 200,
+        "capacidadQuintaRuedaKg": 20000,
+        "cedulaPropietario": "1000000009",
+        "cilindrajeCc": 12000,
+        "diametroQuintaRuedaPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Kenworth",
+        "modelo": "T680",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-T-001",
+        "pesoVacioKg": 8500,
+        "placa": "TRK001"
+      },
+      {
+        "alturaQuintaRuedaMm": 1250,
+        "anioFabricacion": 2022,
+        "capacidadArrastreKg": 30000,
+        "capacidadCombustibleGal": 200,
+        "capacidadQuintaRuedaKg": 20000,
+        "cedulaPropietario": "1000000009",
+        "cilindrajeCc": 12000,
+        "diametroQuintaRuedaPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Freightliner",
+        "modelo": "T680",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-T-002",
+        "pesoVacioKg": 8500,
+        "placa": "TRK002"
+      },
+      {
+        "alturaQuintaRuedaMm": 1250,
+        "anioFabricacion": 2023,
+        "capacidadArrastreKg": 30000,
+        "capacidadCombustibleGal": 200,
+        "capacidadQuintaRuedaKg": 20000,
+        "cedulaPropietario": "1000000010",
+        "cilindrajeCc": 12000,
+        "diametroQuintaRuedaPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Kenworth",
+        "modelo": "T680",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-T-003",
+        "pesoVacioKg": 8500,
+        "placa": "TRK003"
+      },
+      {
+        "alturaQuintaRuedaMm": 1250,
+        "anioFabricacion": 2024,
+        "capacidadArrastreKg": 30000,
+        "capacidadCombustibleGal": 200,
+        "capacidadQuintaRuedaKg": 20000,
+        "cedulaPropietario": "1000000010",
+        "cilindrajeCc": 12000,
+        "diametroQuintaRuedaPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Freightliner",
+        "modelo": "T680",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-T-004",
+        "pesoVacioKg": 8500,
+        "placa": "TRK004"
+      },
+      {
+        "alturaQuintaRuedaMm": 1250,
+        "anioFabricacion": 2020,
+        "capacidadArrastreKg": 30000,
+        "capacidadCombustibleGal": 200,
+        "capacidadQuintaRuedaKg": 20000,
+        "cedulaPropietario": "1000000016",
+        "cilindrajeCc": 12000,
+        "diametroQuintaRuedaPulg": 2,
+        "estadoOperativo": "disponible",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Kenworth",
+        "modelo": "T680",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-T-005",
+        "pesoVacioKg": 8500,
+        "placa": "TRK005"
+      },
+      {
+        "alturaQuintaRuedaMm": 1250,
+        "anioFabricacion": 2021,
+        "capacidadArrastreKg": 30000,
+        "capacidadCombustibleGal": 200,
+        "capacidadQuintaRuedaKg": 20000,
+        "cedulaPropietario": "1000000017",
+        "cilindrajeCc": 12000,
+        "diametroQuintaRuedaPulg": 2,
+        "estadoOperativo": "mantenimiento",
+        "fechaRegistro": "2025-03-01T14:00:00Z",
+        "marca": "Freightliner",
+        "modelo": "T680",
+        "numeroEjes": 3,
+        "numeroLicenciaTransito": "TRANS-T-006",
+        "pesoVacioKg": 8500,
+        "placa": "TRK006"
+      }
+    ]
+  },
+  {
+    "test": "Listar admin",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedula": "1000000003",
+        "fechaAsignacion": "2025-01-10T14:00:00Z"
+      },
+      {
+        "cedula": "1000000012",
+        "fechaAsignacion": "2025-01-10T14:00:00Z"
+      }
+    ]
+  },
+  {
+    "test": "Listar analista",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedula": "1000000002",
+        "fechaAsignacion": "2025-01-10T14:00:00Z"
+      },
+      {
+        "cedula": "1000000011",
+        "fechaAsignacion": "2025-01-10T14:00:00Z"
+      }
+    ]
+  },
+  {
+    "test": "Listar conductor",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "categoriaLicencia": "C3",
+        "cedula": "1000000005",
+        "estadoHabilitacion": "habilitado",
+        "fechaVencimientoLicencia": "2028-12-31",
+        "numeroLicencia": "LIC-005"
+      },
+      {
+        "categoriaLicencia": "C3",
+        "cedula": "1000000006",
+        "estadoHabilitacion": "habilitado",
+        "fechaVencimientoLicencia": "2028-12-31",
+        "numeroLicencia": "LIC-006"
+      },
+      {
+        "categoriaLicencia": "C3",
+        "cedula": "1000000007",
+        "estadoHabilitacion": "habilitado",
+        "fechaVencimientoLicencia": "2028-12-31",
+        "numeroLicencia": "LIC-007"
+      },
+      {
+        "categoriaLicencia": "C3",
+        "cedula": "1000000008",
+        "estadoHabilitacion": "habilitado",
+        "fechaVencimientoLicencia": "2028-12-31",
+        "numeroLicencia": "LIC-008"
+      },
+      {
+        "categoriaLicencia": "C3",
+        "cedula": "1000000009",
+        "estadoHabilitacion": "habilitado",
+        "fechaVencimientoLicencia": "2028-12-31",
+        "numeroLicencia": "LIC-009"
+      },
+      {
+        "categoriaLicencia": "C3",
+        "cedula": "1000000015",
+        "estadoHabilitacion": "suspendido",
+        "fechaVencimientoLicencia": "2028-12-31",
+        "numeroLicencia": "LIC-015"
+      }
+    ]
+  },
+  {
+    "test": "Listar gerente",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedula": "1000000004",
+        "estadoVinculacion": "vigente",
+        "fechaVinculacion": "2025-01-10T14:00:00Z"
+      },
+      {
+        "cedula": "1000000013",
+        "estadoVinculacion": "vigente",
+        "fechaVinculacion": "2025-01-10T14:00:00Z"
+      },
+      {
+        "cedula": "1000000014",
+        "estadoVinculacion": "vigente",
+        "fechaVinculacion": "2025-01-10T14:00:00Z"
+      }
+    ]
+  },
+  {
+    "test": "Listar gestor_rutas",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedula": "1000000018",
+        "fechaAsignacion": "2025-01-10T14:00:00Z"
+      }
+    ]
+  },
+  {
+    "test": "Listar propietario",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedula": "1000000009",
+        "fechaRegistro": "2025-01-10T14:00:00Z"
+      },
+      {
+        "cedula": "1000000010",
+        "fechaRegistro": "2025-01-10T14:00:00Z"
+      },
+      {
+        "cedula": "1000000016",
+        "fechaRegistro": "2025-01-10T14:00:00Z"
+      },
+      {
+        "cedula": "1000000017",
+        "fechaRegistro": "2025-01-10T14:00:00Z"
+      }
+    ]
+  },
+  {
+    "test": "Listar sudo",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedula": "1000000001",
+        "fechaAsignacion": "2025-01-10T14:00:00Z"
+      }
+    ]
+  },
+  {
+    "test": "Listar telefono",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedula": "1000000001",
+        "codigo": "+57",
+        "telefono": "3009000001"
+      },
+      {
+        "cedula": "1000000002",
+        "codigo": "+57",
+        "telefono": "3009000002"
+      },
+      {
+        "cedula": "1000000003",
+        "codigo": "+57",
+        "telefono": "3009000003"
+      },
+      {
+        "cedula": "1000000004",
+        "codigo": "+57",
+        "telefono": "3009000004"
+      },
+      {
+        "cedula": "1000000005",
+        "codigo": "+57",
+        "telefono": "3009000005"
+      },
+      {
+        "cedula": "1000000006",
+        "codigo": "+57",
+        "telefono": "3009000006"
+      },
+      {
+        "cedula": "1000000007",
+        "codigo": "+57",
+        "telefono": "3009000007"
+      },
+      {
+        "cedula": "1000000008",
+        "codigo": "+57",
+        "telefono": "3009000008"
+      },
+      {
+        "cedula": "1000000009",
+        "codigo": "+57",
+        "telefono": "3009000009"
+      },
+      {
+        "cedula": "1000000010",
+        "codigo": "+57",
+        "telefono": "3009000010"
+      },
+      {
+        "cedula": "1000000011",
+        "codigo": "+57",
+        "telefono": "3009000011"
+      },
+      {
+        "cedula": "1000000012",
+        "codigo": "+57",
+        "telefono": "3009000012"
+      },
+      {
+        "cedula": "1000000013",
+        "codigo": "+57",
+        "telefono": "3009000013"
+      },
+      {
+        "cedula": "1000000014",
+        "codigo": "+57",
+        "telefono": "3009000014"
+      },
+      {
+        "cedula": "1000000015",
+        "codigo": "+57",
+        "telefono": "3009000015"
+      },
+      {
+        "cedula": "1000000016",
+        "codigo": "+57",
+        "telefono": "3009000016"
+      },
+      {
+        "cedula": "1000000017",
+        "codigo": "+57",
+        "telefono": "3009000017"
+      },
+      {
+        "cedula": "1000000018",
+        "codigo": "+57",
+        "telefono": "3009000018"
+      },
+      {
+        "cedula": "1000000001",
+        "codigo": "+57",
+        "telefono": "3109000001"
+      },
+      {
+        "cedula": "1000000003",
+        "codigo": "+57",
+        "telefono": "3109000002"
+      }
+    ]
+  },
+  {
+    "test": "Listar usuario",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "activo": true,
+        "apellidos": "Torres",
+        "cedula": "1000000001",
+        "correo": "prueba01@example.invalid",
+        "direccion": "Direccion sintetica 1",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1981-05-15",
+        "idMunicipio": 1,
+        "nombres": "Ana"
+      },
+      {
+        "activo": true,
+        "apellidos": "Moreno",
+        "cedula": "1000000002",
+        "correo": "prueba02@example.invalid",
+        "direccion": "Direccion sintetica 2",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1982-05-15",
+        "idMunicipio": 1,
+        "nombres": "Luis"
+      },
+      {
+        "activo": true,
+        "apellidos": "Rojas",
+        "cedula": "1000000003",
+        "correo": "prueba03@example.invalid",
+        "direccion": "Direccion sintetica 3",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1983-05-15",
+        "idMunicipio": 5,
+        "nombres": "Carlos"
+      },
+      {
+        "activo": true,
+        "apellidos": "Diaz",
+        "cedula": "1000000004",
+        "correo": "prueba04@example.invalid",
+        "direccion": "Direccion sintetica 4",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1984-05-15",
+        "idMunicipio": 7,
+        "nombres": "Maria"
+      },
+      {
+        "activo": true,
+        "apellidos": "Vargas",
+        "cedula": "1000000005",
+        "correo": "prueba05@example.invalid",
+        "direccion": "Direccion sintetica 5",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1985-05-15",
+        "idMunicipio": 1,
+        "nombres": "Pedro"
+      },
+      {
+        "activo": true,
+        "apellidos": "Gomez",
+        "cedula": "1000000006",
+        "correo": "prueba06@example.invalid",
+        "direccion": "Direccion sintetica 6",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1986-05-15",
+        "idMunicipio": 5,
+        "nombres": "Laura"
+      },
+      {
+        "activo": true,
+        "apellidos": "Castro",
+        "cedula": "1000000007",
+        "correo": "prueba07@example.invalid",
+        "direccion": "Direccion sintetica 7",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1987-05-15",
+        "idMunicipio": 7,
+        "nombres": "Jorge"
+      },
+      {
+        "activo": true,
+        "apellidos": "Ramirez",
+        "cedula": "1000000008",
+        "correo": "prueba08@example.invalid",
+        "direccion": "Direccion sintetica 8",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1988-05-15",
+        "idMunicipio": 9,
+        "nombres": "Sofia"
+      },
+      {
+        "activo": true,
+        "apellidos": "Perez",
+        "cedula": "1000000009",
+        "correo": "prueba09@example.invalid",
+        "direccion": "Direccion sintetica 9",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1989-05-15",
+        "idMunicipio": 1,
+        "nombres": "Diego"
+      },
+      {
+        "activo": true,
+        "apellidos": "Ruiz",
+        "cedula": "1000000010",
+        "correo": "prueba10@example.invalid",
+        "direccion": "Direccion sintetica 10",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1990-05-15",
+        "idMunicipio": 5,
+        "nombres": "Elena"
+      },
+      {
+        "activo": true,
+        "apellidos": "Lopez",
+        "cedula": "1000000011",
+        "correo": "prueba11@example.invalid",
+        "direccion": "Direccion sintetica 11",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1991-05-15",
+        "idMunicipio": 1,
+        "nombres": "Camila"
+      },
+      {
+        "activo": true,
+        "apellidos": "Silva",
+        "cedula": "1000000012",
+        "correo": "prueba12@example.invalid",
+        "direccion": "Direccion sintetica 12",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1992-05-15",
+        "idMunicipio": 7,
+        "nombres": "Andres"
+      },
+      {
+        "activo": true,
+        "apellidos": "Ortiz",
+        "cedula": "1000000013",
+        "correo": "prueba13@example.invalid",
+        "direccion": "Direccion sintetica 13",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1993-05-15",
+        "idMunicipio": 9,
+        "nombres": "Natalia"
+      },
+      {
+        "activo": true,
+        "apellidos": "Reyes",
+        "cedula": "1000000014",
+        "correo": "prueba14@example.invalid",
+        "direccion": "Direccion sintetica 14",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1994-05-15",
+        "idMunicipio": 1,
+        "nombres": "Felipe"
+      },
+      {
+        "activo": true,
+        "apellidos": "Mora",
+        "cedula": "1000000015",
+        "correo": "prueba15@example.invalid",
+        "direccion": "Direccion sintetica 15",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1995-05-15",
+        "idMunicipio": 5,
+        "nombres": "Daniela"
+      },
+      {
+        "activo": true,
+        "apellidos": "Leon",
+        "cedula": "1000000016",
+        "correo": "prueba16@example.invalid",
+        "direccion": "Direccion sintetica 16",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1996-05-15",
+        "idMunicipio": 7,
+        "nombres": "Ricardo"
+      },
+      {
+        "activo": true,
+        "apellidos": "Mejia",
+        "cedula": "1000000017",
+        "correo": "prueba17@example.invalid",
+        "direccion": "Direccion sintetica 17",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1997-05-15",
+        "idMunicipio": 1,
+        "nombres": "Paula"
+      },
+      {
+        "activo": false,
+        "apellidos": "Gil",
+        "cedula": "1000000018",
+        "correo": "prueba18@example.invalid",
+        "direccion": "Direccion sintetica 18",
+        "fechaCreacion": "2025-01-10T14:00:00Z",
+        "fechaNacimiento": "1980-05-15",
+        "idMunicipio": 9,
+        "nombres": "Oscar"
+      }
+    ]
+  },
+  {
+    "test": "Listar manifiesto",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "cedulaAdmin": "1000000003",
+        "cedulaConductor": "1000000005",
+        "estadoManifiesto": "finalizado",
+        "fechaCreacion": "2026-01-04T16:00:00Z",
+        "fechaFinalizacion": "2026-01-07T23:00:00Z",
+        "fechaInicio": "2026-01-05T13:00:00Z",
+        "idManifiesto": 1,
+        "idPagoProveedor": 1,
+        "idRuta": 1,
+        "numeroManifiestoRndc": "RNDC-TEST-0001",
+        "placaSemirremolque": "SRM001",
+        "placaTractocamion": "TRK001"
+      },
+      {
+        "cedulaAdmin": "1000000012",
+        "cedulaConductor": "1000000006",
+        "estadoManifiesto": "finalizado",
+        "fechaCreacion": "2026-02-04T16:00:00Z",
+        "fechaFinalizacion": "2026-02-07T23:00:00Z",
+        "fechaInicio": "2026-02-05T13:00:00Z",
+        "idManifiesto": 2,
+        "idPagoProveedor": 2,
+        "idRuta": 4,
+        "numeroManifiestoRndc": "RNDC-TEST-0002",
+        "placaSemirremolque": "SRM002",
+        "placaTractocamion": "TRK001"
+      },
+      {
+        "cedulaAdmin": "1000000003",
+        "cedulaConductor": "1000000005",
+        "estadoManifiesto": "finalizado",
+        "fechaCreacion": "2026-03-04T16:00:00Z",
+        "fechaFinalizacion": "2026-03-07T23:00:00Z",
+        "fechaInicio": "2026-03-05T13:00:00Z",
+        "idManifiesto": 3,
+        "idPagoProveedor": 3,
+        "idRuta": 2,
+        "numeroManifiestoRndc": "RNDC-TEST-0003",
+        "placaSemirremolque": "SRM002",
+        "placaTractocamion": "TRK002"
+      },
+      {
+        "cedulaAdmin": "1000000012",
+        "cedulaConductor": "1000000007",
+        "estadoManifiesto": "finalizado",
+        "fechaCreacion": "2026-04-04T16:00:00Z",
+        "fechaFinalizacion": "2026-04-07T23:00:00Z",
+        "fechaInicio": "2026-04-05T13:00:00Z",
+        "idManifiesto": 4,
+        "idPagoProveedor": 4,
+        "idRuta": 3,
+        "numeroManifiestoRndc": "RNDC-TEST-0004",
+        "placaSemirremolque": "SRM003",
+        "placaTractocamion": "TRK003"
+      },
+      {
+        "cedulaAdmin": "1000000003",
+        "cedulaConductor": "1000000008",
+        "estadoManifiesto": "finalizado",
+        "fechaCreacion": "2026-05-04T16:00:00Z",
+        "fechaFinalizacion": "2026-05-07T23:00:00Z",
+        "fechaInicio": "2026-05-05T13:00:00Z",
+        "idManifiesto": 5,
+        "idPagoProveedor": 5,
+        "idRuta": 1,
+        "numeroManifiestoRndc": "RNDC-TEST-0005",
+        "placaSemirremolque": "SRM004",
+        "placaTractocamion": "TRK004"
+      },
+      {
+        "cedulaAdmin": "1000000012",
+        "cedulaConductor": "1000000009",
+        "estadoManifiesto": "finalizado",
+        "fechaCreacion": "2026-06-04T16:00:00Z",
+        "fechaFinalizacion": "2026-06-07T23:00:00Z",
+        "fechaInicio": "2026-06-05T13:00:00Z",
+        "idManifiesto": 6,
+        "idPagoProveedor": 6,
+        "idRuta": 5,
+        "numeroManifiestoRndc": "RNDC-TEST-0006",
+        "placaSemirremolque": "SRM004",
+        "placaTractocamion": "TRK005"
+      }
+    ]
+  },
+  {
+    "test": "Listar ruta",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "algoritmoUtilizado": "dijkstra",
+        "costoEstimado": 1260000,
+        "distanciaTotalKm": 420,
+        "estadoRuta": "disponible",
+        "fechaCalculo": "2026-01-01T13:00:00Z",
+        "geometriaJson": null,
+        "idMunicipioDestino": 5,
+        "idMunicipioOrigen": 1,
+        "idRuta": 1,
+        "tiempoEstimadoMin": 630.0,
+        "versionGrafo": "test-v1"
+      },
+      {
+        "algoritmoUtilizado": "dijkstra",
+        "costoEstimado": 1245000,
+        "distanciaTotalKm": 415,
+        "estadoRuta": "disponible",
+        "fechaCalculo": "2026-01-01T13:00:00Z",
+        "geometriaJson": null,
+        "idMunicipioDestino": 7,
+        "idMunicipioOrigen": 5,
+        "idRuta": 2,
+        "tiempoEstimadoMin": 622.5,
+        "versionGrafo": "test-v1"
+      },
+      {
+        "algoritmoUtilizado": "dijkstra",
+        "costoEstimado": 3600000,
+        "distanciaTotalKm": 1200,
+        "estadoRuta": "disponible",
+        "fechaCalculo": "2026-01-01T13:00:00Z",
+        "geometriaJson": null,
+        "idMunicipioDestino": 9,
+        "idMunicipioOrigen": 7,
+        "idRuta": 3,
+        "tiempoEstimadoMin": 1800.0,
+        "versionGrafo": "test-v1"
+      },
+      {
+        "algoritmoUtilizado": "dijkstra",
+        "costoEstimado": 1380000,
+        "distanciaTotalKm": 460,
+        "estadoRuta": "disponible",
+        "fechaCalculo": "2026-01-01T13:00:00Z",
+        "geometriaJson": null,
+        "idMunicipioDestino": 7,
+        "idMunicipioOrigen": 1,
+        "idRuta": 4,
+        "tiempoEstimadoMin": 690.0,
+        "versionGrafo": "test-v1"
+      },
+      {
+        "algoritmoUtilizado": "dijkstra",
+        "costoEstimado": 2100000,
+        "distanciaTotalKm": 700,
+        "estadoRuta": "disponible",
+        "fechaCalculo": "2026-01-01T13:00:00Z",
+        "geometriaJson": null,
+        "idMunicipioDestino": 9,
+        "idMunicipioOrigen": 5,
+        "idRuta": 5,
+        "tiempoEstimadoMin": 1050.0,
+        "versionGrafo": "test-v1"
+      },
+      {
+        "algoritmoUtilizado": "dijkstra",
+        "costoEstimado": 75000,
+        "distanciaTotalKm": 25,
+        "estadoRuta": "inactiva",
+        "fechaCalculo": "2026-01-01T13:00:00Z",
+        "geometriaJson": null,
+        "idMunicipioDestino": 2,
+        "idMunicipioOrigen": 1,
+        "idRuta": 6,
+        "tiempoEstimadoMin": 37.5,
+        "versionGrafo": "test-v1"
+      }
+    ]
+  },
+  {
+    "test": "Listar ruta_segmento",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "costoEstimadoSegmento": 630000,
+        "distanciaSegmentoKm": 210.0,
+        "idCarreteraNeo4j": "TEST-R1-S1",
+        "idRuta": 1,
+        "ordenSegmento": 1,
+        "tiempoEstimadoMin": 315.0
+      },
+      {
+        "costoEstimadoSegmento": 630000,
+        "distanciaSegmentoKm": 210.0,
+        "idCarreteraNeo4j": "TEST-R1-S2",
+        "idRuta": 1,
+        "ordenSegmento": 2,
+        "tiempoEstimadoMin": 315.0
+      },
+      {
+        "costoEstimadoSegmento": 622500,
+        "distanciaSegmentoKm": 207.5,
+        "idCarreteraNeo4j": "TEST-R2-S1",
+        "idRuta": 2,
+        "ordenSegmento": 1,
+        "tiempoEstimadoMin": 311.25
+      },
+      {
+        "costoEstimadoSegmento": 622500,
+        "distanciaSegmentoKm": 207.5,
+        "idCarreteraNeo4j": "TEST-R2-S2",
+        "idRuta": 2,
+        "ordenSegmento": 2,
+        "tiempoEstimadoMin": 311.25
+      },
+      {
+        "costoEstimadoSegmento": 1800000,
+        "distanciaSegmentoKm": 600.0,
+        "idCarreteraNeo4j": "TEST-R3-S1",
+        "idRuta": 3,
+        "ordenSegmento": 1,
+        "tiempoEstimadoMin": 900.0
+      },
+      {
+        "costoEstimadoSegmento": 1800000,
+        "distanciaSegmentoKm": 600.0,
+        "idCarreteraNeo4j": "TEST-R3-S2",
+        "idRuta": 3,
+        "ordenSegmento": 2,
+        "tiempoEstimadoMin": 900.0
+      },
+      {
+        "costoEstimadoSegmento": 690000,
+        "distanciaSegmentoKm": 230.0,
+        "idCarreteraNeo4j": "TEST-R4-S1",
+        "idRuta": 4,
+        "ordenSegmento": 1,
+        "tiempoEstimadoMin": 345.0
+      },
+      {
+        "costoEstimadoSegmento": 690000,
+        "distanciaSegmentoKm": 230.0,
+        "idCarreteraNeo4j": "TEST-R4-S2",
+        "idRuta": 4,
+        "ordenSegmento": 2,
+        "tiempoEstimadoMin": 345.0
+      },
+      {
+        "costoEstimadoSegmento": 1050000,
+        "distanciaSegmentoKm": 350.0,
+        "idCarreteraNeo4j": "TEST-R5-S1",
+        "idRuta": 5,
+        "ordenSegmento": 1,
+        "tiempoEstimadoMin": 525.0
+      },
+      {
+        "costoEstimadoSegmento": 1050000,
+        "distanciaSegmentoKm": 350.0,
+        "idCarreteraNeo4j": "TEST-R5-S2",
+        "idRuta": 5,
+        "ordenSegmento": 2,
+        "tiempoEstimadoMin": 525.0
+      },
+      {
+        "costoEstimadoSegmento": 37500,
+        "distanciaSegmentoKm": 12.5,
+        "idCarreteraNeo4j": "TEST-R6-S1",
+        "idRuta": 6,
+        "ordenSegmento": 1,
+        "tiempoEstimadoMin": 18.75
+      },
+      {
+        "costoEstimadoSegmento": 37500,
+        "distanciaSegmentoKm": 12.5,
+        "idCarreteraNeo4j": "TEST-R6-S2",
+        "idRuta": 6,
+        "ordenSegmento": 2,
+        "tiempoEstimadoMin": 18.75
+      }
+    ]
+  },
+  {
+    "test": "Listar departamento",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "idDepartamento": 1,
+        "nombre": "Bogota D.C."
+      },
+      {
+        "idDepartamento": 2,
+        "nombre": "Cundinamarca"
+      },
+      {
+        "idDepartamento": 3,
+        "nombre": "Antioquia"
+      },
+      {
+        "idDepartamento": 4,
+        "nombre": "Valle del Cauca"
+      },
+      {
+        "idDepartamento": 5,
+        "nombre": "Atlantico"
+      }
+    ]
+  },
+  {
+    "test": "Listar municipio",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "idDepartamento": 1,
+        "idMunicipio": 1,
+        "nombre": "Bogota"
+      },
+      {
+        "idDepartamento": 2,
+        "idMunicipio": 2,
+        "nombre": "Soacha"
+      },
+      {
+        "idDepartamento": 2,
+        "idMunicipio": 3,
+        "nombre": "Funza"
+      },
+      {
+        "idDepartamento": 2,
+        "idMunicipio": 4,
+        "nombre": "Mosquera"
+      },
+      {
+        "idDepartamento": 3,
+        "idMunicipio": 5,
+        "nombre": "Medellin"
+      },
+      {
+        "idDepartamento": 3,
+        "idMunicipio": 6,
+        "nombre": "Rionegro"
+      },
+      {
+        "idDepartamento": 4,
+        "idMunicipio": 7,
+        "nombre": "Cali"
+      },
+      {
+        "idDepartamento": 4,
+        "idMunicipio": 8,
+        "nombre": "Palmira"
+      },
+      {
+        "idDepartamento": 5,
+        "idMunicipio": 9,
+        "nombre": "Barranquilla"
+      },
+      {
+        "idDepartamento": 2,
+        "idMunicipio": 10,
+        "nombre": "Facatativa"
+      }
+    ]
+  },
+  {
+    "test": "Auditoria no admite POST",
+    "passed": true,
+    "status": 405,
+    "expected": 405,
+    "response": {
+      "timestamp": "2026-12-01T21:18:41.097Z",
+      "status": 405,
+      "error": "Method Not Allowed",
+      "path": "/auditorias/usuario"
+    }
+  },
+  {
+    "test": "Paginacion limitada",
+    "passed": true,
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "Revisa los campos y sus tipos de datos",
+      "codigo": "ENTRADA_INVALIDA"
+    }
+  },
+  {
+    "test": "Clave compuesta",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "costoEstimadoSegmento": 630000,
+      "distanciaSegmentoKm": 210.0,
+      "idCarreteraNeo4j": "TEST-R1-S1",
+      "idRuta": 1,
+      "ordenSegmento": 1,
+      "tiempoEstimadoMin": 315.0
+    }
+  },
+  {
+    "test": "Perfil propio",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "activo": true,
+      "apellidos": "Vargas",
+      "cedula": "1000000005",
+      "correo": "prueba05@example.invalid",
+      "direccion": "Direccion sintetica 5",
+      "fechaCreacion": "2025-01-10T14:00:00Z",
+      "fechaNacimiento": "1985-05-15",
+      "idMunicipio": 1,
+      "nombres": "  PRUEBA   API "
+    }
+  },
+  {
+    "test": "Perfil actualiza columnas autorizadas",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "activo": true,
+      "apellidos": "vargas",
+      "cedula": "1000000005",
+      "correo": "prueba05@example.invalid",
+      "direccion": "Direccion sintetica 5",
+      "fechaCreacion": "2025-01-10T14:00:00Z",
+      "fechaNacimiento": "1985-05-15",
+      "idMunicipio": 1,
+      "nombres": "prueba api"
+    }
+  },
+  {
+    "test": "Auditoria conserva actor HTTP",
+    "passed": true
+  },
+  {
+    "test": "Gerente crea solicitud",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "descripcionMercancia": "alta-api",
+      "direccionDestino": null,
+      "estadoSolicitud": "pendiente",
+      "fechaCreacion": "2026-12-01T21:18:41.285073Z",
+      "fechaEntregaEstimada": null,
+      "fechaRecoleccionSolicitada": null,
+      "idBodegaOrigen": 1,
+      "idMunicipioDestino": 5,
+      "idSolicitud": 13,
+      "idTipoCarga": 1,
+      "observaciones": null,
+      "pesoCargaKg": 12.5
+    }
+  },
+  {
+    "test": "Repetir alta no duplica",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "descripcionMercancia": "alta-api",
+      "direccionDestino": null,
+      "estadoSolicitud": "pendiente",
+      "fechaCreacion": "2026-12-01T21:18:41.285073Z",
+      "fechaEntregaEstimada": null,
+      "fechaRecoleccionSolicitada": null,
+      "idBodegaOrigen": 1,
+      "idMunicipioDestino": 5,
+      "idSolicitud": 13,
+      "idTipoCarga": 1,
+      "observaciones": null,
+      "pesoCargaKg": 12.5
+    }
+  },
+  {
+    "test": "Clave no se reutiliza con otro cuerpo",
+    "passed": true,
+    "status": 409,
+    "expected": 409,
+    "response": {
+      "error": "Esta clave de operación ya se utilizó con otros datos",
+      "codigo": "CLAVE_REUTILIZADA"
+    }
+  },
+  {
+    "test": "Gerente no inserta en bodega ajena",
+    "passed": true,
+    "status": 404,
+    "expected": 404,
+    "response": {
+      "error": "El registro no existe o no está disponible para tu usuario",
+      "codigo": "NO_ENCONTRADO"
+    }
+  },
+  {
+    "test": "Rechazar peso negativo",
+    "passed": true,
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "El valor de peso debe ser positivo",
+      "codigo": "REGLA_NEGOCIO"
+    }
+  },
+  {
+    "test": "Analista crea cotizacion calculada",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "cedulaAnalista": "1000000002",
+      "distanciaEstimadaKm": 10,
+      "duracionEstimadaHoras": 1,
+      "estadoCotizacion": "emitida",
+      "fechaCotizacion": "2026-12-01T21:18:41.480788Z",
+      "fechaVencimiento": null,
+      "idCotizacion": 11,
+      "idSolicitud": 13,
+      "pesoCotizadoKg": 12.5,
+      "tarifaKgKm": 2.5,
+      "valorTotal": 312.5
+    }
+  },
+  {
+    "test": "Error segundo INSERT revierte solicitud",
+    "passed": true,
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "El analista no existe o esta inactivo",
+      "codigo": "REGLA_NEGOCIO"
+    }
+  },
+  {
+    "test": "Rollback real no deja solicitud",
+    "passed": true
+  },
+  {
+    "test": "Alta conjunta atomica",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "solicitud": {
+        "descripcionMercancia": "alta-conjunta",
+        "direccionDestino": null,
+        "estadoSolicitud": "pendiente",
+        "fechaCreacion": "2026-12-01T21:18:41.632516Z",
+        "fechaEntregaEstimada": null,
+        "fechaRecoleccionSolicitada": null,
+        "idBodegaOrigen": 1,
+        "idMunicipioDestino": 5,
+        "idSolicitud": 15,
+        "idTipoCarga": 1,
+        "observaciones": null,
+        "pesoCargaKg": 12.5
+      },
+      "cotizacion": {
+        "cedulaAnalista": "1000000004",
+        "distanciaEstimadaKm": 10,
+        "duracionEstimadaHoras": null,
+        "estadoCotizacion": "emitida",
+        "fechaCotizacion": "2026-12-01T21:18:41.632516Z",
+        "fechaVencimiento": null,
+        "idCotizacion": 13,
+        "idSolicitud": 15,
+        "pesoCotizadoKg": 12.5,
+        "tarifaKgKm": 2,
+        "valorTotal": 250.0
+      }
+    }
+  },
+  {
+    "test": "Cotizacion aceptada 11",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "cedulaAnalista": "1000000002",
+      "distanciaEstimadaKm": 10,
+      "duracionEstimadaHoras": 1,
+      "estadoCotizacion": "aceptada",
+      "fechaCotizacion": "2026-12-01T21:18:41.675389Z",
+      "fechaVencimiento": null,
+      "idCotizacion": 14,
+      "idSolicitud": 11,
+      "pesoCotizadoKg": 5000,
+      "tarifaKgKm": 2,
+      "valorTotal": 100000
+    }
+  },
+  {
+    "test": "Pago 11",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "estadoPago": "realizado",
+      "fechaPago": "2026-12-01T21:18:41.71253Z",
+      "idCotizacion": 14,
+      "idPagoProveedor": 9,
+      "nitProveedor": "900000003-1"
+    }
+  },
+  {
+    "test": "Cotizacion aceptada 12",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "cedulaAnalista": "1000000002",
+      "distanciaEstimadaKm": 10,
+      "duracionEstimadaHoras": 1,
+      "estadoCotizacion": "aceptada",
+      "fechaCotizacion": "2026-12-01T21:18:41.752031Z",
+      "fechaVencimiento": null,
+      "idCotizacion": 15,
+      "idSolicitud": 12,
+      "pesoCotizadoKg": 8000,
+      "tarifaKgKm": 2,
+      "valorTotal": 160000
+    }
+  },
+  {
+    "test": "Pago 12",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "estadoPago": "realizado",
+      "fechaPago": "2026-12-01T21:18:41.787655Z",
+      "idCotizacion": 15,
+      "idPagoProveedor": 10,
+      "nitProveedor": "900000001-1"
+    }
+  },
+  {
+    "test": "No asignar conductor suspendido",
+    "passed": true,
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "El conductor no está habilitado",
+      "codigo": "REGLA_NEGOCIO"
+    }
+  },
+  {
+    "test": "Dos administradores no asignan el mismo recurso",
+    "passed": true,
+    "responses": [
+      [
+        400,
+        {
+          "error": "El conductor o alguno de los equipos ya está asignado en ese intervalo",
+          "codigo": "REGLA_NEGOCIO"
+        }
+      ],
+      [
+        201,
+        {
+          "cedulaAdmin": "1000000012",
+          "cedulaConductor": "1000000005",
+          "estadoManifiesto": "programado",
+          "fechaCreacion": "2026-12-01T21:18:41.897086Z",
+          "fechaFinalizacion": "2027-01-01T13:00:00Z",
+          "fechaInicio": "2026-12-31T13:00:00Z",
+          "idManifiesto": 7,
+          "idPagoProveedor": 10,
+          "idRuta": 1,
+          "numeroManifiestoRndc": null,
+          "placaSemirremolque": "SRM005",
+          "placaTractocamion": "TRK005"
+        }
+      ]
+    ]
+  },
+  {
+    "test": "No liquidar antes del cierre",
+    "passed": true,
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "Solo se liquida un manifiesto finalizado",
+      "codigo": "REGLA_NEGOCIO"
+    }
+  },
+  {
+    "test": "Finalizar manifiesto",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "cedulaAdmin": "1000000012",
+      "cedulaConductor": "1000000005",
+      "estadoManifiesto": "finalizado",
+      "fechaCreacion": "2026-12-01T21:18:41.897086Z",
+      "fechaFinalizacion": "2027-01-01T13:00:00Z",
+      "fechaInicio": "2026-12-31T13:00:00Z",
+      "idManifiesto": 7,
+      "idPagoProveedor": 10,
+      "idRuta": 1,
+      "numeroManifiestoRndc": null,
+      "placaSemirremolque": "SRM005",
+      "placaTractocamion": "TRK005"
+    }
+  },
+  {
+    "test": "Liquidacion calculada en servidor",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "descuentos": 0,
+      "estadoPago": null,
+      "fechaLiquidacion": "2026-12-01T21:18:42.121499Z",
+      "fechaPago": null,
+      "idLiquidacionConductor": 7,
+      "idManifiesto": 7,
+      "porcentajeConductor": 10,
+      "valorBaseCarga": 160000,
+      "valorComision": 16000,
+      "valorFinal": 16000
+    }
+  },
+  {
+    "test": "Gestor crea ruta",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "algoritmoUtilizado": null,
+      "costoEstimado": null,
+      "distanciaTotalKm": null,
+      "estadoRuta": "disponible",
+      "fechaCalculo": "2026-12-01T21:18:42.183516Z",
+      "geometriaJson": null,
+      "idMunicipioDestino": 2,
+      "idMunicipioOrigen": 1,
+      "idRuta": 7,
+      "tiempoEstimadoMin": null,
+      "versionGrafo": null
+    }
+  },
+  {
+    "test": "Gestor elimina ruta",
+    "passed": true,
+    "status": 204,
+    "expected": 204,
+    "response": null
+  },
+  {
+    "test": "Doble clic concurrente devuelve mismo resultado",
+    "passed": true,
+    "responses": [
+      [
+        201,
+        {
+          "descripcionMercancia": "concurrente-idempotente",
+          "direccionDestino": null,
+          "estadoSolicitud": "pendiente",
+          "fechaCreacion": "2026-12-01T21:18:42.274972Z",
+          "fechaEntregaEstimada": null,
+          "fechaRecoleccionSolicitada": null,
+          "idBodegaOrigen": 1,
+          "idMunicipioDestino": 5,
+          "idSolicitud": 16,
+          "idTipoCarga": 1,
+          "observaciones": null,
+          "pesoCargaKg": 12.5
+        }
+      ],
+      [
+        201,
+        {
+          "descripcionMercancia": "concurrente-idempotente",
+          "direccionDestino": null,
+          "estadoSolicitud": "pendiente",
+          "fechaCreacion": "2026-12-01T21:18:42.274972Z",
+          "fechaEntregaEstimada": null,
+          "fechaRecoleccionSolicitada": null,
+          "idBodegaOrigen": 1,
+          "idMunicipioDestino": 5,
+          "idSolicitud": 16,
+          "idTipoCarga": 1,
+          "observaciones": null,
+          "pesoCargaKg": 12.5
+        }
+      ]
+    ]
+  },
+  {
+    "test": "Una sola fila por doble clic",
+    "passed": true
+  },
+  {
+    "test": "Procedimiento RF01 rechaza peso",
+    "passed": true,
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "El peso debe ser mayor que cero",
+      "codigo": "REGLA_NEGOCIO"
+    }
+  },
+  {
+    "test": "RF01 CALL desde gerente",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "descripcionMercancia": "prueba procedimientos",
+      "direccionDestino": null,
+      "estadoSolicitud": "pendiente",
+      "fechaCreacion": "2026-12-01T21:18:42.411646Z",
+      "fechaEntregaEstimada": null,
+      "fechaRecoleccionSolicitada": null,
+      "idBodegaOrigen": 1,
+      "idMunicipioDestino": 5,
+      "idSolicitud": 17,
+      "idTipoCarga": 1,
+      "observaciones": null,
+      "pesoCargaKg": 120
+    }
+  },
+  {
+    "test": "Conductor no ejecuta procedimiento",
+    "passed": true,
+    "status": 403,
+    "expected": 403,
+    "response": {
+      "error": "Tu usuario no tiene permiso para esta operación",
+      "codigo": "SIN_PERMISO"
+    }
+  },
+  {
+    "test": "RF02 CALL y cambio solicitud",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "cedulaAnalista": "1000000002",
+      "distanciaEstimadaKm": 10,
+      "duracionEstimadaHoras": 1,
+      "estadoCotizacion": "pendiente",
+      "fechaCotizacion": "2026-12-01T21:18:42.487904Z",
+      "fechaVencimiento": null,
+      "idCotizacion": 16,
+      "idSolicitud": 17,
+      "pesoCotizadoKg": 120,
+      "tarifaKgKm": 2,
+      "valorTotal": 2400
+    }
+  },
+  {
+    "test": "RF02 solicitud cotizada y AFTER con actor",
+    "passed": true
+  },
+  {
+    "test": "RF02 mensaje RAISE visible",
+    "passed": true,
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "La solicitud no esta pendiente",
+      "codigo": "REGLA_NEGOCIO"
+    }
+  },
+  {
+    "test": "BEFORE rechaza analista inactivo desde HTTP",
+    "passed": true,
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "El analista no existe o esta inactivo",
+      "codigo": "REGLA_NEGOCIO"
+    }
+  },
+  {
+    "test": "Subconsulta desde GET",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "id_ruta": 1,
+        "id_municipio_origen": 1,
+        "id_municipio_destino": 5,
+        "estado_ruta": "disponible",
+        "segmentos": 2
+      },
+      {
+        "id_ruta": 2,
+        "id_municipio_origen": 5,
+        "id_municipio_destino": 7,
+        "estado_ruta": "disponible",
+        "segmentos": 2
+      },
+      {
+        "id_ruta": 3,
+        "id_municipio_origen": 7,
+        "id_municipio_destino": 9,
+        "estado_ruta": "disponible",
+        "segmentos": 2
+      },
+      {
+        "id_ruta": 4,
+        "id_municipio_origen": 1,
+        "id_municipio_destino": 7,
+        "estado_ruta": "disponible",
+        "segmentos": 2
+      },
+      {
+        "id_ruta": 5,
+        "id_municipio_origen": 5,
+        "id_municipio_destino": 9,
+        "estado_ruta": "disponible",
+        "segmentos": 2
+      },
+      {
+        "id_ruta": 6,
+        "id_municipio_origen": 1,
+        "id_municipio_destino": 2,
+        "estado_ruta": "inactiva",
+        "segmentos": 2
+      }
+    ]
+  },
+  {
+    "test": "Vista JOIN desde GET",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "id_manifiesto": 1,
+        "placa_tractocamion": "TRK001",
+        "placa_semirremolque": "SRM001",
+        "cedula_conductor": "1000000005",
+        "fecha_inicio": "2026-01-05T13:00:00.000Z",
+        "fecha_finalizacion": "2026-01-07T23:00:00.000Z",
+        "estado_manifiesto": "finalizado",
+        "peso_carga_kg": 12000,
+        "requiere_refrigeracion": false
+      },
+      {
+        "id_manifiesto": 2,
+        "placa_tractocamion": "TRK001",
+        "placa_semirremolque": "SRM002",
+        "cedula_conductor": "1000000006",
+        "fecha_inicio": "2026-02-05T13:00:00.000Z",
+        "fecha_finalizacion": "2026-02-07T23:00:00.000Z",
+        "estado_manifiesto": "finalizado",
+        "peso_carga_kg": 9000,
+        "requiere_refrigeracion": true
+      },
+      {
+        "id_manifiesto": 3,
+        "placa_tractocamion": "TRK002",
+        "placa_semirremolque": "SRM002",
+        "cedula_conductor": "1000000005",
+        "fecha_inicio": "2026-03-05T13:00:00.000Z",
+        "fecha_finalizacion": "2026-03-07T23:00:00.000Z",
+        "estado_manifiesto": "finalizado",
+        "peso_carga_kg": 8000,
+        "requiere_refrigeracion": true
+      },
+      {
+        "id_manifiesto": 4,
+        "placa_tractocamion": "TRK003",
+        "placa_semirremolque": "SRM003",
+        "cedula_conductor": "1000000007",
+        "fecha_inicio": "2026-04-05T13:00:00.000Z",
+        "fecha_finalizacion": "2026-04-07T23:00:00.000Z",
+        "estado_manifiesto": "finalizado",
+        "peso_carga_kg": 15000,
+        "requiere_refrigeracion": false
+      },
+      {
+        "id_manifiesto": 5,
+        "placa_tractocamion": "TRK004",
+        "placa_semirremolque": "SRM004",
+        "cedula_conductor": "1000000008",
+        "fecha_inicio": "2026-05-05T13:00:00.000Z",
+        "fecha_finalizacion": "2026-05-07T23:00:00.000Z",
+        "estado_manifiesto": "finalizado",
+        "peso_carga_kg": 10000,
+        "requiere_refrigeracion": false
+      },
+      {
+        "id_manifiesto": 6,
+        "placa_tractocamion": "TRK005",
+        "placa_semirremolque": "SRM004",
+        "cedula_conductor": "1000000009",
+        "fecha_inicio": "2026-06-05T13:00:00.000Z",
+        "fecha_finalizacion": "2026-06-07T23:00:00.000Z",
+        "estado_manifiesto": "finalizado",
+        "peso_carga_kg": 7000,
+        "requiere_refrigeracion": true
+      },
+      {
+        "id_manifiesto": 7,
+        "placa_tractocamion": "TRK005",
+        "placa_semirremolque": "SRM005",
+        "cedula_conductor": "1000000005",
+        "fecha_inicio": "2026-12-31T13:00:00.000Z",
+        "fecha_finalizacion": "2027-01-01T13:00:00.000Z",
+        "estado_manifiesto": "finalizado",
+        "peso_carga_kg": 8000,
+        "requiere_refrigeracion": false
+      }
+    ]
+  },
+  {
+    "test": "Conductor no lee vista operativa",
+    "passed": true,
+    "status": 403,
+    "expected": 403,
+    "response": {
+      "error": "Tu usuario no tiene permiso para esta operación",
+      "codigo": "SIN_PERMISO"
+    }
+  },
+  {
+    "test": "Catalogo procedimientos gerente",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": [
+      {
+        "metodo": "POST",
+        "ruta": "/operaciones/solicitudes",
+        "nombre": "Registrar solicitud",
+        "id": "solicitud"
+      },
+      {
+        "metodo": "POST",
+        "ruta": "/operaciones/confirmar-pago",
+        "nombre": "Confirmar pago",
+        "id": "pago"
+      },
+      {
+        "metodo": "GET",
+        "ruta": "/reportes/disponibilidad",
+        "nombre": "Consultar disponibilidad",
+        "id": "disponibilidad"
+      }
+    ]
+  },
+  {
+    "test": "Catalogo procedimientos conductor",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": []
+  },
+  {
+    "test": "Gerente no confirma bodega ajena",
+    "passed": true,
+    "status": 404,
+    "expected": 404,
+    "response": {
+      "error": "La cotizacion no existe o no esta disponible para tu usuario",
+      "codigo": "NO_ENCONTRADO"
+    }
+  },
+  {
+    "test": "RF03 fallo intermedio devuelve 409",
+    "passed": true,
+    "status": 409,
+    "expected": 409,
+    "response": {
+      "error": "Los datos incumplen una regla de valores, fechas, estados o cálculos",
+      "codigo": "INTEGRIDAD"
+    }
+  },
+  {
+    "test": "RF03 rollback revierte pago cotizacion auditoria e idempotencia",
+    "passed": true
+  },
+  {
+    "test": "RF03 confirma pago desde gerente",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "estadoPago": "realizado",
+      "fechaPago": "2026-12-01T21:18:43.067047Z",
+      "idCotizacion": 16,
+      "idPagoProveedor": 12,
+      "nitProveedor": "900000001-1"
+    }
+  },
+  {
+    "test": "RF03 repetir clave no duplica",
+    "passed": true,
+    "status": 200,
+    "expected": 200,
+    "response": {
+      "estadoPago": "realizado",
+      "fechaPago": "2026-12-01T21:18:43.067047Z",
+      "idCotizacion": 16,
+      "idPagoProveedor": 12,
+      "nitProveedor": "900000001-1"
+    }
+  },
+  {
+    "test": "RF03 cotizacion pagada",
+    "passed": true
+  },
+  {
+    "test": "RF03 nuevo intento rechaza doble pago",
+    "passed": true,
+    "status": 400,
+    "expected": 400,
+    "response": {
+      "error": "La cotizacion no esta aceptada o ya fue pagada",
+      "codigo": "REGLA_NEGOCIO"
+    }
+  },
+  {
+    "test": "Integridad CHECK devuelve 409",
+    "passed": true,
+    "status": 409,
+    "expected": 409,
+    "response": {
+      "error": "Los datos incumplen una regla de valores, fechas, estados o cálculos",
+      "codigo": "INTEGRIDAD"
+    }
+  },
+  {
+    "test": "Dos indices de consulta presentes",
+    "passed": true
+  },
+  {
+    "test": "Preparar pago concurrente",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "descripcionMercancia": "pago concurrente",
+      "direccionDestino": null,
+      "estadoSolicitud": "pendiente",
+      "fechaCreacion": "2026-12-01T21:18:43.290758Z",
+      "fechaEntregaEstimada": null,
+      "fechaRecoleccionSolicitada": null,
+      "idBodegaOrigen": 1,
+      "idMunicipioDestino": 5,
+      "idSolicitud": 18,
+      "idTipoCarga": 1,
+      "observaciones": null,
+      "pesoCargaKg": 120
+    }
+  },
+  {
+    "test": "Cotizar pago concurrente",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "cedulaAnalista": "1000000002",
+      "distanciaEstimadaKm": 10,
+      "duracionEstimadaHoras": 1,
+      "estadoCotizacion": "pendiente",
+      "fechaCotizacion": "2026-12-01T21:18:43.33412Z",
+      "fechaVencimiento": null,
+      "idCotizacion": 18,
+      "idSolicitud": 18,
+      "pesoCotizadoKg": 120,
+      "tarifaKgKm": 2,
+      "valorTotal": 2400
+    }
+  },
+  {
+    "test": "RF03 dos cuentas solo confirman un pago",
+    "passed": true,
+    "responses": [
+      [
+        200,
+        {
+          "estadoPago": "realizado",
+          "fechaPago": "2026-12-01T21:18:43.391871Z",
+          "idCotizacion": 18,
+          "idPagoProveedor": 13,
+          "nitProveedor": "900000001-1"
+        }
+      ],
+      [
+        400,
+        {
+          "error": "La cotizacion no esta aceptada o ya fue pagada",
+          "codigo": "REGLA_NEGOCIO"
+        }
+      ]
+    ]
+  },
+  {
+    "test": "Preparar pago desde navegador",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "descripcionMercancia": "pago desde navegador",
+      "direccionDestino": null,
+      "estadoSolicitud": "pendiente",
+      "fechaCreacion": "2026-12-01T21:18:43.490507Z",
+      "fechaEntregaEstimada": null,
+      "fechaRecoleccionSolicitada": null,
+      "idBodegaOrigen": 1,
+      "idMunicipioDestino": 5,
+      "idSolicitud": 19,
+      "idTipoCarga": 1,
+      "observaciones": null,
+      "pesoCargaKg": 120
+    }
+  },
+  {
+    "test": "Cotizar pago desde navegador",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "cedulaAnalista": "1000000002",
+      "distanciaEstimadaKm": 10,
+      "duracionEstimadaHoras": 1,
+      "estadoCotizacion": "pendiente",
+      "fechaCotizacion": "2026-12-01T21:18:43.531011Z",
+      "fechaVencimiento": null,
+      "idCotizacion": 19,
+      "idSolicitud": 19,
+      "pesoCotizadoKg": 120,
+      "tarifaKgKm": 2,
+      "valorTotal": 2400
+    }
+  },
+  {
+    "test": "Preparar rollback desde navegador",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "descripcionMercancia": "rollback desde navegador",
+      "direccionDestino": null,
+      "estadoSolicitud": "pendiente",
+      "fechaCreacion": "2026-12-01T21:18:43.583688Z",
+      "fechaEntregaEstimada": null,
+      "fechaRecoleccionSolicitada": null,
+      "idBodegaOrigen": 1,
+      "idMunicipioDestino": 5,
+      "idSolicitud": 20,
+      "idTipoCarga": 1,
+      "observaciones": null,
+      "pesoCargaKg": 120
+    }
+  },
+  {
+    "test": "Cotizar rollback desde navegador",
+    "passed": true,
+    "status": 201,
+    "expected": 201,
+    "response": {
+      "cedulaAnalista": "1000000002",
+      "distanciaEstimadaKm": 10,
+      "duracionEstimadaHoras": 1,
+      "estadoCotizacion": "pendiente",
+      "fechaCotizacion": "2026-12-01T21:18:43.627061Z",
+      "fechaVencimiento": null,
+      "idCotizacion": 20,
+      "idSolicitud": 20,
+      "pesoCotizadoKg": 120,
+      "tarifaKgKm": 2,
+      "valorTotal": 2400
+    }
+  },
+  {
+    "test": "Rollback desde interfaz sin pago residual",
+    "passed": true
+  }
+]

@@ -1,0 +1,250 @@
+\section{Objetivo, fuente OSM y limpieza del dataset}
+La base NoSQL representa la red vial de Colombia como un grafo dirigido. Su función dentro del proyecto es estudiar conectividad y recorridos entre puntos geográficos, conservando las etiquetas viales disponibles para analizar restricciones. PostgreSQL mantiene la operación comercial; Neo4j permite explorar la topología de la carretera.
+
+La fuente conservada es \ruta{colombia-261115.osm.pbf}, con instantánea OSM del \textbf{15 de noviembre de 2026, 21:22:28 UTC}. El inventario registra 48.606.402 nodos, 5.337.823 vías y 38.593 relaciones OSM en la fuente completa. Los once PBF originales se copiaron desde Downloads a \ruta{NOSQL/datos} y se verificaron mediante SHA-256: cada copia conserva el contenido del archivo de origen.
+
+\small\begin{tabularx}{\linewidth}{@{}p{8.6cm}rr@{}}
+\toprule Archivo de la secuencia & Nodos & Vías \\\midrule
+\ruta{colombia-261115.osm.pbf} & 48.606.402 & 5.337.823 \\
+\ruta{carreteras_colombia.osm.pbf} & 14.365.780 & 1.161.199 \\
+\ruta{colombia_transporte_candidatas.osm.pbf} & 9.369.573 & 841.037 \\
+\ruta{colombia_transporte_filtrado_temporal.osm.pbf} & 9.369.573 & 786.853 \\
+\ruta{colombia_transporte_final.osm.pbf} & 9.101.814 & 786.853 \\
+\bottomrule\end{tabularx}\normalsize
+
+\subsection*{Tratamiento de los archivos}
+El formato PBF contiene nodos geográficos, secuencias ordenadas de nodos llamadas vías y relaciones OSM que agrupan objetos o expresan reglas. Se extrajeron vías con \texttt{highway} y se revisaron sus etiquetas. Entre candidatas y filtrado temporal se excluyeron 54.184 vías; el filtrado final conservó las 786.853 vías y redujo 267.759 nodos que no eran necesarios para esa selección.
+
+\begin{lstlisting}[language=bash]
+osmium fileinfo -e colombia-261115.osm.pbf
+osmium tags-filter colombia-261115.osm.pbf \
+  w/highway -o carreteras_colombia.osm.pbf
+osmium fileinfo -e colombia_transporte_final.osm.pbf
+osmium check-refs colombia_transporte_final.osm.pbf
+\end{lstlisting}
+Los comandos de la depuración completa y sus filtros están conservados en \ruta{referencias/neo4j/01 Dataset y limpieza.md}; este bloque muestra las operaciones de inspección y extracción, no sustituye toda la secuencia de filtros.
+
+\textbf{Control de integridad.} El archivo final contiene cero relaciones OSM y no tiene referencias de nodos faltantes. Cinco archivos auxiliares presentaron \texttt{Geometry error: Invalid location}; no se usaron como entrada del conversor. El grafo se generó exclusivamente desde \ruta{colombia_transporte_final.osm.pbf}.
+
+\begin{tcolorbox}[colback=pale,colframe=blue,arc=2mm,boxrule=.6pt]
+\textbf{Dos significados de relación.} Una relación OSM es un objeto del archivo fuente. Una relación TRAMO es una arista generada entre puntos consecutivos de una vía. Por eso un PBF final sin relaciones OSM puede producir millones de aristas en Neo4j. La falta de relaciones OSM también significa que no se importaron las restricciones de giro contenidas en ellas.
+\end{tcolorbox}
+
+\clearpage
+\section{Modelo del grafo y atributos de las carreteras}
+Cada vértice es \texttt{PuntoVial} y mantiene identidad OSM y coordenadas. Cada arista dirigida \texttt{TRAMO} une puntos consecutivos de una vía. Se conserva la geometría detallada; un punto no representa necesariamente una intersección.
+
+\begin{center}
+\texttt{(a:PuntoVial) -[r:TRAMO]-> (b:PuntoVial)}
+\end{center}
+\small\begin{tabularx}{\linewidth}{@{}p{3.3cm}p{3cm}Y@{}}
+\toprule Nodo: propiedad & Tipo & Significado \\\midrule
+\texttt{osm\_id} & Entero largo & Identificador OSM original; único por PuntoVial. \\
+\texttt{lat} & Doble precisión & Latitud en grados. \\
+\texttt{lon} & Doble precisión & Longitud en grados. \\
+\bottomrule\end{tabularx}
+
+\vspace{.2cm}
+\begin{tabularx}{\linewidth}{@{}p{6.1cm}Y@{}}
+\toprule Relación: propiedad & Contenido conservado \\\midrule
+\texttt{osm\_way\_id}, \texttt{segment\_index} & Vía de origen y posición de la pareja de nodos, comenzando en cero. \\
+\texttt{distance\_m} & Distancia geodésica Haversine en metros. \\
+\texttt{highway}, \texttt{name}, \texttt{ref} & Clase, nombre y referencia de la vía. \\
+\texttt{maxspeed}, \texttt{maxweight} & Límites de velocidad y peso como texto original. \\
+\texttt{maxheight}, \texttt{maxwidth}, \texttt{maxlength} & Restricciones de dimensiones, cuando están etiquetadas. \\
+\texttt{maxaxleload} & Límite de carga por eje como texto. \\
+\texttt{hgv}, \texttt{access}, \texttt{motor\_vehicle} & Etiquetas de acceso y circulación. \\
+\texttt{surface}, \texttt{oneway}, \texttt{junction} & Superficie, sentido y tipo de unión. \\
+\texttt{access\_conditional}, \texttt{motor\_vehicle\_conditional}, \texttt{hgv\_conditional} & Etiquetas condicionales conservadas; su interpretación completa no se implementa. \\
+\bottomrule\end{tabularx}\normalsize
+
+\subsection*{Identidad y conectividad}
+Una vía con nodos 10, 20 y 30 genera los segmentos 10--20 y 20--30. Otra vía que contenga el nodo 30 se conecta por esa identidad compartida. Dos nodos con las mismas coordenadas pero diferentes IDs no se fusionan automáticamente. El nombre de un municipio se usa como referencia externa para elegir un punto cercano; no se creó una etiqueta Municipio en este grafo.
+
+\subsection*{Distancia y sentido}
+El conversor usa Haversine con radio terrestre $R=6.371.008,8$ metros. Para latitudes $\varphi$ y longitudes $\lambda$ en radianes:
+\[
+a=\sin^2(\Delta\varphi/2)+\cos(\varphi_1)\cos(\varphi_2)\sin^2(\Delta\lambda/2),
+\qquad d=2R\arcsin\!\left(\min(1,\sqrt a)\right).
+\]
+\texttt{oneway=yes/true/1} genera sentido directo; \texttt{oneway=-1} lo invierte. Una rotonda sin etiqueta explícita se trata como unidireccional. Las vías de doble sentido generan dos aristas por pareja. Los valores reversible/alternating se representan provisionalmente en ambos sentidos y requieren una validación posterior.
+
+\clearpage
+\section{Conversión, importación masiva y acceso a Neo4j}
+\subsection*{Conversión PBF a CSV}
+\ruta{NOSQL/scripts/osm_a_neo4j.py} usa Python y pyosmium. Recorre el PBF, escribe las coordenadas con siete decimales, elimina saltos de línea en etiquetas y descarta parejas consecutivas repetidas o con ubicación inválida. Las restricciones físicas se mantienen como texto; no se convierten unidades ni se deduce una autorización de circulación.
+
+\begin{lstlisting}[language=bash]
+cd NOSQL
+.venv-neo4j/bin/python scripts/osm_a_neo4j.py \
+  datos/colombia_transporte_final.osm.pbf
+\end{lstlisting}
+Se generan \ruta{neo4j_import/nodes.csv} y \ruta{neo4j_import/segments.csv}. La cabecera de nodos declara \texttt{osm\_id:ID(OSM\_NODE)}, \texttt{lat:double} y \texttt{lon:double}; la de relaciones declara START\_ID/END\_ID en ese mismo grupo, vía entera, índice de segmento, distancia y etiquetas.
+
+\subsection*{Importación a un volumen independiente}
+\ruta{NOSQL/scripts/importar.sh} usa \texttt{neo4j-admin database import full}, \texttt{--id-type=integer}, \texttt{--strict=true} y \texttt{--bad-tolerance=0}. Importa nodos como PuntoVial y relaciones como TRAMO. El destino es el volumen \texttt{neo4j\_transporte\_data}; el script no permite sobrescribir una base ya importada.
+
+La ejecución registrada utilizó cuatro hilos, 4 GiB máximos de memoria off-heap, HEAP\_SIZE 2G y un límite de contenedor de 8 GiB. La importación informó 27,684 segundos y un pico de 616,7 MiB. Son métricas de esa carga registrada, no una garantía para cualquier equipo.
+
+\small\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule Resultado & Conversión/importación & Verificación en Neo4j \\\midrule
+Nodos PuntoVial & 9.101.814 & 9.101.814 \\
+Relaciones dirigidas TRAMO & 18.338.436 & 18.338.436 \\
+Propiedades importadas & 116.283.963 & Registro de importación \\
+Parejas inválidas omitidas & 0 & Registro de conversión \\
+\bottomrule\end{tabularx}\normalsize
+
+\subsection*{Instancia y autenticación}
+El contenedor se llama \texttt{neo4j-transporte}. Publica únicamente en localhost: navegador \url{http://localhost:7475} y Bolt \texttt{bolt://localhost:7688}; el usuario es \texttt{neo4j} y la base es \texttt{neo4j}. La credencial local está en \ruta{NOSQL/.env.neo4j}, excluida de Git y de este documento. Se conserva el volumen, no los datos del grafo dentro del vault.
+
+Para abrir una instancia ya creada:
+\begin{lstlisting}[language=bash]
+docker start neo4j-transporte
+cd NOSQL
+bash scripts/verificar.sh
+\end{lstlisting}
+No se repite la importación masiva para arrancar. \ruta{scripts/iniciar.sh} prepara el contenedor inicialmente; no debe confundirse con el arranque de uno ya existente. Los scripts y registros citados se incluyen en las referencias del paquete LaTeX, sin PBF, CSV masivos ni credenciales.
+
+\clearpage
+\section{Restricción de identidad y consultas de conectividad}
+La restricción \texttt{punto\_osm\_unico} protege el identificador de cada nodo y aporta el índice correspondiente. El registro de verificación conserva ese índice y dos índices internos en estado ONLINE.
+
+\begin{lstlisting}
+CREATE CONSTRAINT punto_osm_unico IF NOT EXISTS
+FOR (p:PuntoVial) REQUIRE p.osm_id IS UNIQUE;
+
+MATCH (p:PuntoVial) RETURN count(p) AS total_nodos;
+MATCH ()-[r:TRAMO]->() RETURN count(r) AS total_tramos;
+SHOW INDEXES YIELD name, state RETURN name, state;
+
+MATCH (a:PuntoVial)-[r:TRAMO]->(b:PuntoVial)
+RETURN a, r, b LIMIT 25;
+\end{lstlisting}
+
+\subsection*{Comprobación local conservada}
+\ruta{verificacion.log} registra un camino de muestra entre los nodos 4116109 y 2152846665: un salto y 7,047 metros. Confirma una conexión concreta; no demuestra conectividad global ni viabilidad para un camión.
+
+\subsection*{Selección de los extremos Bogotá--Medellín}
+Se buscaron nodos cercanos a las referencias Bogotá (4,7110; -74,0721) y Medellín (6,2476; -75,5658), dentro de una ventana de $\pm0,02$ grados, ordenando por \texttt{point.distance}. Los identificadores documentados son 5401630370 y 358010309, aproximadamente a 12,366 y 10,994 metros de las referencias, respectivamente.
+
+\begin{lstlisting}
+MATCH (bogota:PuntoVial {osm_id: 5401630370})
+MATCH (medellin:PuntoVial {osm_id: 358010309})
+MATCH ruta = shortestPath((bogota)-[:TRAMO*]->(medellin))
+RETURN ruta, length(ruta) AS tramos,
+  round(reduce(metros = 0.0, tramo IN relationships(ruta) |
+    metros + tramo.distance_m) / 1000.0, 2) AS distancia_km;
+\end{lstlisting}
+La documentación de la prueba conserva una salida con 8.064 coordenadas, equivalentes a 8.063 aristas recorridas. No se conserva un valor numérico verificable de kilómetros en las fuentes revisadas; por eso no se inventa una distancia. La consulta anterior calcula los kilómetros al ejecutarse.
+
+\begin{tcolorbox}[colback=lightgray,colframe=blue!40,arc=2mm,boxrule=.5pt]
+\textbf{Qué optimiza la búsqueda.} shortestPath() minimiza el número de aristas, no la suma de distance\_m. Sumar metros después de elegir el camino no lo convierte en la ruta más corta por kilómetros. Se intentó Graph Data Science, pero la instancia no tenía disponible gds.shortestPath.dijkstra.stream(); la búsqueda ponderada permanece pendiente.
+\end{tcolorbox}
+La búsqueda sin máximo de saltos puede ser costosa; se documentó el aviso de patrón variable no acotado. Limitar arbitrariamente a pocos saltos puede impedir alcanzar otra ciudad, porque la red conserva puntos geométricos muy próximos.
+
+\clearpage
+\section{Restricciones de peso y calidad de los datos}
+Se ensayó un filtro estricto de 30 toneladas que exigía un límite de peso presente y suficiente en todos los segmentos. La documentación registra cero filas devueltas. Ese resultado no prueba que no exista carretera entre las ciudades: puede deberse a cobertura insuficiente de maxweight o a las restricciones del filtro.
+
+Se propuso una variante exploratoria que admite límites ausentes y valida los formatos numéricos reconocidos. Esta consulta reproduce la propuesta documentada; su resultado no quedó verificado en los registros disponibles.
+
+\begin{lstlisting}
+MATCH (bogota:PuntoVial {osm_id: 5401630370})
+MATCH (medellin:PuntoVial {osm_id: 358010309})
+MATCH ruta = shortestPath((bogota)-[:TRAMO*]->(medellin))
+WHERE all(tramo IN relationships(ruta) WHERE
+  tramo.maxweight IS NULL OR trim(tramo.maxweight) = ''
+  OR (toLower(trim(tramo.maxweight))
+      =~ '^[0-9]+([.][0-9]+)?( *t)?$'
+      AND toFloat(trim(replace(
+          toLower(trim(tramo.maxweight)), 't', ''))) >= 30))
+RETURN ruta, length(ruta) AS tramos,
+  size([tramo IN relationships(ruta)
+        WHERE tramo.maxweight IS NULL
+           OR trim(tramo.maxweight) = '']) AS sin_dato_peso;
+\end{lstlisting}
+
+\textbf{Interpretación.} Ausencia de maxweight es incertidumbre, no autorización. El umbral corresponde al peso total del vehículo cargado; el peso de la mercancía por sí solo no lo sustituye. Formatos no reconocidos, límites por eje, dimensiones y acceso requieren evaluación propia. La variante estricta elimina las alternativas de NULL y texto vacío.
+
+\subsection*{Consulta para medir cobertura}
+\begin{lstlisting}
+MATCH ()-[r:TRAMO]->()
+RETURN count(*) AS total,
+  sum(CASE WHEN r.maxweight IS NULL OR trim(r.maxweight)=''
+           THEN 1 ELSE 0 END) AS sin_dato_peso;
+\end{lstlisting}
+La consulta está documentada como diagnóstico; no hay un porcentaje de cobertura conservado que pueda presentarse como medido.
+
+\subsection*{Restricciones todavía no implementadas}
+La carga no evalúa restricciones de giro, horarios, barreras, todas las reglas implícitas de acceso ni excepciones por vehículo. Los límites físicos siguen en texto y no se normalizan sus unidades. Los nodos no conservan todas sus etiquetas OSM. Para las restricciones de giro debe retomarse la fuente completa con relaciones OSM. La red es una representación académica consultable y no un enrutador de camiones certificado.
+
+\clearpage
+\section{Exportación GeoJSON y visualización geográfica}
+La vista Graph de Neo4j representa conectividad, pero su disposición visual no es un mapa geográfico. Para dibujar el recorrido se exportan las coordenadas en el orden del camino.
+
+\begin{lstlisting}
+MATCH (bogota:PuntoVial {osm_id: 5401630370})
+MATCH (medellin:PuntoVial {osm_id: 358010309})
+MATCH ruta = shortestPath((bogota)-[:TRAMO*]->(medellin))
+RETURN {type: 'LineString',
+        coordinates: [p IN nodes(ruta) | [p.lon, p.lat]]}
+       AS geojson;
+\end{lstlisting}
+GeoJSON requiere orden \textbf{longitud, latitud}. La salida recibida tenía 8.064 coordenadas, con inicio [-74.0721199, 4.7108907] y final [-75.5658924, 6.2476363]. Se documentó su conversión a una FeatureCollection válida, manteniendo la geometría recibida.
+
+\subsection*{Conversión del texto de Neo4j}
+El mapa Cypher puede mostrarse con claves sin comillas. Se copia únicamente el objeto de la columna geojson a \ruta{ruta_neo4j.txt}; se corrigen sus claves y se envuelve la geometría, sin alterar el orden de los puntos. La implementación y las validaciones completas están en \ruta{referencias/neo4j/05 Visualizacion en mapa.md}.
+
+\begin{lstlisting}[language=Python]
+import json, re
+from pathlib import Path
+texto = Path('ruta_neo4j.txt').read_text(encoding='utf-8')
+texto = re.sub(r'([,{]\s*)(coordinates|type)(\s*:)',
+               r'\1"\2"\3', texto)
+geometria = json.loads(texto)
+assert geometria['type'] == 'LineString'
+assert len(geometria['coordinates']) >= 2
+coleccion = {'type': 'FeatureCollection', 'features': [{
+    'type': 'Feature', 'properties': {}, 'geometry': geometria}]}
+Path('ruta.geojson').write_text(
+    json.dumps(coleccion, ensure_ascii=False, allow_nan=False),
+    encoding='utf-8')
+\end{lstlisting}
+
+\subsection*{Revisión del mapa}
+Abrir \url{https://geojson.io/}, pulsar Import y seleccionar \ruta{ruta.geojson}; acercar la vista a Colombia y revisar extremos y segmentos. También se puede pegar la FeatureCollection en el panel JSON. Si se necesita una ruta con filtro de peso, ese mismo filtro debe estar en la consulta que produjo el camino exportado: las coordenadas por sí solas no demuestran que se haya aplicado la regla de 30 toneladas.
+
+\textbf{Fuente de datos.} Datos de los colaboradores de OpenStreetMap, distribuidos bajo ODbL. La instantánea y sus copias se documentan en el inventario. Referencia de atribución: \url{https://www.openstreetmap.org/copyright}.
+
+\clearpage
+\section{Relación entre PostgreSQL, API REST y Neo4j}
+Los dos modelos representan necesidades complementarias. PostgreSQL protege identidades, pagos, recursos, manifiestos y liquidaciones; Neo4j conserva la geometría/topología vial y permite explorar caminos.
+
+\small\begin{tabularx}{\linewidth}{@{}p{3.6cm}YY@{}}
+\toprule Aspecto & Componente relacional / REST & Componente de grafo \\\midrule
+Persistencia & PostgreSQL transporte, esquema public. & Neo4j en el volumen neo4j\_transporte\_data. \\
+Identidad de ubicación & Departamento y municipio; coordenadas de interés externas al recorrido. & PuntoVial con osm\_id, lat y lon. \\
+Ruta & ruta: origen, destino, distancia, tiempo, costo, algoritmo, versión y geometría. & Camino dirigido entre puntos; sus aristas conservan distancia y atributos viales. \\
+Segmento & ruta\_segmento con orden e id\_carretera\_neo4j. & TRAMO con osm\_way\_id, segment\_index y extremos. \\
+Acceso actual & Endpoints JDBC para rutas, segmentos y disponibilidad. & Neo4j Browser/Desktop y consultas Cypher. \\
+Integración automática & No implementada la llamada REST de enrutamiento al grafo. & Carga y consultas independientes; resultados todavía no sincronizados con PostgreSQL. \\
+\bottomrule\end{tabularx}\normalsize
+
+\subsection*{Lo realizado y el siguiente enlace técnico}
+Se cargó, verificó y consultó la red vial; se documentó la ruta de muestra y la salida geográfica. La API relacional está implementada y opera sobre transporte. Quedan por adaptar los identificadores TEST-* de los segmentos relacionales a las referencias OSM. osm\_way\_id identifica la vía, no basta por sí solo para identificar cada segmento dirigido; deben preservarse posición y extremos al definir ese contrato.
+
+El enlace futuro debe seleccionar puntos de carga/descarga, ejecutar el algoritmo escogido con sus restricciones, ordenar los tramos y persistir cabecera/segmentos de la ruta de forma coherente. También debe registrar la versión del grafo y distinguir distancia calculada de tiempo o costo estimados. Esta descripción es el trabajo pendiente, no una afirmación de que ya exista un endpoint que lo complete.
+
+\subsection*{Archivos para localizar la implementación}
+\small\begin{tabularx}{\linewidth}{@{}p{8.8cm}Y@{}}
+\toprule Ruta en Transporte Manints & Función \\\midrule
+\ruta{NOSQL/scripts/osm_a_neo4j.py} & Distancia, sentidos y exportación CSV. \\
+\ruta{NOSQL/scripts/importar.sh} & Importación masiva en volumen independiente. \\
+\ruta{NOSQL/scripts/iniciar.sh} & Creación inicial del contenedor y credencial local. \\
+\ruta{NOSQL/scripts/verificar.sh} & Conteos, muestra de conexión e índices. \\
+\ruta{NOSQL/consultas.cypher} & Restricción y consultas básicas. \\
+\ruta{NOSQL/informes/} & Inventario y registros de conversión/importación. \\
+\ruta{Documentacion Transporte Manints/NOSQL/} & Limpieza, grafo, consultas y GeoJSON. \\
+\bottomrule\end{tabularx}\normalsize
+
+\textbf{Cierre de la ampliación.} Se mantiene la Entrega 2 y se añaden la implementación REST y el trabajo NoSQL con sus evidencias disponibles. El código fuente del documento sigue en LaTeX; las cifras históricas no se reemplazan por cifras actuales sin explicar el cambio. La carpeta de referencias conserva el PDF previo y los registros usados, sin las credenciales ni los datos masivos.

@@ -1,0 +1,582 @@
+[
+  {
+    "archivo": "carreteras_colombia.osm.pbf",
+    "bytes": 115151740,
+    "sha256": "24b4ae7cd8c4f4f2a017127f5276949b77e375d82e4b91a7c482fbbcdea916fb",
+    "copia_verificada": true,
+    "info": {
+      "file": {
+        "name": "/home/ticonksy/Downloads/carreteras_colombia.osm.pbf",
+        "format": "PBF",
+        "compression": "none",
+        "size": 115151740
+      },
+      "header": {
+        "boxes": [
+          [
+            -83.23104,
+            -4.25732,
+            -66.8147199,
+            16.5940699
+          ]
+        ],
+        "with_history": false,
+        "option": {
+          "generator": "osmium/1.19.0",
+          "osmosis_replication_base_url": "https://download.geofabrik.de/south-america/colombia-updates",
+          "osmosis_replication_sequence_number": "4975",
+          "osmosis_replication_timestamp": "2026-11-15T21:22:28Z",
+          "pbf_dense_nodes": "true",
+          "pbf_optional_feature_0": "Sort.Type_then_ID",
+          "sorting": "Type_then_ID",
+          "timestamp": "2026-11-15T21:22:28Z"
+        }
+      },
+      "data": {
+        "bbox": [
+          -81.7353937,
+          -4.2587552,
+          -66.8306552,
+          15.7974234
+        ],
+        "timestamp": {
+          "first": "2008-04-28T23:01:39Z",
+          "last": "2026-11-15T20:00:37Z"
+        },
+        "objects_ordered": true,
+        "multiple_versions": false,
+        "crc32": "c5c31b32",
+        "count": {
+          "changesets": 0,
+          "nodes": 14365780,
+          "ways": 1161199,
+          "relations": 0
+        },
+        "minid": {
+          "changesets": 0,
+          "nodes": 4116109,
+          "ways": 8038327,
+          "relations": 0
+        },
+        "maxid": {
+          "changesets": 0,
+          "nodes": 14381876451,
+          "ways": 1579958057,
+          "relations": 0
+        },
+        "buffers": {
+          "count": 18512,
+          "size": 1182857136,
+          "capacity": 1213202432
+        },
+        "metadata": {
+          "all_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          },
+          "some_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          }
+        }
+      }
+    },
+    "error": ""
+  },
+  {
+    "archivo": "colombia-261115.osm.pbf",
+    "bytes": 334426025,
+    "sha256": "3a7b6af32b4d992be294707e55340c0c40cbdca5b75cde550e21725ed8be7d1b",
+    "copia_verificada": true,
+    "info": {
+      "file": {
+        "name": "/home/ticonksy/Downloads/colombia-261115.osm.pbf",
+        "format": "PBF",
+        "compression": "none",
+        "size": 334426025
+      },
+      "header": {
+        "boxes": [
+          [
+            -83.23104,
+            -4.25732,
+            -66.8147199,
+            16.5940699
+          ]
+        ],
+        "with_history": false,
+        "option": {
+          "generator": "osmium/1.16.0",
+          "osmosis_replication_base_url": "https://download.geofabrik.de/south-america/colombia-updates",
+          "osmosis_replication_sequence_number": "4975",
+          "osmosis_replication_timestamp": "2026-11-15T21:22:28Z",
+          "pbf_dense_nodes": "true",
+          "pbf_optional_feature_0": "Sort.Type_then_ID",
+          "sorting": "Type_then_ID",
+          "timestamp": "2026-11-15T21:22:28Z"
+        }
+      },
+      "data": {
+        "bbox": [
+          -85.9498165,
+          -52.8027348,
+          -64.8146352,
+          26.0037885
+        ],
+        "timestamp": {
+          "first": "2007-06-29T09:48:27Z",
+          "last": "2026-11-15T20:29:11Z"
+        },
+        "objects_ordered": true,
+        "multiple_versions": false,
+        "crc32": "b38b0cb4",
+        "count": {
+          "changesets": 0,
+          "nodes": 48606402,
+          "ways": 5337823,
+          "relations": 38593
+        },
+        "minid": {
+          "changesets": 0,
+          "nodes": 4116109,
+          "ways": 8038327,
+          "relations": 3898
+        },
+        "maxid": {
+          "changesets": 0,
+          "nodes": 14381934331,
+          "ways": 1579968143,
+          "relations": 22068776
+        },
+        "buffers": {
+          "count": 65770,
+          "size": 4200706600,
+          "capacity": 4316594176
+        },
+        "metadata": {
+          "all_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          },
+          "some_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          }
+        }
+      }
+    },
+    "error": ""
+  },
+  {
+    "archivo": "colombia_access_excepciones.osm.pbf",
+    "bytes": 2344,
+    "sha256": "18de4090b7c8eb6a0339858d77bb77acc04f9ccc9a73337030fcf1d9c9140cc6",
+    "copia_verificada": true,
+    "info": null,
+    "error": "Geometry error: Invalid location. Usually this means a node was missing from the input data."
+  },
+  {
+    "archivo": "colombia_access_prohibido.osm.pbf",
+    "bytes": 134787,
+    "sha256": "406fb0e1ae32f6ab0b440d661af813f7c69e274073db19635cfb625d9c50124a",
+    "copia_verificada": true,
+    "info": null,
+    "error": "Geometry error: Invalid location. Usually this means a node was missing from the input data."
+  },
+  {
+    "archivo": "colombia_hgv_autorizado.osm.pbf",
+    "bytes": 4035,
+    "sha256": "36944b9e284273df1ae138cb89a2973bfe290ff5e4b8e5d2b5fd9313ae37d1fa",
+    "copia_verificada": true,
+    "info": {
+      "file": {
+        "name": "/home/ticonksy/Downloads/colombia_hgv_autorizado.osm.pbf",
+        "format": "PBF",
+        "compression": "none",
+        "size": 4035
+      },
+      "header": {
+        "boxes": [
+          [
+            -83.23104,
+            -4.25732,
+            -66.8147199,
+            16.5940699
+          ]
+        ],
+        "with_history": false,
+        "option": {
+          "generator": "osmium/1.19.0",
+          "osmosis_replication_base_url": "https://download.geofabrik.de/south-america/colombia-updates",
+          "osmosis_replication_sequence_number": "4975",
+          "osmosis_replication_timestamp": "2026-11-15T21:22:28Z",
+          "pbf_dense_nodes": "true",
+          "pbf_optional_feature_0": "Sort.Type_then_ID",
+          "sorting": "Type_then_ID",
+          "timestamp": "2026-11-15T21:22:28Z"
+        }
+      },
+      "data": {
+        "bbox": [
+          -76.4301132,
+          3.7670127,
+          -72.5607075,
+          11.1169249
+        ],
+        "timestamp": {
+          "first": "2012-07-18T17:40:18Z",
+          "last": "2026-11-11T03:38:22Z"
+        },
+        "objects_ordered": true,
+        "multiple_versions": false,
+        "crc32": "f0f6dab",
+        "count": {
+          "changesets": 0,
+          "nodes": 251,
+          "ways": 16,
+          "relations": 0
+        },
+        "minid": {
+          "changesets": 0,
+          "nodes": 307730503,
+          "ways": 81111185,
+          "relations": 0
+        },
+        "maxid": {
+          "changesets": 0,
+          "nodes": 13603074552,
+          "ways": 1577605473,
+          "relations": 0
+        },
+        "buffers": {
+          "count": 2,
+          "size": 22368,
+          "capacity": 131072
+        },
+        "metadata": {
+          "all_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          },
+          "some_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          }
+        }
+      }
+    },
+    "error": ""
+  },
+  {
+    "archivo": "colombia_hgv_prohibido.osm.pbf",
+    "bytes": 31343,
+    "sha256": "4c80f89287d4ff9c0d2953b30800e7d70092306652f161867a52833dc242f6ed",
+    "copia_verificada": true,
+    "info": null,
+    "error": "Geometry error: Invalid location. Usually this means a node was missing from the input data."
+  },
+  {
+    "archivo": "colombia_motor_vehicle_prohibido.osm.pbf",
+    "bytes": 27528,
+    "sha256": "869d34716db2f3c540594a7788be3aa1c78061d013570522510e2a02558548f0",
+    "copia_verificada": true,
+    "info": null,
+    "error": "Geometry error: Invalid location. Usually this means a node was missing from the input data."
+  },
+  {
+    "archivo": "colombia_restricciones_explicitas.osm.pbf",
+    "bytes": 177411,
+    "sha256": "c6d189bad4222efbb3245896a7c7a93e7d4603470a794bfcbe0107987235b3d3",
+    "copia_verificada": true,
+    "info": null,
+    "error": "Geometry error: Invalid location. Usually this means a node was missing from the input data."
+  },
+  {
+    "archivo": "colombia_transporte_candidatas.osm.pbf",
+    "bytes": 83439129,
+    "sha256": "8ed9e2d8ce385f8058c5e1ba4efd09b07f537fb6f9f1c115f18323737eddb220",
+    "copia_verificada": true,
+    "info": {
+      "file": {
+        "name": "/home/ticonksy/Downloads/colombia_transporte_candidatas.osm.pbf",
+        "format": "PBF",
+        "compression": "none",
+        "size": 83439129
+      },
+      "header": {
+        "boxes": [
+          [
+            -83.23104,
+            -4.25732,
+            -66.8147199,
+            16.5940699
+          ]
+        ],
+        "with_history": false,
+        "option": {
+          "generator": "osmium/1.19.0",
+          "osmosis_replication_base_url": "https://download.geofabrik.de/south-america/colombia-updates",
+          "osmosis_replication_sequence_number": "4975",
+          "osmosis_replication_timestamp": "2026-11-15T21:22:28Z",
+          "pbf_dense_nodes": "true",
+          "pbf_optional_feature_0": "Sort.Type_then_ID",
+          "sorting": "Type_then_ID",
+          "timestamp": "2026-11-15T21:22:28Z"
+        }
+      },
+      "data": {
+        "bbox": [
+          -81.7353937,
+          -4.2586935,
+          -66.9520576,
+          13.3854526
+        ],
+        "timestamp": {
+          "first": "2008-04-28T23:01:39Z",
+          "last": "2026-11-15T20:00:37Z"
+        },
+        "objects_ordered": true,
+        "multiple_versions": false,
+        "crc32": "1dd17e29",
+        "count": {
+          "changesets": 0,
+          "nodes": 9369573,
+          "ways": 841037,
+          "relations": 0
+        },
+        "minid": {
+          "changesets": 0,
+          "nodes": 4116109,
+          "ways": 8038327,
+          "relations": 0
+        },
+        "maxid": {
+          "changesets": 0,
+          "nodes": 14381876451,
+          "ways": 1579940692,
+          "relations": 0
+        },
+        "buffers": {
+          "count": 12319,
+          "size": 786009688,
+          "capacity": 807337984
+        },
+        "metadata": {
+          "all_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          },
+          "some_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          }
+        }
+      }
+    },
+    "error": ""
+  },
+  {
+    "archivo": "colombia_transporte_filtrado_temporal.osm.pbf",
+    "bytes": 82097930,
+    "sha256": "6ec3ecd2624ffc6c7a011730a5e8a1cb4fe1819f678ece600d902e13d3e33b4c",
+    "copia_verificada": true,
+    "info": {
+      "file": {
+        "name": "/home/ticonksy/Downloads/colombia_transporte_filtrado_temporal.osm.pbf",
+        "format": "PBF",
+        "compression": "none",
+        "size": 82097930
+      },
+      "header": {
+        "boxes": [
+          [
+            -83.23104,
+            -4.25732,
+            -66.8147199,
+            16.5940699
+          ]
+        ],
+        "with_history": false,
+        "option": {
+          "generator": "osmium/1.19.0",
+          "osmosis_replication_base_url": "https://download.geofabrik.de/south-america/colombia-updates",
+          "osmosis_replication_sequence_number": "4975",
+          "osmosis_replication_timestamp": "2026-11-15T21:22:28Z",
+          "pbf_dense_nodes": "true",
+          "pbf_optional_feature_0": "Sort.Type_then_ID",
+          "sorting": "Type_then_ID",
+          "timestamp": "2026-11-15T21:22:28Z"
+        }
+      },
+      "data": {
+        "bbox": [
+          -81.7353937,
+          -4.2586935,
+          -66.9520576,
+          13.3854526
+        ],
+        "timestamp": {
+          "first": "2008-04-28T23:01:39Z",
+          "last": "2026-11-15T20:00:37Z"
+        },
+        "objects_ordered": true,
+        "multiple_versions": false,
+        "crc32": "980656ff",
+        "count": {
+          "changesets": 0,
+          "nodes": 9369573,
+          "ways": 786853,
+          "relations": 0
+        },
+        "minid": {
+          "changesets": 0,
+          "nodes": 4116109,
+          "ways": 8038327,
+          "relations": 0
+        },
+        "maxid": {
+          "changesets": 0,
+          "nodes": 14381876451,
+          "ways": 1579940692,
+          "relations": 0
+        },
+        "buffers": {
+          "count": 12151,
+          "size": 774767336,
+          "capacity": 796327936
+        },
+        "metadata": {
+          "all_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          },
+          "some_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          }
+        }
+      }
+    },
+    "error": ""
+  },
+  {
+    "archivo": "colombia_transporte_final.osm.pbf",
+    "bytes": 80530876,
+    "sha256": "514139965b1f6b87b0c78cfa315d368fd25d7234a1d2cdb7cf7071b9da281568",
+    "copia_verificada": true,
+    "info": {
+      "file": {
+        "name": "/home/ticonksy/Downloads/colombia_transporte_final.osm.pbf",
+        "format": "PBF",
+        "compression": "none",
+        "size": 80530876
+      },
+      "header": {
+        "boxes": [
+          [
+            -83.23104,
+            -4.25732,
+            -66.8147199,
+            16.5940699
+          ]
+        ],
+        "with_history": false,
+        "option": {
+          "generator": "osmium/1.19.0",
+          "osmosis_replication_base_url": "https://download.geofabrik.de/south-america/colombia-updates",
+          "osmosis_replication_sequence_number": "4975",
+          "osmosis_replication_timestamp": "2026-11-15T21:22:28Z",
+          "pbf_dense_nodes": "true",
+          "pbf_optional_feature_0": "Sort.Type_then_ID",
+          "sorting": "Type_then_ID",
+          "timestamp": "2026-11-15T21:22:28Z"
+        }
+      },
+      "data": {
+        "bbox": [
+          -81.7353937,
+          -4.2586935,
+          -66.9520576,
+          13.3854526
+        ],
+        "timestamp": {
+          "first": "2008-04-28T23:01:39Z",
+          "last": "2026-11-15T20:00:37Z"
+        },
+        "objects_ordered": true,
+        "multiple_versions": false,
+        "crc32": "68c50e5e",
+        "count": {
+          "changesets": 0,
+          "nodes": 9101814,
+          "ways": 786853,
+          "relations": 0
+        },
+        "minid": {
+          "changesets": 0,
+          "nodes": 4116109,
+          "ways": 8038327,
+          "relations": 0
+        },
+        "maxid": {
+          "changesets": 0,
+          "nodes": 14381875998,
+          "ways": 1579940692,
+          "relations": 0
+        },
+        "buffers": {
+          "count": 11902,
+          "size": 759346800,
+          "capacity": 780009472
+        },
+        "metadata": {
+          "all_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          },
+          "some_objects": {
+            "version": true,
+            "timestamp": true,
+            "changeset": false,
+            "user": false,
+            "uid": false
+          }
+        }
+      }
+    },
+    "error": ""
+  }
+]

@@ -1,0 +1,19 @@
+ENTREGA 2 AMPLIADA — API REST Y NEO4J
+
+Archivo principal: EntregaFinal_Ampliada.tex
+
+Conservar juntas las carpetas secciones/, figuras/, evidencias/ y referencias/.
+Compilar desde esta carpeta dos veces:
+
+pdflatex -interaction=nonstopmode -halt-on-error EntregaFinal_Ampliada.tex
+pdflatex -interaction=nonstopmode -halt-on-error EntregaFinal_Ampliada.tex
+
+01_entrega2_conservada.tex conserva el cuerpo del fuente recuperado de la Entrega 2,
+con el panorama del PDF suministrado y la imagen ER indicada por el autor.
+02_api_rest.tex añade la implementación REST y su evidencia.
+03_neo4j.tex añade dataset, modelo, carga, consultas, peso, GeoJSON y relación entre bases.
+
+El PDF original se conserva en referencias/entrega2/Entrega2_original.pdf.
+No se incluyen contraseñas de administración, .env.neo4j ni los PBF/CSV masivos.
+Los registros Neo4j se incluyen como evidencia histórica; el documento no afirma
+que la API ya calcule rutas automáticamente mediante el grafo.

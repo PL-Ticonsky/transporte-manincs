@@ -1,0 +1,112 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.85cm]{geometry}
+\usepackage{graphicx,longtable,booktabs,array,ragged2e}
+\PassOptionsToPackage{obeyspaces}{url}
+\usepackage{xcolor,hyperref,xurl,fancyhdr,enumitem,titlesec,caption}
+\usepackage[most]{tcolorbox}
+\definecolor{navy}{HTML}{102A50}
+\definecolor{blue}{HTML}{214675}
+\definecolor{gold}{HTML}{D5A04B}
+\definecolor{pale}{HTML}{EAF0F7}
+\definecolor{lightgray}{HTML}{F3F5F8}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\setlist[itemize]{nosep,leftmargin=17pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Transporte Manints}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\thesection}{2.\arabic{section}}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection.}{.7em}{}
+\titleformat{name=\section,numberless}{\Large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{name=\subsection,numberless}{\large\bfseries\color{navy}}{}{0pt}{}
+\captionsetup{font=small,labelfont={bf,color=navy}}
+\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.4em}}\makeatother
+
+\usepackage{tabularx,listings}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{blue!35},backgroundcolor=\color{lightgray},aboveskip=6pt,belowskip=6pt}
+\hypersetup{pdftitle={Transporte Manints - Entrega 2 ampliada con API REST y Neo4j},pdfauthor={Josué Urrego López}}
+
+\begin{document}\shorthandoff{"}\pagenumbering{gobble}
+\begin{titlepage}
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=4mm,boxrule=0pt,height=2.15cm,valign=center]
+\centering\color{white}{\Large Universidad Distrital Francisco José de Caldas\par}
+{\normalsize Facultad de Ingeniería \textbullet\ Ingeniería de Sistemas\par}
+\end{tcolorbox}
+\vspace{.6cm}
+\noindent\color{gold}\rule{.23\textwidth}{1.2pt}\hfill\color{navy}\rule{.48\textwidth}{1.2pt}\hfill\color{gold}\rule{.23\textwidth}{1.2pt}
+\vspace{.45cm}
+\begin{center}
+{\large\bfseries\color{navy} BASES DE DATOS AVANZADAS\par}
+\vspace{.25cm}
+{\fontsize{30}{33}\selectfont\color{navy} Transporte Manints\par}
+\vspace{.35cm}
+\begin{tcolorbox}[colback=pale,colframe=blue,arc=3mm,boxrule=.6pt,width=.9\textwidth]
+\centering{\Large\color{navy} Entrega 2 ampliada: entrega final\par}
+\small Modelo relacional, API REST y base vial en Neo4j
+\end{tcolorbox}
+\end{center}
+\vspace{.35cm}
+\noindent\begin{minipage}[t]{.31\textwidth}
+\begin{tcolorbox}[colback=lightgray,colframe=gold,arc=2mm,height=1.32cm,valign=center]
+\centering\small\bfseries Modelo relacional\\\normalfont Diagrama completo
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\textwidth}
+\begin{tcolorbox}[colback=lightgray,colframe=gold,arc=2mm,height=1.32cm,valign=center]
+\centering\small\bfseries API REST\\\normalfont Java y JdbcTemplate
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\textwidth}
+\begin{tcolorbox}[colback=lightgray,colframe=gold,arc=2mm,height=1.32cm,valign=center]
+\centering\small\bfseries Neo4j\\\normalfont Red vial de Colombia
+\end{tcolorbox}
+\end{minipage}
+\vspace{.7cm}
+\begin{tcolorbox}[colback=white,colframe=blue,arc=3mm,boxrule=.6pt,title={\color{white}Autor},colbacktitle=blue]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll}
+\textbf{Nombre} & \textbf{Código}\\\midrule
+Josué Urrego López & 20222020131
+\end{tabular*}
+\end{tcolorbox}
+\vspace{.3cm}
+\begin{tcolorbox}[colback=lightgray,colframe=lightgray,arc=3mm,boxrule=0pt]
+\begin{tabular}{@{}p{2.6cm}p{11.8cm}@{}}
+\textbf{Docente} & René Alejandro Lobo Quintero\\
+\textbf{Asignatura} & Bases de Datos Avanzadas\\
+\textbf{Proyecto} & Sistema de gestión de transporte y operación logística
+\end{tabular}
+\end{tcolorbox}
+\vfill
+\begin{center}\color{navy}\rule{.84\textwidth}{.5pt}\\[.2cm]
+{\large Bogotá D. C., Colombia}\par
+{\small 2 de diciembre de 2026}
+\end{center}
+\end{titlepage}\pagenumbering{arabic}
+
+\tableofcontents
+\vspace{.3cm}
+\begin{tcolorbox}[colback=pale,colframe=blue,arc=2mm,boxrule=.6pt]
+\textbf{Cómo leer esta ampliación.} Se conserva el contenido de la Entrega 2: panorama, modelo, matriz de relaciones, scripts, datos, reglas, procedimientos, triggers, pruebas y diseño transaccional. Las cifras y los alcances de esa parte corresponden al paquete presentado el 13 de noviembre. A continuación se añaden la implementación REST y la base vial Neo4j. Las diferencias actuales se explican en las nuevas secciones; la imagen ER es la suministrada por el autor.
+\end{tcolorbox}
+\clearpage
+\input{secciones/01_entrega2_conservada}
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{3.\arabic{section}}
+\section*{Ampliación I: API REST y aplicativo integrado}
+\addcontentsline{toc}{section}{Ampliación I: API REST y aplicativo integrado}
+\input{secciones/02_api_rest}
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{4.\arabic{section}}
+\section*{Ampliación II: base vial de Colombia en Neo4j}
+\addcontentsline{toc}{section}{Ampliación II: base vial de Colombia en Neo4j}
+\input{secciones/03_neo4j}
+\end{document}

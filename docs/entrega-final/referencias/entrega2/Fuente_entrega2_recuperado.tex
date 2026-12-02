@@ -1,0 +1,269 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.85cm]{geometry}
+\usepackage{graphicx,longtable,booktabs,array,ragged2e}
+\usepackage{xcolor,hyperref,xurl,fancyhdr,enumitem,titlesec,caption}
+\usepackage[most]{tcolorbox}
+\definecolor{navy}{HTML}{102A50}
+\definecolor{blue}{HTML}{214675}
+\definecolor{gold}{HTML}{D5A04B}
+\definecolor{pale}{HTML}{EAF0F7}
+\definecolor{lightgray}{HTML}{F3F5F8}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\setlist[itemize]{nosep,leftmargin=17pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Transporte Manints}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\thesection}{2.\arabic{section}}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection.}{.7em}{}
+\titleformat{name=\section,numberless}{\Large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{name=\subsection,numberless}{\large\bfseries\color{navy}}{}{0pt}{}
+\captionsetup{font=small,labelfont={bf,color=navy}}
+\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.4em}}\makeatother
+\begin{document}\shorthandoff{"}\pagenumbering{gobble}
+\begin{titlepage}
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=4mm,boxrule=0pt,height=2.15cm,valign=center]
+\centering\color{white}{\Large Universidad Distrital Francisco José de Caldas\par}
+{\normalsize Facultad de Ingeniería \textbullet\ Ingeniería de Sistemas\par}
+\end{tcolorbox}
+\vspace{.6cm}
+\noindent\color{gold}\rule{.23\textwidth}{1.2pt}\hfill\color{navy}\rule{.48\textwidth}{1.2pt}\hfill\color{gold}\rule{.23\textwidth}{1.2pt}
+\vspace{.45cm}
+\begin{center}
+{\large\bfseries\color{navy} BASES DE DATOS AVANZADAS\par}
+\vspace{.25cm}
+{\fontsize{30}{33}\selectfont\color{navy} Transporte Manints\par}
+\vspace{.35cm}
+\begin{tcolorbox}[colback=pale,colframe=blue,arc=3mm,boxrule=.6pt,width=.9\textwidth]
+\centering{\Large\color{navy} Segunda entrega del proyecto\par}
+\small Modelo de datos, implementación y lógica en PostgreSQL
+\end{tcolorbox}
+\end{center}
+\vspace{.35cm}
+\noindent\begin{minipage}[t]{.31\textwidth}
+\begin{tcolorbox}[colback=lightgray,colframe=gold,arc=2mm,height=1.32cm,valign=center]
+\centering\small\bfseries Modelo relacional\\\normalfont Diagrama completo
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\textwidth}
+\begin{tcolorbox}[colback=lightgray,colframe=gold,arc=2mm,height=1.32cm,valign=center]
+\centering\small\bfseries PostgreSQL\\\normalfont Esquema y datos
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\textwidth}
+\begin{tcolorbox}[colback=lightgray,colframe=gold,arc=2mm,height=1.32cm,valign=center]
+\centering\small\bfseries Lógica de negocio\\\normalfont Procedimientos y triggers
+\end{tcolorbox}
+\end{minipage}
+\vspace{.7cm}
+\begin{tcolorbox}[colback=white,colframe=blue,arc=3mm,boxrule=.6pt,title={\color{white}Autor},colbacktitle=blue]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll}
+\textbf{Nombre} & \textbf{Código}\\\midrule
+Josué Urrego López & 20222020131
+\end{tabular*}
+\end{tcolorbox}
+\vspace{.3cm}
+\begin{tcolorbox}[colback=lightgray,colframe=lightgray,arc=3mm,boxrule=0pt]
+\begin{tabular}{@{}p{2.6cm}p{11.8cm}@{}}
+\textbf{Docente} & René Alejandro Lobo Quintero\\
+\textbf{Asignatura} & Bases de Datos Avanzadas\\
+\textbf{Proyecto} & Sistema de gestión de transporte y operación logística
+\end{tabular}
+\end{tcolorbox}
+\vfill
+\begin{center}\color{navy}\rule{.84\textwidth}{.5pt}\\[.2cm]
+{\large Bogotá D. C., Colombia}\par
+{\small 13 de noviembre de 2026}
+\end{center}
+\end{titlepage}\pagenumbering{arabic}
+\tableofcontents\clearpage
+\section*{Resumen de la entrega}\addcontentsline{toc}{section}{Resumen de la entrega}
+Esta entrega convierte el diseño de Transporte Manints en un paquete reproducible para PostgreSQL. Se incluyen un modelo relacional de 53 tablas, datos representativos, tres procedimientos de casos de uso, dos triggers y pruebas con salidas reales de \texttt{psql}. Los cuatro scripts se ejecutaron sobre una base vacía y se eliminó la base temporal al terminar.
+
+El documento previo describía procedimientos y reglas, pero no asignaba identificadores RF y RN a los casos elegidos. Por ello se fijan aquí \textbf{RF-01 a RF-03 y RN-01 a RN-08} como correspondencia explícita para esta entrega. Las tablas operativas y de auditoría se mantienen; las nuevas validaciones se señalan en \texttt{01\_create.sql}. La API Java existente sigue usando JDBC; los procedimientos de este paquete demuestran la lógica exigida dentro de la base.
+
+\section{Modelo de datos}
+El diagrama relacional de la figura 1 muestra las 53 tablas del proyecto en una sola imagen PNG, con sus columnas, tipos de dato, llaves primarias, llaves foráneas y cardinalidades. La lista de entidades se contrastó con las 53 tablas del script \texttt{01\_create.sql}. La imagen se conserva en alta resolución para poder ampliarla al leer el PDF. La matriz posterior enumera las 40 relaciones implementadas como llaves foráneas y facilita consultar sus extremos.
+
+El diseño separa identidades y roles, territorio, comercial, flota, operación y finanzas. \texttt{ruta\_segmento} resuelve la composición de rutas; \texttt{audit\_*} guarda instantáneas o eventos de cambio en tablas independientes. La carga inicial de auditoría se etiqueta \texttt{IMPORTACION\_INICIAL}; no se presenta como si la hubieran producido triggers. Las cotizaciones posteriores sí se registran por el trigger \texttt{trg\_auditar\_cotizacion}.
+
+\clearpage
+\subsection*{Diagrama relacional}
+La figura reúne el esquema completo de Transporte Manints. Se presenta como una sola imagen, de acuerdo con el diagrama final del proyecto.
+
+\begin{center}
+\includegraphics[width=.97\linewidth,height=.73\textheight,keepaspectratio]{diagrama_transporte_manints.png}
+\captionof{figure}{Modelo relacional completo de Transporte Manints. Diagrama PNG original, con tablas, atributos, claves y relaciones.}
+\end{center}
+\clearpage
+\subsection*{Matriz de relaciones y cardinalidades}
+El valor de cada llave foránea es obligatorio cuando la columna aparece como NN. Todas las 40 llaves foráneas tienen \texttt{ON DELETE RESTRICT} explícito en el script. La matriz detalla todas las relaciones del diagrama.
+\small
+\begin{longtable}{p{6.2cm}p{4.7cm}p{2.4cm}}
+\toprule Hija y columna FK & Tabla padre y PK & Cardinalidad \\\midrule\endhead
+\nolinkurl{admin.cedula} & \nolinkurl{usuario.cedula} & \nolinkurl{1:0..1} \\
+\nolinkurl{analista.cedula} & \nolinkurl{usuario.cedula} & \nolinkurl{1:0..1} \\
+\nolinkurl{arriendo_semirremolque.placa_semirremolque} & \nolinkurl{semirremolque.placa} & \nolinkurl{1:0..N} \\
+\nolinkurl{arriendo_tractocamion.placa_tractocamion} & \nolinkurl{tractocamion.placa} & \nolinkurl{1:0..N} \\
+\nolinkurl{audit_multa.id_multa} & \nolinkurl{multa.id_multa} & \nolinkurl{1:0..N} \\
+\nolinkurl{bodega.cedula_gerente} & \nolinkurl{gerente.cedula} & \nolinkurl{1:0..1} \\
+\nolinkurl{bodega.id_municipio} & \nolinkurl{municipio.id_municipio} & \nolinkurl{1:0..N} \\
+\nolinkurl{bodega.nit_proveedor} & \nolinkurl{proveedor.nit} & \nolinkurl{1:0..N} \\
+\nolinkurl{conductor.cedula} & \nolinkurl{usuario.cedula} & \nolinkurl{1:0..1} \\
+\nolinkurl{cotizacion_solicitud.cedula_analista} & \nolinkurl{analista.cedula} & \nolinkurl{1:0..N} \\
+\nolinkurl{cotizacion_solicitud.id_solicitud} & \nolinkurl{solicitud.id_solicitud} & \nolinkurl{1:0..N} \\
+\nolinkurl{gerente.cedula} & \nolinkurl{usuario.cedula} & \nolinkurl{1:0..1} \\
+\nolinkurl{gestor_rutas.cedula} & \nolinkurl{usuario.cedula} & \nolinkurl{1:0..1} \\
+\nolinkurl{liquidacion_conductor.id_manifiesto} & \nolinkurl{manifiesto.id_manifiesto} & \nolinkurl{1:0..1} \\
+\nolinkurl{liquidacion_semirremolque.id_manifiesto} & \nolinkurl{manifiesto.id_manifiesto} & \nolinkurl{1:0..1} \\
+\nolinkurl{liquidacion_tractocamion.id_manifiesto} & \nolinkurl{manifiesto.id_manifiesto} & \nolinkurl{1:0..1} \\
+\nolinkurl{manifiesto.cedula_admin} & \nolinkurl{admin.cedula} & \nolinkurl{1:0..N} \\
+\nolinkurl{manifiesto.cedula_conductor} & \nolinkurl{conductor.cedula} & \nolinkurl{1:0..N} \\
+\nolinkurl{manifiesto.id_pago_proveedor} & \nolinkurl{pago_proveedor.id_pago_proveedor} & \nolinkurl{1:0..1} \\
+\nolinkurl{manifiesto.id_ruta} & \nolinkurl{ruta.id_ruta} & \nolinkurl{1:0..N} \\
+\nolinkurl{manifiesto.placa_semirremolque} & \nolinkurl{semirremolque.placa} & \nolinkurl{1:0..N} \\
+\nolinkurl{manifiesto.placa_tractocamion} & \nolinkurl{tractocamion.placa} & \nolinkurl{1:0..N} \\
+\nolinkurl{multa.cedula_usuario} & \nolinkurl{usuario.cedula} & \nolinkurl{1:0..N} \\
+\nolinkurl{municipio.id_departamento} & \nolinkurl{departamento.id_departamento} & \nolinkurl{1:0..N} \\
+\nolinkurl{pago_proveedor.id_cotizacion} & \nolinkurl{cotizacion_solicitud.id_cotizacion} & \nolinkurl{1:0..1} \\
+\nolinkurl{pago_proveedor.nit_proveedor} & \nolinkurl{proveedor.nit} & \nolinkurl{1:0..N} \\
+\nolinkurl{propietario.cedula} & \nolinkurl{usuario.cedula} & \nolinkurl{1:0..1} \\
+\nolinkurl{proveedor.id_municipio} & \nolinkurl{municipio.id_municipio} & \nolinkurl{1:0..N} \\
+\nolinkurl{ruta.id_municipio_destino} & \nolinkurl{municipio.id_municipio} & \nolinkurl{1:0..N} \\
+\nolinkurl{ruta.id_municipio_origen} & \nolinkurl{municipio.id_municipio} & \nolinkurl{1:0..N} \\
+\nolinkurl{ruta_segmento.id_ruta} & \nolinkurl{ruta.id_ruta} & \nolinkurl{1:0..N} \\
+\nolinkurl{salario_base.cedula_conductor} & \nolinkurl{conductor.cedula} & \nolinkurl{1:0..N} \\
+\nolinkurl{semirremolque.cedula_propietario} & \nolinkurl{propietario.cedula} & \nolinkurl{1:0..N} \\
+\nolinkurl{solicitud.id_bodega_origen} & \nolinkurl{bodega.id_bodega} & \nolinkurl{1:0..N} \\
+\nolinkurl{solicitud.id_municipio_destino} & \nolinkurl{municipio.id_municipio} & \nolinkurl{1:0..N} \\
+\nolinkurl{solicitud.id_tipo_carga} & \nolinkurl{tipo_carga.id_tipo_carga} & \nolinkurl{1:0..N} \\
+\nolinkurl{sudo.cedula} & \nolinkurl{usuario.cedula} & \nolinkurl{1:0..1} \\
+\nolinkurl{telefono.cedula} & \nolinkurl{usuario.cedula} & \nolinkurl{1:0..N} \\
+\nolinkurl{tractocamion.cedula_propietario} & \nolinkurl{propietario.cedula} & \nolinkurl{1:0..N} \\
+\nolinkurl{usuario.id_municipio} & \nolinkurl{municipio.id_municipio} & \nolinkurl{1:0..N} \\
+\bottomrule\end{longtable}\normalsize
+
+\section{Script de creación}
+\nolinkurl{sql/01_create.sql} empieza una transacción y elimina con \texttt{DROP TABLE IF EXISTS ... CASCADE} las 53 tablas antes de recrearlas. Se probó dos veces seguidas en la misma base vacía sin error. Cada tabla tiene PK, las 40 relaciones tienen FK y \texttt{ON DELETE RESTRICT}, y se conservaron las restricciones de unicidad del modelo. Las reglas adicionales se documentan a continuación.
+
+\small\begin{longtable}{p{1.2cm}p{3.1cm}p{9.3cm}}
+\toprule Regla & Tabla & Restricción o mecanismo \\\midrule\endhead
+RN-01 & \texttt{solicitud} & \texttt{peso\_carga\_kg NOT NULL CHECK (>0)}. \\
+RN-02 & \nolinkurl{cotizacion_solicitud} & Tarifa y distancia \texttt{NOT NULL CHECK (>0)}. \\
+RN-03 & \nolinkurl{cotizacion_solicitud}, \texttt{multa} & Total de cotización y valor de multa no negativos. \\
+RN-04 & \texttt{pago\_proveedor}, \texttt{manifiesto} & \texttt{UNIQUE} en \texttt{id\_cotizacion} y \texttt{id\_pago\_proveedor}; cardinalidad uno a cero o uno. \\
+RN-05 & \texttt{tipo\_carga} & \texttt{codigo\_carga NOT NULL UNIQUE}. \\
+RN-06 & \texttt{solicitud} & \texttt{CHECK} de orden de fechas cuando ambas se informan. \\
+RN-07 & \nolinkurl{cotizacion_solicitud} & Trigger \texttt{BEFORE} rechaza analista inexistente o inactivo. \\
+RN-08 & \nolinkurl{audit_cotizacion_solicitud} & Trigger \texttt{AFTER} registra inserciones y cambios. \\
+\bottomrule\end{longtable}\normalsize
+
+Las nuevas columnas obligatorias, los \texttt{CHECK} y los valores \texttt{DEFAULT} se señalan con comentarios RN en \texttt{01\_create.sql}. Las reglas RN-07 y RN-08 viven en \texttt{03\_procedimientos\_triggers.sql} porque no son restricciones declarativas. La API Spring Boot de los talleres usa JDBC y mantiene el caso de uso de solicitud con cotización en un servicio \texttt{@Transactional}; eso no sustituye los procedimientos exigidos para esta entrega.
+
+\section{Datos de prueba}
+\nolinkurl{sql/02_datos.sql} se ejecutó completo después de 01. Todas las 53 tablas tienen al menos cinco filas y \texttt{solicitud}, la tabla de mayor movimiento elegida, contiene veinte. Los datos son ficticios pero representan municipios, mercancías, proveedores, equipos, fechas y estados de una operación de transporte. Las 24 tablas de auditoría reciben cinco instantáneas de carga inicial, identificadas como tales; los eventos generados por el trigger se agregan luego.
+
+\footnotesize\begin{longtable}{p{5.6cm}r@{\hspace{1cm}}p{5.6cm}r}
+\toprule Tabla & Filas & Tabla & Filas \\\midrule\endhead
+\nolinkurl{admin} & 5 & \nolinkurl{analista} & 6 \\
+\nolinkurl{arriendo_semirremolque} & 7 & \nolinkurl{arriendo_tractocamion} & 7 \\
+\nolinkurl{audit_admin} & 5 & \nolinkurl{audit_analista} & 5 \\
+\nolinkurl{audit_arriendo_semirremolque} & 5 & \nolinkurl{audit_arriendo_tractocamion} & 5 \\
+\nolinkurl{audit_bodega} & 5 & \nolinkurl{audit_conductor} & 5 \\
+\nolinkurl{audit_cotizacion_solicitud} & 5 & \nolinkurl{audit_gerente} & 5 \\
+\nolinkurl{audit_gestor_rutas} & 5 & \nolinkurl{audit_liquidacion_conductor} & 5 \\
+\nolinkurl{audit_liquidacion_semirremolque} & 5 & \nolinkurl{audit_liquidacion_tractocamion} & 5 \\
+\nolinkurl{audit_manifiesto} & 5 & \nolinkurl{audit_multa} & 5 \\
+\nolinkurl{audit_propietario} & 5 & \nolinkurl{audit_proveedor} & 5 \\
+\nolinkurl{audit_ruta} & 5 & \nolinkurl{audit_salario_base} & 5 \\
+\nolinkurl{audit_semirremolque} & 5 & \nolinkurl{audit_sudo} & 5 \\
+\nolinkurl{audit_telefono} & 5 & \nolinkurl{audit_tipo_carga} & 5 \\
+\nolinkurl{audit_tractocamion} & 5 & \nolinkurl{audit_usuario} & 5 \\
+\nolinkurl{bodega} & 5 & \nolinkurl{conductor} & 6 \\
+\nolinkurl{cotizacion_solicitud} & 10 & \nolinkurl{departamento} & 5 \\
+\nolinkurl{gerente} & 5 & \nolinkurl{gestor_rutas} & 5 \\
+\nolinkurl{liquidacion_conductor} & 6 & \nolinkurl{liquidacion_semirremolque} & 5 \\
+\nolinkurl{liquidacion_tractocamion} & 6 & \nolinkurl{manifiesto} & 6 \\
+\nolinkurl{multa} & 6 & \nolinkurl{municipio} & 10 \\
+\nolinkurl{pago_proveedor} & 8 & \nolinkurl{propietario} & 5 \\
+\nolinkurl{proveedor} & 5 & \nolinkurl{ruta} & 6 \\
+\nolinkurl{ruta_segmento} & 12 & \nolinkurl{salario_base} & 7 \\
+\nolinkurl{semirremolque} & 6 & \nolinkurl{solicitud} & 20 \\
+\nolinkurl{sudo} & 5 & \nolinkurl{telefono} & 20 \\
+\nolinkurl{tipo_carga} & 5 & \nolinkurl{tractocamion} & 6 \\
+\nolinkurl{usuario} & 18 &  &  \\
+\bottomrule\end{longtable}\normalsize
+\textbf{Tres restricciones que fallan a propósito.} Se ejecutaron en \texttt{psql} contra la base temporal después de la carga y de instalar los procedimientos. Estas son las primeras líneas reales devueltas por PostgreSQL; las sentencias completas constan en \texttt{04\_pruebas.sql}.
+\small\begin{longtable}{p{1.5cm}p{5.4cm}p{7.1cm}}
+\toprule Tipo & Sentencia & Error de PostgreSQL \\\midrule\endhead
+CHECK & \texttt{INSERT INTO solicitud (..., peso\_carga\_kg, ...) VALUES (..., -5, ...)} & \texttt{new row for relation "solicitud" violates check constraint "rn01\_peso\_solicitud"} \\
+FK & \texttt{INSERT INTO solicitud (id\_bodega\_origen, ...) VALUES (999999, ...)} & \texttt{insert or update on table "solicitud" violates foreign key constraint "fk\_solicitud\_id\_bodega\_origen"} \\
+UNIQUE & \texttt{INSERT INTO tipo\_carga (codigo\_carga, ...) VALUES ('SEC', ...)} & \texttt{duplicate key value violates unique constraint "tipo\_carga\_codigo\_carga\_key"} \\
+\bottomrule\end{longtable}\normalsize
+
+\section{Procedimientos almacenados y triggers}
+Los tres casos de uso se implementan con \texttt{CREATE PROCEDURE} y validaciones que terminan en \texttt{RAISE EXCEPTION}. Su numeración RF se asignó aquí porque el documento anterior no aportaba identificadores. Las llamadas siguientes y los SELECT de verificación son salidas reales de \texttt{psql}; 04 contiene las sentencias completas.
+
+\subsection*{RF-01 Registrar solicitud}
+\begin{longtable}{p{2.8cm}p{11.2cm}}
+\toprule Campo & Contenido \\\midrule\endhead
+Objeto & \texttt{sp\_registrar\_solicitud}. \\
+Parámetros & Bodega, municipio, tipo de carga, peso, descripción, recolección y entrega. \\
+Validaciones & Peso positivo; descripción; fechas ordenadas; existencia y actividad de bodega y tipo de carga; existencia de municipio. \\
+Tablas & Lee \texttt{bodega}, \texttt{municipio}, \texttt{tipo\_carga}; inserta en \texttt{solicitud}. \\
+Éxito & \texttt{CALL sp\_registrar\_solicitud(1,5,1,1250,...)} devuelve \texttt{CALL}; SELECT: \texttt{21 | pendiente | 1250}. \\
+Error & \texttt{CALL sp\_registrar\_solicitud(1,5,1,-1,...)} devuelve \texttt{ERROR: El peso debe ser mayor que cero}. \\
+\bottomrule\end{longtable}
+
+\subsection*{RF-02 Crear cotización}
+\begin{longtable}{p{2.8cm}p{11.2cm}}
+\toprule Campo & Contenido \\\midrule\endhead
+Objeto & \texttt{sp\_crear\_cotizacion}; triggers RN-07 y RN-08. \\
+Parámetros & Solicitud, cédula de analista, tarifa, distancia y duración. \\
+Validaciones & Solicitud existente y pendiente; analista activo; tarifa y distancia positivas. \texttt{SELECT ... FOR UPDATE} bloquea la solicitud. \\
+Tablas & Lee \texttt{solicitud}, \texttt{analista}, \texttt{usuario}; inserta \nolinkurl{cotizacion_solicitud}, actualiza \texttt{solicitud}; trigger inserta \nolinkurl{audit_cotizacion_solicitud}. \\
+Éxito & \texttt{CALL sp\_crear\_cotizacion(21,'1000000002',2.5,420,12)}: \texttt{CALL}; SELECT: \texttt{11 | 21 | 1312500.0 | pendiente}; auditoría: \texttt{11 | INSERT}. \\
+Error & \texttt{CALL sp\_crear\_cotizacion(999999,...)} devuelve \texttt{ERROR: La solicitud 999999 no existe}. \\
+\bottomrule\end{longtable}
+
+\subsection*{RF-03 Confirmar pago}
+\begin{longtable}{p{2.8cm}p{11.2cm}}
+\toprule Campo & Contenido \\\midrule\endhead
+Objeto & \texttt{sp\_confirmar\_pago}; trigger RN-08 si cambia la cotización. \\
+Parámetros & ID de cotización y NIT de proveedor. \\
+Validaciones & Cotización existente y aceptada; proveedor activo; pago no realizado. \texttt{SELECT ... FOR UPDATE} bloquea la cotización antes de leer el pago. \\
+Tablas & Lee \texttt{proveedor}; actualiza o crea \texttt{pago\_proveedor} y cambia \nolinkurl{cotizacion_solicitud} a pagada. \\
+Éxito & \texttt{CALL sp\_confirmar\_pago(7,'900000001-1')}: \texttt{CALL}; SELECT: \texttt{7 | realizado | pagada}. \\
+Error & Segunda llamada: \texttt{ERROR: La cotizacion 7 no esta aceptada}. No se duplica el pago. \\
+\bottomrule\end{longtable}
+
+\subsection*{Pruebas de los triggers}
+\textbf{BEFORE RN-07.} Un INSERT directo con el analista 1000000018, registrado pero inactivo, produjo: \texttt{ERROR: El analista 1000000018 no existe o esta inactivo}. El SELECT posterior devolvió cero cotizaciones de ese analista.
+
+\textbf{AFTER RN-08.} El \texttt{CALL sp\_crear\_cotizacion} insertó la cotización 11 y el SELECT de \nolinkurl{audit_cotizacion_solicitud} devolvió \texttt{11 | INSERT}. La fila de auditoría se produce dentro de la misma transacción que la cotización.
+
+\section{Diseño transaccional de un caso de uso}
+Se elige \textbf{RF-03 Confirmar pago}. Un pago duplicado o marcado como realizado sin cambiar el estado de la cotización rompería la secuencia comercial y podría habilitar un manifiesto indebidamente. \texttt{CALL} ejecutado con autocommit es una transacción; si el cliente ya inició una transacción, participa en ella.
+
+\begin{longtable}{p{4cm}p{10cm}}
+\toprule Pregunta & Respuesta \\\midrule\endhead
+Operaciones, en orden & 1. \texttt{SELECT cotizacion ... FOR UPDATE}. 2. Validar estado aceptada. 3. Leer proveedor activo con \texttt{FOR SHARE}. 4. Bloquear pago existente con \texttt{FOR UPDATE}. 5. Actualizar o insertar pago. 6. Cambiar cotización a pagada. 7. El trigger AFTER inserta auditoría. 8. COMMIT al concluir el CALL. \\
+Si falla una operación & PostgreSQL deshace la actualización o inserción de pago, el estado de la cotización y su auditoría. No queda una confirmación parcial. \\
+Bloqueos y orden & Primero se bloquea la fila de \nolinkurl{cotizacion_solicitud}; luego el pago existente. Todas las llamadas a la misma cotización siguen este orden. La unicidad de \texttt{pago\_proveedor.id\_cotizacion} protege también la rama de INSERT. \\
+Aislamiento & \texttt{READ COMMITTED}, suficiente para este caso porque la segunda llamada espera el bloqueo y reevalúa el estado ya confirmado. \\
+Problema de concurrencia & Dos sesiones podrían intentar confirmar la misma cotización. La primera la marca pagada; la segunda espera y falla con \texttt{La cotizacion 7 no esta aceptada}. Sin el bloqueo ni UNIQUE habría riesgo de doble pago. \\
+Evidencia & Antes: \texttt{7 | pendiente | aceptada}. Después del CALL: \texttt{7 | realizado | pagada}. Segunda llamada: error sin nuevo pago. Además, una restricción temporal impidió cambiar la cotización 8 a pagada después de actualizar el pago: \texttt{ERROR: ... prueba\_rollback\_pago8}. Tras \texttt{ROLLBACK}, el SELECT volvió a \texttt{8 | pendiente | aceptada}. No se realizó una prueba con dos sesiones simultáneas. \\
+\bottomrule\end{longtable}
+
+\section*{Reproducción y alcance}\addcontentsline{toc}{section}{Reproducción y alcance}
+En una \textbf{base vacía de prueba}, ejecutar en orden \nolinkurl{sql/01_create.sql}, \nolinkurl{sql/02_datos.sql} y \nolinkurl{sql/03_procedimientos_triggers.sql}. Ejecutar \nolinkurl{sql/04_pruebas.sql} sentencia por sentencia: ocho errores son deliberados, incluido el fallo usado para demostrar rollback. La verificación automatizada confirmó 53 tablas, un mínimo de cinco filas por tabla, veinte solicitudes, tres procedimientos y dos triggers. El primer script contiene \texttt{DROP TABLE ... CASCADE}; nunca debe aplicarse a la base de trabajo existente.
+
+Los scripts de RLS, roles, normalización, auditoría general y funciones analíticas del repositorio previo se conservaron como material separado. No se mezclaron en el paquete mínimo porque requieren configuración de privilegios y validación propia; esta entrega implementa los tres procedimientos y dos triggers documentados aquí. La fuente del modelo anterior fue \texttt{Diagrama Final ER.md}; el PDF previo fue \texttt{1. Avance Del Proyecto.pdf}; la especificación de evaluación fue \nolinkurl{BD_Avanzadas_Proyecto_Entrega2_Implementacion_1.docx}. Los cuatro SQL y este PDF son los artefactos nuevos de la Entrega 2.
+\end{document}
